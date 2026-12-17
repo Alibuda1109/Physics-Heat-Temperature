@@ -1,1 +1,0 @@
-# Physics-Heat-Temperature
