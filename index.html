@@ -1,1683 +1,1203 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alibuda School 國中理化:熱與溫度</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chenyuluoyan&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alibuda School 國中理化：熱與溫度（完整比熱與實測數據版）</title>
+<meta name="claude:search" content="國中理化「熱與溫度」互動教學網頁。整合液體、固體、氣體與科展實測比熱資料庫，支援 cal/g·℃ 與 J/(kg·℃) 單位換算、真實誤差模擬、熱平衡（含熱量散失與收斂曲線）、真實實驗數據對照、翻轉重點卡片與150題診斷測驗。">
+<link href="https://fonts.googleapis.com/css2?family=Chenyuluoyan&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f7fd;--card:#fff;--tx:#1d2b3a;--mut:#5d6f82;--bl:#2f7bd6;--or:#f08a24;--bd:#d3e1f0;--sb:#15477d;--tag:#e6f0fb;--ok:#1f9d63;--bad:#e5484d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a26;--card:#182838;--tx:#e6eef7;--mut:#9fb2c6;--bd:#2c4259;--sb:#0a2540;--tag:#223a52}}
+:root[data-theme="dark"]{--bg:#0f1a26;--card:#182838;--tx:#e6eef7;--mut:#9fb2c6;--bd:#2c4259;--sb:#0a2540;--tag:#223a52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;line-height:1.65}
+h1,h2,h3,nav button,.ft{font-family:'Chenyuluoyan','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;letter-spacing:.3px}
+.app{display:flex;min-height:100dvh}
+nav{width:215px;flex:none;background:linear-gradient(180deg,var(--sb),#2f7bd6);color:#fff;padding:18px 12px;position:sticky;top:0;height:100dvh;align-self:flex-start}
+nav h1{font-size:20px;margin:0 6px 16px;line-height:1.3}nav h1 small{display:block;font-size:13px;color:#ffd3a1;font-family:'PingFang TC','Noto Sans TC',sans-serif}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#fff;font-size:18px;padding:10px 14px;border-radius:14px;cursor:pointer;margin-bottom:6px;transition:background .2s}
+nav button:hover{background:rgba(255,255,255,.18)}nav button.on{background:var(--or);font-weight:700}
+.nav-unit{margin-top:16px;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);font-size:12px}
+.nav-unit button{font-family:inherit;font-size:12px;padding:5px 8px;margin:4px 0 0;text-align:center;border-radius:8px;background:rgba(255,255,255,.15)}
+.nav-unit button.on{background:#fff;color:#15477d;font-weight:700}
+main{flex:1;min-width:0;padding:20px;max-width:1080px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(21,71,125,.05)}
+h2{margin:0 0 12px;color:var(--bl);font-size:25px}h3{margin:0 0 8px;font-size:19px}h4{margin:10px 0 6px}
+.fx{background:var(--tag);border-left:5px solid var(--or);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.fx.bl{border-left-color:var(--bl)}
+.fx.ok{border-left-color:var(--ok)}
+.fx.sm{font-size:13px;padding:7px 12px;margin:6px 0}
+.row2{display:grid;grid-template-columns:minmax(265px,330px) 1fr;gap:16px;align-items:start}
+.ctl label{display:block;margin:10px 0 2px;font-weight:700;font-size:14px}.ctl input[type=range],.ctl select{width:100%;font:inherit}
+.ctl select,select,input[type=text],input[type=number]{padding:6px 8px;border-radius:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);font:inherit;font-size:14px}
+.ch{position:relative;height:300px}.ch.sm{height:240px}
+svg{max-width:100%;color:var(--tx)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button,.bt{font:inherit;font-size:13.5px;border:0;border-radius:999px;padding:7px 14px;background:var(--tag);color:var(--tx);cursor:pointer;transition:transform .1s,background .2s;display:inline-flex;align-items:center;gap:4px}
+.tabs button:hover,.bt:hover{background:var(--bl);color:#fff}.tabs button:active,.bt:active{transform:scale(.96)}
+.tabs button.on,.bt.big{background:var(--or);color:#fff;font-weight:700}
+.bt.sec{background:#15477d;color:#fff}.bt.sec:hover{background:#2160a6}
+.bt.dng{background:#e5484d;color:#fff}.bt.dng:hover{background:#c53338}
+.bt.xs{padding:3px 10px;font-size:12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:13px;background:var(--tag);padding:4px 10px;border-radius:999px;cursor:pointer;user-select:none}
+.chk input{margin:0}
+.br{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.trk{flex:1;height:18px;background:var(--tag);border-radius:9px;overflow:hidden}
+.trk i{display:block;height:100%;background:linear-gradient(90deg,#f08a24,#e5484d);border-radius:9px;transition:width 1.5s;box-shadow:inset 0 2px 4px rgba(255,255,255,.4),0 2px 5px rgba(0,0,0,.15)}
+.mx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.blk{width:110px;padding:14px 6px;border-radius:14px;text-align:center;color:#fff;font-weight:700;transition:background 1.2s}
+.blk.r{background:#e5484d}.blk.bl{background:#2f7bd6}.blk.pu{background:#8a4fd1}
+.ths{display:flex;gap:30px;justify-content:center;align-items:flex-end}.thw{text-align:center}
+.tb{width:22px;height:120px;border:2px solid currentColor;border-radius:11px;position:relative;overflow:hidden;margin:auto}
+.tb i{position:absolute;bottom:0;left:0;right:0;background:#e5484d;box-shadow:inset 0 2px 4px rgba(255,255,255,.4)}
+.fw{stroke-dasharray:8 6;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes bub{0%{transform:translateY(0);opacity:.85}100%{transform:translateY(-65px);opacity:0}}
+.bub{animation:bub 1.3s ease-in infinite}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:fk .3s infinite alternate}@keyframes fk{to{transform:scale(.88,1.12)}}
+#fl{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.fc{perspective:900px;height:215px;cursor:pointer}.in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}.fc.f .in{transform:rotateY(180deg)}
+.ft,.bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center;font-size:14px}
+.ft{background:linear-gradient(135deg,var(--bl),#6aa8ee);color:#fff;font-size:20px;font-weight:700;text-align:center}
+.bk{background:var(--card);border:2px solid var(--or);transform:rotateY(180deg)}
+.opt{border:2px solid var(--bd);border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:background .15s,border-color .15s;font-size:14.5px}
+.opt:hover{border-color:var(--bl);background:var(--tag)}.opt:active{transform:scale(.99)}.opt.sel{border-color:var(--bl);background:var(--tag)}
+.opt.ok{border-color:#2aa36b;background:rgba(42,163,107,.18)}.opt.no{border-color:#e5484d;background:rgba(229,72,77,.18)}
+.tag{display:inline-block;background:var(--tag);border-radius:999px;padding:1px 10px;font-size:12px;margin-left:6px}
+.tag.難{background:#fbd5d5;color:#8a1f1f}.tag.中{background:#fde7c2;color:#7a4a00}.tag.易{background:#d3f0e0;color:#0e5a35}
+.ex{background:var(--tag);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:14px}.an{margin-top:8px}
+.warn{background:#fde7c2;color:#5a3600;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px}
+.tbl-wrap{overflow-x:auto;margin-top:8px;border:1px solid var(--bd);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{background:var(--tag);font-weight:700;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:rgba(240,138,36,.12);font-weight:600}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.stat{background:var(--tag);border-radius:12px;padding:8px 12px;text-align:center}
+.stat .v{font-size:18px;font-weight:800;color:var(--bl)}
+.stat .k{font-size:12px;color:var(--mut)}
+.eq-stage{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0;text-align:center}
+.eq-arrow{font-size:22px;font-weight:800;color:var(--or)}
+.mix-panel{padding:12px;margin:0;background:var(--tag);border-radius:14px;border:1px solid var(--bd)}
+.mix-panel.hot{border-color:#fca5a5}
+.mix-panel.cold{border-color:#93c5fd}
+.mix-row{display:flex;gap:6px;margin-top:6px;align-items:center;font-size:13.5px;flex-wrap:wrap}
+.mix-row input[type=number]{width:76px}
+.mix-row select{flex:1;min-width:130px}
+input[type=number]{width:82px}
+.muted{color:var(--mut);font-size:12.5px}
+@media(max-width:820px){
+  .app{flex-direction:column}
+  nav{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:4px;padding:12px}
+  nav h1{width:100%;margin:0 4px 6px}
+  nav button{width:auto;flex:1;text-align:center;margin:0;padding:8px;font-size:15px}
+  .nav-unit{width:100%;margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .nav-unit button{margin:0;flex:1}
+  .row2{grid-template-columns:1fr}
+  .eq-stage{grid-template-columns:1fr}
+  main{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="app">
+<nav><h1>🔥 Alibuda School<small>國中理化：熱與溫度</small></h1>
+<button class="on" data-p="1">① 公式推導</button>
+<button data-p="2">② 概念統整</button>
+<button data-p="3">③ 必考重點</button>
+<button data-p="4">④ 學習診斷</button>
+<div class="nav-unit">
+  <div style="font-weight:700">📐 計算單位系統</div>
+  <div style="display:flex;gap:4px;width:100%">
+    <button id="uCal" class="on" onclick="setUnit('cal')">cal / g·℃</button>
+    <button id="uJ" onclick="setUnit('J')">J / kg·℃</button>
+  </div>
+  <div style="opacity:.85;font-size:11px;margin-top:4px;line-height:1.3">1 cal/(g·℃) ≈ 4186 J/(kg·℃)</div>
+</div>
+</nav>
 
-  <style>
-    :root {
-      --font-chenyu: 'Chenyuluoyan', 'Noto Sans TC', cursive, sans-serif;
-      --font-sans: 'Noto Sans TC', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
+<main>
+<!-- ==================== TAB 1: 公式推導 ==================== -->
+<section class="pane" id="p1"><div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+  <h2 style="margin:0">公式推導：親手調整，看見 H = m × S × ΔT</h2>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="bt sec" onclick="toggleEl('#dbSet')">⚙️ 實驗數據庫 (34種物質)</button>
+  </div>
+</div>
 
-    body {
-      font-family: var(--font-sans);
-      background: #f8fafc;
-      color: #0f172a;
-      overflow-x: hidden;
-    }
+<div class="fx" id="fxBanner">
+  <b>H = m × S × ΔT</b>（無三態變化時）｜ ΔT = 末溫 − 初溫（<b>ΔT &gt; 0 吸熱</b>、<b>ΔT &lt; 0 放熱</b>）｜單位需一致：<span id="unitHint">質量 g、比熱 cal/(g·℃)、熱量 cal</span><br>
+  <span class="muted">換算基準：1 cal/(g·℃) ≈ 4186 J/(kg·℃)（水約 4.186 J/(g·℃)）｜溫標換算：C/100 = (F − 32)/180</span>
+</div>
 
-    .font-chenyu {
-      font-family: var(--font-chenyu);
-      letter-spacing: 0.04em;
-    }
-
-    .font-mono-num {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    input[type="range"] {
-      accent-color: #0f766e;
-      cursor: pointer;
-    }
-
-    .main-nav-active {
-      background-color: #0f766e;
-      color: #ffffff;
-      border-color: #0f766e;
-    }
-
-    canvas.sim-canvas {
-      display: block;
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.85rem;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .fade-in-up {
-      animation: fadeInUp 0.25s ease-out forwards;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- ==================== 頂部導覽與辰宇落雁體主標題 ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 py-3 space-y-2.5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div>
-          <div class="text-xs text-teal-800 font-medium">國中理化互動實驗・公式動畫推導・逐題圖形解題・150 題刷題診斷</div>
-          <h1 class="text-3xl sm:text-4xl font-chenyu text-slate-900 leading-tight">
-            Alibuda School 國中理化:熱與溫度
-          </h1>
-        </div>
-
-        <div class="flex items-center gap-3 text-xs bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto">
-          <span>連勝 <strong id="hud-combo" class="font-mono-num text-teal-700">0</strong></span>
-          <span class="text-slate-300">|</span>
-          <span>已答題數 <strong id="hud-answered" class="font-mono-num text-slate-800">0</strong></span>
-          <button id="btn-sound" onclick="toggleSound()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">
-            <span id="sound-icon">🔊</span> <span id="sound-text">音效開</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 鼓勵與狀態回饋列 -->
-      <div id="status-banner" class="text-xs sm:text-sm text-slate-700 bg-teal-50/90 border border-teal-200/80 rounded-xl px-3.5 py-2">
-        歡迎來到 Alibuda School 國中理化:熱與溫度！所有功能分頁皆可直接點選，建議先體驗互動實驗與公式推導動畫，再進行逐題動態解題與 150 題刷題。
-      </div>
-
-      <!-- 四大主分頁（清爽直覺、一眼看清） -->
-      <nav aria-label="主分頁導覽" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-        <button id="nav-lab" onclick="setMainTab('lab')" class="main-nav-active py-2 px-3 rounded-xl border text-xs sm:text-sm font-medium transition">
-          互動實驗室
-        </button>
-        <button id="nav-derivation" onclick="setMainTab('derivation')" class="bg-white text-slate-700 border-slate-200 hover:bg-slate-50 py-2 px-3 rounded-xl border text-xs sm:text-sm font-medium transition">
-          公式推導動畫
-        </button>
-        <button id="nav-solve" onclick="setMainTab('solve')" class="bg-white text-slate-700 border-slate-200 hover:bg-slate-50 py-2 px-3 rounded-xl border text-xs sm:text-sm font-medium transition">
-          必考重點與逐題動態解題
-        </button>
-        <button id="nav-quiz" onclick="setMainTab('quiz')" class="bg-white text-slate-700 border-slate-200 hover:bg-slate-50 py-2 px-3 rounded-xl border text-xs sm:text-sm font-medium transition">
-          150 題刷題與錯題分析
-        </button>
-      </nav>
+<!-- 實驗參數與物質資料庫 -->
+<div id="dbSet" class="card" hidden style="background:var(--tag);margin-top:0">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <h3 style="margin:0">⚙️ 實驗參數與物質比熱資料庫</h3>
+    <button class="bt xs" onclick="toggleEl('#dbSet')">收合 ✕</button>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0">
+    <div><label style="font-weight:700;font-size:13px">熱源供熱率 (<span id="pUnitLbl">cal/分</span>)</label><br><input id="setP" type="number" value="200" min="1" step="10" style="width:120px"></div>
+    <div><label style="font-weight:700;font-size:13px">初始溫度 (℃)</label><br><input id="setT0" type="number" value="20" step="1" style="width:100px"></div>
+    <div><label style="font-weight:700;font-size:13px">最大加熱時間 (分)</label><br><input id="setMaxT" type="number" value="10" min="2" max="60" style="width:100px"></div>
+    <div style="align-self:flex-end;display:flex;gap:6px;flex-wrap:wrap">
+      <button class="bt xs" onclick="applyPreset('default')">預設 (200 cal/分, 20℃)</button>
+      <button class="bt xs" onclick="applyPreset('textbook')">課本標準 (600 cal/分, 25℃)</button>
+      <button class="bt xs" onclick="applyPreset('supp')">實測補充 (300/500g, 20℃)</button>
     </div>
-  </header>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--bd)">
+    <label style="font-weight:700;font-size:13px">➕ 新增/修改物質：</label>
+    <input id="matN" type="text" placeholder="名稱(如:陶瓷)" style="width:110px">
+    <select id="matCat" style="width:110px">
+      <option value="自訂物質">自訂物質</option>
+      <option value="液體">液體</option>
+      <option value="固體">固體</option>
+      <option value="氣體（定壓）">氣體（定壓）</option>
+      <option value="科展水溶液">科展水溶液</option>
+    </select>
+    <input id="matVal" type="number" step="0.001" placeholder="比熱數值" style="width:115px">
+    <span class="muted" id="addUnitLbl">cal/(g·℃)</span>
+    <button class="bt" onclick="addMat()">儲存物質</button>
+    <button class="bt dng" onclick="delMat()">刪除目前所選</button>
+  </div>
+  <div style="margin-top:10px">
+    <button class="bt xs sec" onclick="toggleEl('#miniRefWrap')">📋 展開／收合資料庫一覽表</button>
+    <div id="miniRefWrap" hidden class="tbl-wrap" style="max-height:240px;overflow-y:auto">
+      <table><thead><tr><th>物質</th><th>分類</th><th>J/(kg·℃)</th><th>J/(g·℃)</th><th>cal/(g·℃)</th><th>資料說明</th></tr></thead><tbody id="miniRefBody"></tbody></table>
+    </div>
+  </div>
+</div>
 
-  <!-- ==================== 單欄直向主內容容器 ==================== -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
-    <div id="app-content" class="space-y-6 fade-in-up"></div>
-  </main>
+<div class="row2">
+  <div class="ctl">
+    <label>質量 m (<span id="mUnitLbl">g</span>)：</label>
+    <div style="display:flex;gap:10px;align-items:center">
+      <input id="m" type="range" min="20" max="500" step="10" value="100" style="flex:1">
+      <input id="mn" type="number" min="1" max="5000" value="100" style="width:80px">
+    </div>
+    <label>物質與分類（比熱 S，約 20℃、1 大氣壓）：</label>
+    <select id="k"></select>
+    <div id="matInfo" class="muted" style="margin-top:3px"></div>
 
-  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
-    Alibuda School 國中理化:熱與溫度｜完整收錄 150 題題庫・公式代號中英對照・Canvas 物理動畫系統
-  </footer>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin:10px 0 2px">
+      <label style="margin:0">加熱時間 t (分)：</label>
+      <button class="bt xs" id="ap">▶ 自動加熱</button>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <input id="t" type="range" min="0" max="10" step="0.1" value="3" style="flex:1">
+      <input id="tn" type="number" min="0" max="60" step="0.1" value="3" style="width:80px">
+    </div>
 
-  <script>
-    // =========================================================================
-    // 1. 全域狀態、音效與動畫迴圈管理
-    // =========================================================================
-    const state = {
-      mainTab: 'lab',
-      soundOn: true,
-      combo: 0,
-      totalAnsweredCount: 0,
+    <div class="pill-row" style="margin-top:10px">
+      <label class="chk"><input type="checkbox" id="realMode" onchange="sim()"> 模擬真實誤差（散失＋&gt;80℃蒸發）</label>
+      <label class="chk"><input type="checkbox" id="boilCal" onchange="sim()"> 沸點採科展讀數 98.9℃</label>
+    </div>
+    <div class="pill-row">
+      <label class="chk"><input type="checkbox" id="applyBoil" checked onchange="sim()"> 水套用沸點上限</label>
+    </div>
 
-      // 公式推導動畫狀態
-      derivationKey: 'heat_eq', // heat_eq | heat_balance | temp_scale | slope_ratio
-      derivationStep: 1,
-      derivationAutoPlay: false,
+    <p id="p_desc" class="muted" style="margin:6px 0"></p>
 
-      // 互動實驗室參數
-      lab: {
-        // 實驗一：溫度計管徑與夏季校準直尺誤差
-        tempC: 60,
-        tubeDiameterMm: 3, // 2(細) ~ 8(粗)
-        rulerReadCm: 12.3,
-        summerExpansionPct: 0.4, // 0.1% ~ 1.0%
+    <label>溫標換算：<span id="cv">37</span> ℃</label>
+    <input id="c" type="range" min="-40" max="120" value="37">
+    <div id="cf" class="fx sm"></div>
+  </div>
 
-        // 實驗二：熱量與熱平衡混合
-        m1: 50,
-        s1: 1.0,
-        t1: 80,
-        m2: 30,
-        s2: 1.0,
-        t2: 20,
-        hLoss: 0,
+  <!-- 寫實示意畫面（依固／液／氣自動切換器材外觀） -->
+  <div style="text-align:center">
+    <div id="sceneBadge" class="tag" style="margin:0 0 4px">液體加熱示意（燒杯＋酒精燈）</div>
+    <svg viewBox="0 0 290 278" width="100%" style="max-height:310px">
+      <defs>
+        <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+          <stop offset="16%" stop-color="#ffffff" stop-opacity=".08"/>
+          <stop offset="82%" stop-color="#ffffff" stop-opacity=".08"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity=".55"/>
+        </linearGradient>
+        <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#cbd5e1"/>
+          <stop offset="45%" stop-color="#64748b"/>
+          <stop offset="100%" stop-color="#334155"/>
+        </linearGradient>
+        <linearGradient id="flm" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#3b82f6"/>
+          <stop offset="45%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#ef4444"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
 
-        // 實驗三：T-t 斜率與比熱反比
-        heatTimeMin: 6,
-        massA: 100,
-        specA: 0.5,
-        massB: 100,
-        specB: 1.0,
+      <!-- 鐵架台底座／加熱網 -->
+      <rect x="34" y="200" width="150" height="6" rx="2" fill="#475569"/>
+      <line x1="46" y1="206" x2="36" y2="262" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+      <line x1="172" y1="206" x2="182" y2="262" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
 
-        // 實驗四：三態變化與 4°C 水反常膨脹
-        iceHeatCal: 2000,
-        lakeSurfaceTemp: 2,
+      <!-- 液體／水溶液場景 -->
+      <g id="sceneLiquid">
+        <rect id="wt" x="53" y="100" width="112" height="90" fill="#4aa3f0" style="transition:fill .25s,height .25s,y .25s"/>
+        <ellipse id="wtTop" cx="109" cy="100" rx="56" ry="5" fill="#93c5fd" opacity=".6"/>
+        <g id="bubbles" hidden>
+          <circle class="bub" cx="76" cy="175" r="3.5" fill="#fff" opacity=".8" style="animation-delay:0s"/>
+          <circle class="bub" cx="102" cy="182" r="4.5" fill="#fff" opacity=".8" style="animation-delay:.4s"/>
+          <circle class="bub" cx="128" cy="178" r="3" fill="#fff" opacity=".8" style="animation-delay:.7s"/>
+          <circle class="bub" cx="144" cy="185" r="4" fill="#fff" opacity=".8" style="animation-delay:1s"/>
+        </g>
+        <g id="steam" hidden opacity=".55">
+          <path d="M84 26 Q78 14 86 4" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M112 24 Q118 12 108 2" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M138 28 Q132 16 140 6" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M50 34V190C50 196 54 200 60 200H158C164 200 168 196 168 190V34" fill="url(#gl)" stroke="#94a3b8" stroke-width="3"/>
+        <path d="M40 34H178" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- 燒杯刻度 -->
+        <g stroke="#64748b" stroke-width="1.2" opacity=".7">
+          <line x1="56" y1="70" x2="66" y2="70"/><line x1="56" y1="100" x2="69" y2="100"/>
+          <line x1="56" y1="130" x2="66" y2="130"/><line x1="56" y1="160" x2="69" y2="160"/>
+        </g>
+      </g>
 
-        // 實驗五：熱傳播（傳導、對流、輻射）與保溫
-        transferMode: 'conduction', // conduction | convection | radiation
-        surfaceDarkness: 80 // 0(淺色亮面) ~ 100(深色)
-      },
+      <!-- 固體／金屬塊場景 -->
+      <g id="sceneSolid" hidden>
+        <polygon id="blkTop" points="72,116 154,116 142,102 84,102" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+        <rect id="blkBody" x="72" y="116" width="82" height="82" rx="4" fill="url(#metalGrad)" stroke="#334155" stroke-width="2"/>
+        <rect id="blkHeat" x="72" y="116" width="82" height="82" rx="4" fill="#ef4444" opacity="0" style="transition:opacity .3s"/>
+        <text id="blkLbl" x="113" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">固體</text>
+      </g>
 
-      // 逐題動態解題選擇
-      selectedSolveId: 74,
-      formulaFilter: 'all', // all | heat | balance | scale | slope | state | transfer
+      <!-- 氣體（定壓）容器場景 -->
+      <g id="sceneGas" hidden>
+        <rect x="60" y="64" width="98" height="134" rx="14" fill="url(#gl)" stroke="#94a3b8" stroke-width="3"/>
+        <rect id="gasBg" x="62" y="66" width="94" height="130" rx="12" fill="#38bdf8" opacity=".18"/>
+        <rect id="gasPiston" x="63" y="70" width="92" height="10" rx="3" fill="#64748b"/>
+        <g id="gasMols"></g>
+        <text x="109" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">定壓氣體容器（活塞可移動）</text>
+      </g>
 
-      // 150 題刷題與錯題分析狀態
-      quizBatchSize: 25,
-      customBatchSize: 15,
-      quizPool: [], // 抽出的題目陣列
-      quizIndex: 0,
-      quizAnswers: {}, // { [arrayIndex]: selectedOptionIndex }
-      wrongHistoryIds: new Set(), // 累積或本次錯題題號
-      quizSubView: 'practice' // practice | analysis
-    };
+      <!-- 酒精燈與火焰 -->
+      <g id="fl" filter="url(#glow)"><path class="flick" d="M109 236c-16-14-12-28 0-40 12 14 16 28 0 40z" fill="url(#flm)"/></g>
+      <rect x="78" y="236" width="62" height="17" rx="5" fill="#64748b"/>
+      <rect x="97" y="229" width="24" height="8" rx="2" fill="#cbd5e1"/>
+      <path d="M88 253V262M130 253V262" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
 
-    let audioCtx = null;
-    let rafId = null;
-    let animClock = 0;
+      <!-- 寫實溫度計 -->
+      <rect x="218" y="34" width="16" height="132" rx="8" fill="url(#gl)" stroke="#94a3b8" stroke-width="2.2"/>
+      <g id="thTicks" stroke="#64748b" stroke-width="1"></g>
+      <rect id="th" x="222" y="100" width="8" height="64" fill="#e5484d" style="transition:height .25s,y .25s"/>
+      <circle cx="226" cy="174" r="15" fill="#e5484d" stroke="#b91c1c" stroke-width="1"/>
+      <circle cx="221" cy="169" r="4" fill="#fff" opacity=".65"/>
+      <text id="tt" x="226" y="22" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">20.0℃</text>
+      <text id="thMaxLbl" x="242" y="42" font-size="10" fill="var(--mut)">150℃</text>
+      <text x="242" y="160" font-size="10" fill="var(--mut)">0℃</text>
+    </svg>
+    <div id="massLossNote" class="muted" hidden style="color:#b45309;font-weight:700"></div>
+  </div>
+</div>
 
-    function toggleSound() {
-      state.soundOn = !state.soundOn;
-      document.getElementById('sound-icon').textContent = state.soundOn ? '🔊' : '🔇';
-      document.getElementById('sound-text').textContent = state.soundOn ? '音效開' : '已靜音';
-    }
+<!-- 即時公式 readout -->
+<div class="stat-grid" id="simStats"></div>
+<div id="fm" class="fx"></div>
 
-    function playSound(freq = 540, duration = 0.08, type = 'sine') {
-      if (!state.soundOn) return;
-      try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_) {}
-    }
+<!-- 真實數據疊加控制 -->
+<div class="pill-row">
+  <span style="font-size:13px;font-weight:700">📈 圖表疊加真實數據：</span>
+  <label class="chk"><input type="checkbox" id="ovStd" onchange="sim()"> 課本標準 100cc/200cc (0–5分)</label>
+  <label class="chk"><input type="checkbox" id="ovLec" onchange="sim()"> 講義 100g/200g (6, 10分)</label>
+  <label class="chk"><input type="checkbox" id="ovSupp" onchange="sim()"> 補充實測 300g/500g</label>
+  <label class="chk"><input type="checkbox" id="ovSF50" onchange="sim()"> 第50屆科展蒸籠趨勢線</label>
+</div>
+<div class="ch"><canvas id="sc"></canvas></div>
+<p class="muted" style="margin:6px 0 0">💡 觀察重點：試著把物質換成銅、鉛或銀（比熱小，斜率立刻變陡）；或勾選「模擬真實誤差」觀察 <b>80℃ 以上因蒸發與散失而轉為非線性</b>（參考第60屆科展）。</p>
+</div></section>
 
-    function updateBanner(msg, comboDelta = 0) {
-      document.getElementById('status-banner').textContent = msg;
-      if (comboDelta > 0) {
-        state.combo += comboDelta;
-      } else if (comboDelta < 0) {
-        state.combo = 0;
+<!-- ==================== TAB 2: 概念統整 ==================== -->
+<section class="pane" id="p2" hidden><div class="card"><h2>概念統整</h2>
+<div class="tabs">
+  <button class="on" data-s="1">溫度與溫度計</button>
+  <button data-s="2">熱量與比熱（熱平衡）</button>
+  <button data-s="3">熱對物質的影響</button>
+  <button data-s="4">熱的傳播方式</button>
+  <button data-s="5">真實實驗數據庫</button>
+</div>
+
+<!-- s1: 溫度與溫度計 -->
+<div class="sub" id="s1">
+  <p>溫度計利用物質的熱脹冷縮。氣體最明顯、液體次之、固體最不明顯。攝氏：水結冰 0℃、沸騰 100℃，平分 100 等分。</p>
+  <div class="fx sm bl">第53屆科展提醒：實際煮沸時溫度未必剛好 100℃（第60屆電子溫度計沸點讀數為 <b>98.9℃</b>），因此比較實驗常改用 <b>30℃ 升至 90℃ 的時間差</b>作為基準！</div>
+  <div class="pill-row">
+    <button class="bt" onclick="flask('hot')">🔥 放入熱水</button>
+    <button class="bt" onclick="flask('cold')">🧊 放入冷水</button>
+  </div>
+  <svg viewBox="0 0 220 224" width="235">
+    <defs><linearGradient id="gl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity=".8"/><stop offset="20%" stop-color="#fff" stop-opacity=".1"/><stop offset="80%" stop-color="#fff" stop-opacity=".1"/><stop offset="100%" stop-color="#fff" stop-opacity=".6"/></linearGradient></defs>
+    <line x1="58" x2="152" y1="62" y2="62" stroke="#94a3b8" stroke-dasharray="4"/><text x="156" y="66" font-size="11" fill="currentColor">原水位</text>
+    <path d="M82 100H118L150 190C150 196 146 200 140 200H60C54 200 50 196 50 190Z" fill="#ef4444"/>
+    <rect id="lv" x="97" y="62" width="6" height="60" fill="#ef4444"/>
+    <path d="M96 20V100L50 190C45 200 52 205 60 205H140C148 205 155 200 150 190L104 100V20" fill="url(#gl2)" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="90" y="15" width="20" height="8" rx="3" fill="#94a3b8"/>
+    <text id="fst" x="100" y="219" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor"></text>
+  </svg>
+  <p class="muted">放入熱水時，玻璃瓶先受熱膨脹，水面會先微降，接著水膨脹更多而上升；放入冷水則相反（先微升再下降）。</p>
+</div>
+
+<!-- s2: 熱量與比熱（熱平衡模擬） -->
+<div class="sub" id="s2" hidden>
+  <p>熱量由<b>高溫</b>流向<b>低溫</b>（與熱量多寡無關），直到兩者溫度相同即達<b>熱平衡</b>。<br>
+  • 無熱量散失：<b>吸熱 ＝ 放熱</b> ｜ • 有熱量散失：<b>吸熱 ＋ 散失熱量 ＝ 放熱</b> ｜ 末溫為以<b>熱容量 (m × S)</b> 為權重的加權平均。</p>
+
+  <div class="pill-row">
+    <span style="font-size:13px;font-weight:700">快速載入 PDF 範例：</span>
+    <button class="bt xs" onclick="loadMixEx(1)">範例 1：100g 50℃ 水 ＋ 50g 20℃ 水</button>
+    <button class="bt xs" onclick="loadMixEx(2)">範例 2：150g 100℃ (S=0.2) ＋ 50g 10℃ (S=0.5)</button>
+    <button class="bt xs" onclick="loadMixEx(3)">科展例：100℃ 鋁塊 ＋ 20℃ 水</button>
+  </div>
+
+  <div class="g2" style="margin-top:8px">
+    <div class="mix-panel hot">
+      <b style="color:#ef4444;font-size:15px">🔥 高溫物質 (m₁, T₁, S₁)</b>
+      <div class="mix-row">質量：<input type="number" id="mix_m1" value="100" min="1"> g</div>
+      <div class="mix-row">初溫：<input type="number" id="mix_T1" value="50"> ℃</div>
+      <div class="mix-row">物質：<select id="mix_mat1" onchange="syncMixS(1)"></select></div>
+      <div class="mix-row">
+        <label class="chk"><input type="checkbox" id="mix_c1" onchange="toggleMixS(1)"> 自訂比熱</label>
+        <input type="number" id="mix_s1" step="0.001" value="1" disabled style="width:82px">
+        <span class="muted">cal/(g·℃)</span>
+      </div>
+    </div>
+    <div class="mix-panel cold">
+      <b style="color:#2563eb;font-size:15px">🧊 低溫物質 (m₂, T₂, S₂)</b>
+      <div class="mix-row">質量：<input type="number" id="mix_m2" value="50" min="1"> g</div>
+      <div class="mix-row">初溫：<input type="number" id="mix_T2" value="20"> ℃</div>
+      <div class="mix-row">物質：<select id="mix_mat2" onchange="syncMixS(2)"></select></div>
+      <div class="mix-row">
+        <label class="chk"><input type="checkbox" id="mix_c2" onchange="toggleMixS(2)"> 自訂比熱</label>
+        <input type="number" id="mix_s2" step="0.001" value="1" disabled style="width:82px">
+        <span class="muted">cal/(g·℃)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mix-row" style="margin:10px 0;background:var(--tag);padding:8px 12px;border-radius:12px">
+    <label style="font-weight:700">🌡️ 環境熱量散失 Q<sub>loss</sub>：</label>
+    <input type="number" id="mix_loss" value="0" min="0" step="50" style="width:95px">
+    <span id="lossUnitLbl">cal</span>
+    <span class="muted">（0 表示理想絕熱無散失；大於 0 表示「吸熱＋散失＝放熱」）</span>
+  </div>
+
+  <button class="bt big" onclick="mixTab()" style="width:100%;justify-content:center;font-size:15.5px;padding:10px">▶ 投入量熱計，觀察熱平衡與溫度收斂曲線</button>
+
+  <!-- 寫實雙容器熱傳示意 -->
+  <div id="mixStage" class="eq-stage" hidden>
+    <div>
+      <svg viewBox="0 0 130 120" width="120"><defs><linearGradient id="mgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity=".7"/><stop offset="25%" stop-color="#fff" stop-opacity=".08"/><stop offset="100%" stop-color="#fff" stop-opacity=".45"/></linearGradient></defs>
+        <rect id="mBox1" x="24" y="34" width="82" height="72" rx="4" fill="#ef4444" style="transition:fill 1.4s"/>
+        <path d="M22 18V102C22 106 25 108 28 108H102C105 108 108 106 108 102V18" fill="url(#mgl)" stroke="#94a3b8" stroke-width="2.5"/>
+        <text id="mTxt1" x="65" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">50℃</text>
+      </svg>
+      <div class="muted" id="mLbl1">高溫物體</div>
+    </div>
+    <div class="eq-arrow">➜ 熱量傳遞 ➜<div class="muted" id="mLossTag" style="font-size:11px"></div></div>
+    <div>
+      <svg viewBox="0 0 130 120" width="120">
+        <rect id="mBox2" x="24" y="34" width="82" height="72" rx="4" fill="#3b82f6" style="transition:fill 1.4s"/>
+        <path d="M22 18V102C22 106 25 108 28 108H102C105 108 108 106 108 102V18" fill="url(#mgl)" stroke="#94a3b8" stroke-width="2.5"/>
+        <text id="mTxt2" x="65" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">20℃</text>
+      </svg>
+      <div class="muted" id="mLbl2">低溫物體</div>
+    </div>
+  </div>
+
+  <div id="mb" style="margin-top:10px"></div>
+  <div class="ch sm" id="mixChartWrap" hidden><canvas id="mixCh"></canvas></div>
+</div>
+
+<!-- s3: 熱對物質的影響 -->
+<div class="sub" id="s3" hidden>
+  <p>固→液→氣需吸熱；氣→液→固需放熱。熔化與沸騰期間持續吸熱，但溫度不變。拖曳滑桿觀察冰塊加熱曲線（參考冰比熱約 2050–2100 J/kg·℃ ≈ 0.50 cal/g·℃；水約 4186 J/kg·℃ ≈ 1.0 cal/g·℃；水蒸氣約 1850–2030 J/kg·℃）：</p>
+  <input id="cs" type="range" min="0" max="19" step="0.5" value="0" style="width:100%">
+  <div id="cst" class="fx"></div>
+  <div class="ch"><canvas id="cc"></canvas></div>
+</div>
+
+<!-- s4: 熱的傳播方式 -->
+<div class="sub" id="s4" hidden>
+  <div class="g3">
+    <div class="card" style="margin:0">
+      <h3>傳導（直接接觸）</h3>
+      <div id="d1"></div>
+      <button class="bt" onclick="rods($('#d1'))">▶ 導熱競賽</button>
+      <p class="muted" style="margin-top:8px">第63屆彰化縣科展：比較不同材料散熱，<b>金屬 #7 號樣品</b>表現最佳，30 分鐘內讓水溫由 <b>82℃ 降至 45.1℃</b>。</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>對流（流體流動）</h3>
+      <div id="d2"></div>
+      <p class="muted">暖流密度小上升、冷流密度大下沉，循環流動傳遞熱量。</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>輻射（無需介質）</h3>
+      <div id="d3"></div>
+      <button class="bt" onclick="rad($('#d3'))">▶ 黑白布吸熱</button>
+      <p class="muted" style="margin-top:8px">第57屆科展燈泡照射實驗：約 1 小時測量中，<b>40～60 分鐘</b>內溫度無明顯變化，判定達熱平衡。</p>
+    </div>
+  </div>
+</div>
+
+<!-- s5: 真實實驗數據庫 -->
+<div class="sub" id="s5" hidden>
+  <p>以下整理自教材講義與國中科展報告的真實測量數據，對比理想公式與實測差異。</p>
+
+  <div class="g2">
+    <div class="card" style="margin:0">
+      <h3>1. 課本標準數據（25℃ 起，均勻熱源）</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>加熱時間（分）</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6*</th><th>10*</th></tr></thead>
+          <tbody>
+            <tr><td>100 cc / g 水溫(℃)</td><td>25</td><td>31</td><td>37</td><td>43</td><td>49</td><td>55</td><td>43</td><td>55</td></tr>
+            <tr><td>200 cc / g 水溫(℃)</td><td>25</td><td>28</td><td>31</td><td>34</td><td>37</td><td>40</td><td>34</td><td>40</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin:6px 0 0">• 前段 (0–5分)：100g 每分升 6℃、200g 每分升 3℃（質量加倍，溫升減半）。<br>• *6、10 分取自另一份講義（較小熱源功率，同樣呈反比趨勢）。</p>
+      <h4 style="margin-top:12px">有實測痕跡的補充數據</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>時間(分)</th><th>質量(g)</th><th>初溫(℃)</th><th>末溫(℃)</th><th>溫升(℃)</th></tr></thead>
+          <tbody>
+            <tr><td>3.0</td><td>300</td><td>20.0</td><td>28.1</td><td>8.1</td></tr>
+            <tr><td>5.0</td><td>500</td><td>20.0</td><td>27.9</td><td>7.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin:4px 0 0">兩列條件不同，但「加熱時間 ÷ 質量」比例接近（0.01），升溫皆約 8℃。</p>
+    </div>
+
+    <div class="card" style="margin:0">
+      <h3>2. 第57屆科展：恆溫烤箱水溫升 (0–5分)</h3>
+      <div class="ch sm"><canvas id="sfOvenCh"></canvas></div>
+      <p class="muted" style="margin:4px 0 0">質量變大，溫升速度明顯下降（50g → 100g → 150g）。</p>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:14px">
+    <div class="card" style="margin:0">
+      <h3>3. 第48屆科展：水溶液比熱測定值 (cal/g·℃)</h3>
+      <div class="ch sm"><canvas id="sfAqCh"></canvas></div>
+      <p class="muted" style="margin:4px 0 0">六種水溶液比熱皆<b>小於純水 (1.0)</b>，且<b>濃度越高，比熱越低</b>。</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>4. 第57屆科展：金屬材質比熱 (cal/g·℃)</h3>
+      <div class="ch sm"><canvas id="sfMetCh"></canvas></div>
+      <p class="muted" style="margin:4px 0 0">燈泡照射時，<b>不鏽鋼 (0.107)</b> 比熱最小，升溫最快、熱平衡溫度也最高。</p>
+    </div>
+  </div>
+
+  <div class="g3" style="margin-top:14px">
+    <div class="fx sm bl"><b>第50屆科展（蒸籠研究）</b><br>沸騰前 (0–820秒) 趨勢線：<br><b>y = 0.0894x + 29.138</b>（R² = 0.9957）<br>27.5℃→100℃（10cm高蒸籠）需 <b>880 秒</b>。</div>
+    <div class="fx sm"><b>第60屆科展（高溫非線性）</b><br>30–80℃ 接近線性，<b>超過 80℃</b> 因蒸發增加轉為非線性。300mL 煮沸後質量減少 <b>22.02g</b>，電子溫度計沸點讀數 <b>98.9℃</b>。</div>
+    <div class="fx sm ok"><b>第42屆 &amp; 53屆 &amp; 63屆彰化縣科展</b><br>• 第42屆：酒精燈實測非理想正反比。<br>• 第53屆：改取 <b>30→90℃</b> 時間差避免沸點誤差。<br>• 第63屆彰化：金屬 #7 散熱，30分由 <b>82→45.1℃</b>。</div>
+  </div>
+
+  <div class="card" style="margin:14px 0 0">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <h3 style="margin:0">5. 常見物質比熱完整總表</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <select id="tblCatFilter" onchange="renderFullRefTable()">
+          <option value="all">全部分類</option>
+          <option value="液體">液體</option>
+          <option value="固體">固體</option>
+          <option value="氣體（定壓）">氣體（定壓）</option>
+          <option value="科展金屬">科展金屬（第57屆）</option>
+          <option value="科展水溶液">科展水溶液（第48屆）</option>
+          <option value="自訂物質">自訂物質</option>
+        </select>
+        <input id="tblSearch" type="text" placeholder="搜尋物質名稱..." oninput="renderFullRefTable()" style="width:140px">
+      </div>
+    </div>
+    <div class="tbl-wrap" style="max-height:320px;overflow-y:auto">
+      <table>
+        <thead><tr><th>物質</th><th>分類</th><th>比熱 J/(kg·℃)（原範圍）</th><th>J/(g·℃)</th><th>cal/(g·℃)</th><th>備註／來源</th></tr></thead>
+        <tbody id="fullRefBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<!-- ==================== TAB 3: 必考重點 ==================== -->
+<section class="pane" id="p3" hidden>
+<div class="card"><h2>必考重點（點卡片翻面）</h2>
+<div class="cards">
+  <div class="fc" onclick="this.classList.toggle('f')"><div class="in"><div class="ft">重點 1<br>4℃ 水的反常現象</div><div class="bk">水在 <b>4℃</b> 時體積最小、密度最大。0～4℃ 熱縮冷脹；4℃ 以上熱脹冷縮。所以結冰的湖底仍有 4℃ 的水。</div></div></div>
+  <div class="fc" onclick="this.classList.toggle('f')"><div class="in"><div class="ft">重點 2<br>熱平衡怎麼算？</div><div class="bk">無散失：<b>高溫放熱 ＝ 低溫吸熱</b><br>有散失：<b>吸熱 ＋ 散失 ＝ 放熱</b><br>末溫 T = (m₁S₁T₁ + m₂S₂T₂ − Q<sub>loss</sub>) ÷ (m₁S₁ + m₂S₂)<br>平衡溫度為以<b>熱容量 (m×S)</b> 為權重的加權平均。</div></div></div>
+  <div class="fc" onclick="this.classList.toggle('f')"><div class="in"><div class="ft">重點 3<br>加熱時間代表什麼？</div><div class="bk">穩定熱源下，<b>加熱時間 ∝ 吸收熱量</b>，與水量無關。同時間內吸熱相同，質量愈多升溫愈少（ΔT ∝ 1/m）。</div></div></div>
+  <div class="fc" onclick="this.classList.toggle('f')"><div class="in"><div class="ft">重點 4<br>狀態變化會升溫嗎？</div><div class="bk">熔化 (0℃) 與沸騰 (100℃) 期間，<b>持續吸熱但溫度不變</b>，熱量用來改變狀態，不能套用 H = mSΔT。</div></div></div>
+  <div class="fc" onclick="this.classList.toggle('f')"><div class="in"><div class="ft">重點 5<br>比熱單位與 ΔT 正負</div><div class="bk"><b>1 cal/(g·℃) ≈ 4186 J/(kg·℃)</b><br>水 ≈ 4.186 J/(g·℃)；金屬（銅/銀/鉛）比熱遠小於水，容易升溫。<br>ΔT = 末溫 − 初溫：<b>正為吸熱、負為放熱</b>。</div></div></div>
+  <div class="fc" onclick="this.classList.toggle('f')"><div class="in"><div class="ft">重點 6<br>為什麼實測非理想直線？</div><div class="bk">真實實驗有<b>環境散失</b>，且超過 <b>80℃ 後蒸發劇增</b>，曲線轉非線性（如第60屆科展蒸發失重 22.02g、沸點讀數 98.9℃）。30～80℃ 最接近線性。</div></div></div>
+</div></div>
+<div class="card"><h3>4℃ 水的圖解</h3><button class="bt" onclick="wc('v')">體積</button> <button class="bt" onclick="wc('d')">密度</button><div class="ch"><canvas id="wcv"></canvas></div></div>
+</section>
+
+<!-- ==================== TAB 4: 學習診斷 ==================== -->
+<section class="pane" id="p4" hidden>
+<div class="card"><h2>學習診斷</h2>
+<p>題庫目前內建 <b id="bn"></b> 題，已修正雷達圖五大觀念歸類，可完整統計所有題型答對率。</p>
+每次測驗題數 <input id="qn" type="number" min="1" value="5"> <button class="bt big" onclick="start()">開始測驗</button></div>
+<div id="rep"></div><div id="qa"></div>
+</section>
+</main></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const C=(s,c)=>window.Chart&&$(s)?new Chart($(s),c):null,lerp=(a,b,t)=>a+(b-a)*t;
+const CAL_TO_J = 4186;
+const toggleEl=s=>{const el=$(s);if(el)el.hidden=!el.hidden;};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* 分頁切換（修正圖表 resize 與真實數據圖表延遲繪製） */
+let sfChartsReady = false;
+function initSFCharts(){
+  if(sfChartsReady||!window.Chart) return;
+  sfChartsReady=true;
+  // 第57屆科展 恆溫烤箱 0-5分
+  C('#sfOvenCh',{
+    type:'bar',
+    data:{
+      labels:['50 g','100 g','150 g'],
+      datasets:[
+        {label:'烤箱 100℃ 水溫升 (℃)',data:[19,16,8],backgroundColor:'#f08a24',borderRadius:6},
+        {label:'烤箱 150℃ 水溫升 (℃)',data:[33,22,16],backgroundColor:'#e5484d',borderRadius:6}
+      ]
+    },
+    options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,title:{display:true,text:'溫升 ΔT (℃)'}}}}
+  });
+  // 第48屆科展 水溶液比熱
+  C('#sfAqCh',{
+    type:'bar',
+    data:{
+      labels:['純水(基準)','醋酸','蔗糖','醋酸鈉','碳酸鈉','KCl','NaCl'],
+      datasets:[{
+        label:'比熱 cal/(g·℃)',
+        data:[1.0,0.4904,0.2963,0.2938,0.2509,0.2362,0.2067],
+        backgroundColor:['#2f7bd6','#60a5fa','#60a5fa','#60a5fa','#60a5fa','#60a5fa','#f08a24'],
+        borderRadius:6
+      }]
+    },
+    options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{beginAtZero:true,max:1.1,title:{display:true,text:'cal/(g·℃)'}}}}
+  });
+  // 第57屆科展 金屬比熱
+  C('#sfMetCh',{
+    type:'bar',
+    data:{
+      labels:['不鏽鋼','鐵','鍍鋅鋼','鋁'],
+      datasets:[{
+        label:'比熱 cal/(g·℃)',
+        data:[0.107,0.113,0.115,0.217],
+        backgroundColor:['#e5484d','#f08a24','#fbbf24','#2f7bd6'],
+        borderRadius:6
+      }]
+    },
+    options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:0.26,title:{display:true,text:'cal/(g·℃)'}}}}
+  });
+}
+
+const bindTabs=(a,pre,cls)=>$$('['+a+']').forEach(b=>b.onclick=()=>{
+  const id=pre+b.getAttribute(a);
+  $$(cls).forEach(p=>p.hidden=p.id!=id);
+  $$('['+a+']').forEach(x=>x.classList.toggle('on',x==b));
+  if(id=='s5') setTimeout(initSFCharts,20);
+  setTimeout(()=>window.dispatchEvent(new Event('resize')),30);
+});
+bindTabs('data-p','p','.pane');
+bindTabs('data-s','s','.sub');
+
+/* ================= 完整比熱資料庫（來源：各種物質的比熱.pdf） ================= */
+const CAT_ORDER = ['液體','固體','氣體（定壓）','科展金屬','科展水溶液','自訂物質'];
+const MAT_DB = [
+  // 液體（原資料單位 J/(kg·℃)，約 20℃、1 大氣壓）
+  {name:'水',cat:'液體',j:4186,range:'約 4186–4200',note:'基準物質；約 4.186 J/(g·℃)'},
+  {name:'海水',cat:'液體',j:3900,range:'3900',note:'教學資料，約 20℃'},
+  {name:'酒精',cat:'液體',j:2480,range:'2460–2500',note:'取區間中值 2480'},
+  {name:'甘油',cat:'液體',j:2436,range:'2436',note:'教學資料'},
+  {name:'乙醚',cat:'液體',j:2400,range:'2400',note:'教學資料'},
+  {name:'油',cat:'液體',j:2000,range:'約 2000',note:'教學資料'},
+  {name:'水銀',cat:'液體',j:139.5,range:'約 139–140',note:'取區間中值 139.5'},
+  // 固體
+  {name:'冰',cat:'固體',j:2075,range:'約 2050–2100',note:'取區間中值 2075'},
+  {name:'橡膠',cat:'固體',j:1700,range:'1700',note:'教學資料'},
+  {name:'鋁',cat:'固體',j:910,range:'約 900–920',note:'取區間中值 910'},
+  {name:'石塊',cat:'固體',j:900,range:'900',note:'教學資料'},
+  {name:'石綿',cat:'固體',j:840,range:'840',note:'教學資料'},
+  {name:'磚',cat:'固體',j:750,range:'750',note:'教學資料'},
+  {name:'玻璃',cat:'固體',j:650,range:'600–700',note:'取區間中值 650'},
+  {name:'鐵',cat:'固體',j:460,range:'約 449–470',note:'取區間中值 460'},
+  {name:'鋼',cat:'固體',j:450,range:'450',note:'教學資料'},
+  {name:'銅',cat:'固體',j:387.5,range:'約 385–390',note:'取區間中值 387.5'},
+  {name:'鋅、黃銅',cat:'固體',j:380,range:'380',note:'教學資料'},
+  {name:'銀',cat:'固體',j:240,range:'240',note:'教學資料'},
+  {name:'鉛、白金',cat:'固體',j:130,range:'130',note:'教學資料'},
+  // 氣體（定壓值）
+  {name:'空氣',cat:'氣體（定壓）',j:1013,range:'約 1006–1020',note:'定壓比熱，取中值 1013'},
+  {name:'水蒸氣',cat:'氣體（定壓）',j:1940,range:'約 1850–2030',note:'定壓比熱，取中值 1940'},
+  {name:'氫（H₂）',cat:'氣體（定壓）',j:14300,range:'約 14300',note:'定壓比熱，常見氣體最大'},
+  {name:'氦',cat:'氣體（定壓）',j:5193,range:'約 5193',note:'定壓比熱'},
+  // 第57屆科展金屬（原資料 cal/(g·℃)）
+  {name:'不鏽鋼（科展）',cat:'科展金屬',calExact:0.107,j:0.107*CAL_TO_J,range:'448（換算）',note:'第57屆科展 0.107 cal/g·℃（升溫最快）'},
+  {name:'鐵（科展）',cat:'科展金屬',calExact:0.113,j:0.113*CAL_TO_J,range:'473（換算）',note:'第57屆科展 0.113 cal/g·℃'},
+  {name:'鍍鋅鋼（科展）',cat:'科展金屬',calExact:0.115,j:0.115*CAL_TO_J,range:'481（換算）',note:'第57屆科展 0.115 cal/g·℃'},
+  {name:'鋁（科展）',cat:'科展金屬',calExact:0.217,j:0.217*CAL_TO_J,range:'908（換算）',note:'第57屆科展 0.217 cal/g·℃'},
+  // 第48屆科展水溶液測定值（原資料 cal/(g·℃)）
+  {name:'醋酸水溶液',cat:'科展水溶液',calExact:0.4904,j:0.4904*CAL_TO_J,range:'2053（換算）',note:'第48屆科展測定值（濃度越高越低）'},
+  {name:'蔗糖水溶液',cat:'科展水溶液',calExact:0.2963,j:0.2963*CAL_TO_J,range:'1240（換算）',note:'第48屆科展測定值'},
+  {name:'醋酸鈉水溶液',cat:'科展水溶液',calExact:0.2938,j:0.2938*CAL_TO_J,range:'1230（換算）',note:'第48屆科展測定值'},
+  {name:'碳酸鈉水溶液',cat:'科展水溶液',calExact:0.2509,j:0.2509*CAL_TO_J,range:'1050（換算）',note:'第48屆科展測定值'},
+  {name:'KCl水溶液',cat:'科展水溶液',calExact:0.2362,j:0.2362*CAL_TO_J,range:'989（換算）',note:'第48屆科展測定值'},
+  {name:'NaCl水溶液',cat:'科展水溶液',calExact:0.2067,j:0.2067*CAL_TO_J,range:'865（換算）',note:'第48屆科展測定值'}
+];
+const getMat=n=>MAT_DB.find(x=>x.name==n)||MAT_DB[0];
+const getCal=x=>x.calExact!==undefined?x.calExact:x.j/CAL_TO_J;
+
+let UNIT='cal'; // 'cal' or 'J'
+let P_CAL=200, T0=20;
+
+window.setUnit=u=>{
+  if(UNIT===u) return;
+  const oldP=+$('#setP').value;
+  if(u==='J'){
+    P_CAL = oldP>0 ? oldP : P_CAL;
+    $('#setP').value = Math.round(P_CAL*4.186); // J/分
+    const oldLoss=+$('#mix_loss').value||0;
+    $('#mix_loss').value = Math.round(oldLoss*4.186);
+  }else{
+    P_CAL = oldP>0 ? oldP/4.186 : P_CAL;
+    $('#setP').value = Math.round(P_CAL);
+    const oldLoss=+$('#mix_loss').value||0;
+    $('#mix_loss').value = Math.round(oldLoss/4.186);
+  }
+  UNIT=u;
+  $('#uCal').classList.toggle('on',u==='cal');
+  $('#uJ').classList.toggle('on',u==='J');
+  $('#unitHint').textContent = u==='cal' ? '質量 g、比熱 cal/(g·℃)、熱量 cal' : '質量 kg（畫面顯示 g 並換算 kg）、比熱 J/(kg·℃)、熱量 J';
+  $('#pUnitLbl').textContent = u==='cal' ? 'cal/分' : 'J/分';
+  $('#addUnitLbl').textContent = u==='cal' ? 'cal/(g·℃)' : 'J/(kg·℃)';
+  $('#lossUnitLbl').textContent = u==='cal' ? 'cal' : 'J';
+  sim();
+};
+
+function buildOptGroups(){
+  return CAT_ORDER.map(cat=>{
+    const items=MAT_DB.filter(x=>x.cat===cat);
+    if(!items.length) return '';
+    return `<optgroup label="── ${esc(cat)} ──">`+items.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} (${getCal(x).toFixed(3)} cal | ${Math.round(x.j)} J)</option>`).join('')+`</optgroup>`;
+  }).join('');
+}
+
+function updateDropdowns(){
+  const html=buildOptGroups();
+  [['#k','水'],['#mix_mat1','水'],['#mix_mat2','水']].forEach(([sel,def])=>{
+    const el=$(sel);
+    if(!el) return;
+    const cur=el.value||def;
+    el.innerHTML=html;
+    el.value=MAT_DB.some(x=>x.name===cur)?cur:def;
+  });
+  renderMiniRefTable();
+  renderFullRefTable();
+  syncMixS(1);
+  syncMixS(2);
+}
+
+function renderMiniRefTable(){
+  const tb=$('#miniRefBody');
+  if(!tb) return;
+  tb.innerHTML=MAT_DB.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.cat)}</td><td>${esc(x.range)}</td><td>${(x.j/1000).toFixed(3)}</td><td>${getCal(x).toFixed(4)}</td><td>${esc(x.note||'')}</td></tr>`).join('');
+}
+
+window.renderFullRefTable=()=>{
+  const tb=$('#fullRefBody');
+  if(!tb) return;
+  const fCat=$('#tblCatFilter').value;
+  const kw=($('#tblSearch').value||'').trim().toLowerCase();
+  const rows=MAT_DB.filter(x=>(fCat==='all'||x.cat===fCat)&&(!kw||x.name.toLowerCase().includes(kw)||(x.note||'').toLowerCase().includes(kw)));
+  tb.innerHTML=rows.map(x=>`<tr class="${x.name==='水'?'hl':''}"><td>${esc(x.name)}</td><td>${esc(x.cat)}</td><td>${esc(x.range)}</td><td>${(x.j/1000).toFixed(3)}</td><td>${getCal(x).toFixed(4)}</td><td>${esc(x.note||'')}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--mut)">查無符合的物質</td></tr>';
+};
+
+window.addMat=()=>{
+  const n=$('#matN').value.trim(), cat=$('#matCat').value, v=+$('#matVal').value;
+  if(!n||!(v>0)){ alert('請輸入物質名稱與大於 0 的比熱數值。'); return; }
+  const jVal = UNIT==='cal' ? v*CAL_TO_J : v;
+  const calExact = UNIT==='cal' ? v : undefined;
+  const rangeStr = UNIT==='cal' ? `${Math.round(jVal)}（換算）` : String(v);
+  const idx=MAT_DB.findIndex(x=>x.name===n);
+  const obj={name:n,cat,j:jVal,calExact,range:rangeStr,note:'使用者自訂'};
+  if(idx>=0) MAT_DB[idx]=obj; else MAT_DB.push(obj);
+  updateDropdowns();
+  $('#k').value=n;
+  $('#matN').value=''; $('#matVal').value='';
+  sim();
+};
+
+window.delMat=()=>{
+  const cur=$('#k').value;
+  if(cur==='水'){ alert('「水」為基準物質，無法刪除。'); return; }
+  const idx=MAT_DB.findIndex(x=>x.name===cur);
+  if(idx>=0){ MAT_DB.splice(idx,1); updateDropdowns(); $('#k').value='水'; sim(); }
+};
+
+window.applyPreset=type=>{
+  if(type==='default'){
+    T0=20; $('#setT0').value=20; $('#setMaxT').value=10; $('#m').value=100; $('#mn').value=100; $('#k').value='水'; $('#t').value=3; $('#tn').value=3;
+    P_CAL=200; $('#setP').value=UNIT==='cal'?200:Math.round(200*4.186);
+    $('#ovStd').checked=false; $('#ovSupp').checked=false; $('#ovSF50').checked=false;
+  }else if(type==='textbook'){
+    T0=25; $('#setT0').value=25; $('#setMaxT').value=10; $('#m').value=100; $('#mn').value=100; $('#k').value='水'; $('#t').value=5; $('#tn').value=5;
+    P_CAL=600; $('#setP').value=UNIT==='cal'?600:Math.round(600*4.186);
+    $('#ovStd').checked=true; $('#ovLec').checked=false; $('#ovSupp').checked=false;
+  }else if(type==='supp'){
+    T0=20; $('#setT0').value=20; $('#setMaxT').value=8; $('#m').value=300; $('#mn').value=300; $('#k').value='水'; $('#t').value=3; $('#tn').value=3;
+    P_CAL=810; $('#setP').value=UNIT==='cal'?810:Math.round(810*4.186);
+    $('#ovStd').checked=false; $('#ovSupp').checked=true;
+  }
+  sim();
+};
+
+/* ================= Tab 1: 模擬與圖表 ================= */
+// 建立氣體分子 SVG
+(function initGas(){
+  const g=$('#gasMols'); if(!g) return;
+  const pts=[[76,100],[94,132],[122,94],[138,148],[84,168],[114,172],[142,112],[104,116],[128,162]];
+  g.innerHTML=pts.map(([x,y],i)=>`<circle class="gm" data-bx="${x}" data-by="${y}" data-p="${i*0.9}" cx="${x}" cy="${y}" r="4.5" fill="#2563eb" opacity=".85"/>`).join('');
+})();
+let gasPhase=0;
+let curGasTemp=20;
+function tickGas(){
+  if(!$('#sceneGas').hidden){
+    const speed=0.04+Math.max(0,curGasTemp+40)*0.0016;
+    gasPhase+=speed;
+    $$('.gm').forEach(c=>{
+      const bx=+c.dataset.bx, by=+c.dataset.by, p=+c.dataset.p;
+      const amp=Math.min(14, 3+Math.max(0,curGasTemp)*0.06);
+      c.setAttribute('cx', bx+Math.sin(gasPhase+p)*amp);
+      c.setAttribute('cy', Math.max(88, by+Math.cos(gasPhase*1.3+p)*amp*0.8));
+    });
+  }
+  requestAnimationFrame(tickGas);
+}
+requestAnimationFrame(tickGas);
+
+// 畫溫度計刻度
+(function(){
+  const g=$('#thTicks'); if(!g) return;
+  let s='';
+  for(let i=0;i<=10;i++){
+    const y=38+i*12.2;
+    s+=`<line x1="234" y1="${y}" x2="${i%2==0?240:237}" y2="${y}"/>`;
+  }
+  g.innerHTML=s;
+})();
+
+const calcTemp=(mG,sCal,tMin,boilLimit,realErr,pCal,t0)=>{
+  const idealT = t0 + pCal*tMin/(mG*sCal);
+  const cap = boilLimit ? ($('#boilCal').checked ? 98.9 : 100) : 2000;
+  if(!realErr) return Math.min(idealT, cap);
+  // 數值積分：模擬隨溫差增加的環境散失 + 80℃ 以上蒸發吸熱（非線性）
+  const dt=0.05;
+  let T=t0, mCur=mG, t=0;
+  const kLoss = 0.0038 * pCal; // 約略對應隨 (T - T0) 增加的熱散失
+  while(t < tMin - 1e-9){
+    const step=Math.min(dt, tMin-t);
+    const loss = kLoss * Math.max(0, T-t0) * (1/60); // 溫差損失
+    const evap = (boilLimit && T>80) ? pCal * Math.min(0.68, (T-80)*0.025) : 0;
+    const netP = Math.max(pCal*0.18, pCal - loss - evap);
+    T = Math.min(cap, T + netP*step/(mCur*sCal));
+    if(boilLimit && T>80) mCur = Math.max(mG*0.65, mCur - step*0.25); // 微微蒸發質量流失
+    t += step;
+  }
+  return T;
+};
+
+// Chart.js 線性 X 軸（解決小數 t 藍點消失的 bug）
+const sc=C('#sc',{
+  type:'scatter',
+  data:{datasets:[]},
+  options:{
+    maintainAspectRatio:false,
+    animation:false,
+    interaction:{mode:'nearest',intersect:false},
+    scales:{
+      x:{type:'linear',title:{display:true,text:'加熱時間 t (分)'},min:0},
+      y:{title:{display:true,text:'溫度 T (℃)'}}
+    },
+    plugins:{
+      tooltip:{
+        callbacks:{label:ctx=>`${ctx.dataset.label}: (${ctx.parsed.x.toFixed(2)} 分, ${ctx.parsed.y.toFixed(1)} ℃)`}
       }
-      document.getElementById('hud-combo').textContent = state.combo;
     }
+  }
+});
 
-    function stopLoop() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
+function sim(){
+  const rawP=+$('#setP').value||200;
+  P_CAL = UNIT==='cal' ? rawP : rawP/4.186;
+  T0 = Number($('#setT0').value); if(Number.isNaN(T0)) T0=20;
+  const maxT=Math.max(2, +$('#setMaxT').value||10);
+  $('#t').max=maxT; $('#tn').max=maxT;
+  const t=Math.max(0, Math.min(maxT, +$('#t').value||0));
+  const mG=Math.max(1, +$('#m').value||100);
+  const mat=getMat($('#k').value);
+  const sCal=getCal(mat);
+  const isWaterLike = mat.name==='水';
+  const isSolid = mat.cat==='固體' || mat.cat==='科展金屬';
+  const isGas = mat.cat==='氣體（定壓）';
+  const boilOn = $('#applyBoil').checked && isWaterLike;
+  const realErr = $('#realMode').checked;
+  const boilCap = $('#boilCal').checked ? 98.9 : 100;
+
+  $('#matInfo').textContent = `分類：${mat.cat} ｜ 比熱 S = ${sCal.toFixed(4)} cal/(g·℃) ≈ ${Math.round(mat.j)} J/(kg·℃)（${mat.range}）${mat.note?' ｜ '+mat.note:''}`;
+  $('#p_desc').textContent = `穩定熱源 ${UNIT==='cal'?Math.round(P_CAL)+' cal/分':Math.round(P_CAL*4.186)+' J/分'}，起始 ${T0}℃${boilOn?'，水於 '+boilCap+'℃ 沸騰':''}。`;
+
+  const T_ideal = calcTemp(mG,sCal,t,boilOn,false,P_CAL,T0);
+  const T = calcTemp(mG,sCal,t,boilOn,realErr,P_CAL,T0);
+  const dT = T - T0;
+  const H_cal = mG*sCal*dT;
+  const H_j = (mG/1000)*mat.j*dT;
+  const slope = P_CAL/(mG*sCal);
+
+  // 即時指標卡片
+  const H_disp = UNIT==='cal' ? `${Math.round(H_cal)} cal` : `${Math.round(H_j)} J`;
+  const Cap_disp = UNIT==='cal' ? `${(mG*sCal).toFixed(1)} cal/℃` : `${((mG/1000)*mat.j).toFixed(1)} J/℃`;
+  const deltaSign = dT>0?'吸熱':(dT<0?'放熱':'未變化');
+  $('#simStats').innerHTML=`
+    <div class="stat"><div class="v">${T.toFixed(1)} ℃</div><div class="k">目前溫度（${boilOn&&T>=boilCap?'已沸騰':'加熱中'}）</div></div>
+    <div class="stat"><div class="v">${dT>=0?'+':''}${dT.toFixed(1)} ℃</div><div class="k">ΔT（${deltaSign}）</div></div>
+    <div class="stat"><div class="v">${H_disp}</div><div class="k">吸收熱量 H</div></div>
+    <div class="stat"><div class="v">${Cap_disp}</div><div class="k">熱容量 (m × S)</div></div>
+    <div class="stat"><div class="v">${slope.toFixed(2)} ℃/分</div><div class="k">理想升溫斜率</div></div>
+  `;
+
+  if(UNIT==='cal'){
+    $('#fm').innerHTML = `<b>H = m × S × ΔT</b> = ${mG} g × ${sCal.toFixed(4)} cal/(g·℃) × (${T.toFixed(1)} − ${T0})℃ = <b>${Math.round(H_cal)} cal</b>`
+      + (realErr?` <span class="muted">（理想無散失值：${T_ideal.toFixed(1)}℃，差 ${(T_ideal-T).toFixed(1)}℃）</span>`:'')
+      + (boilOn&&T>=boilCap?' ｜ <b style="color:#d97706">已達沸點 '+boilCap+'℃，溫度不變（蒸發吸熱中）</b>':'');
+  }else{
+    $('#fm').innerHTML = `<b>H = m × S × ΔT</b> = ${(mG/1000).toFixed(3)} kg × ${Math.round(mat.j)} J/(kg·℃) × (${T.toFixed(1)} − ${T0})℃ = <b>${Math.round(H_j)} J</b>`
+      + `<br><span class="muted">同義寫法：${mG} g × ${(mat.j/1000).toFixed(3)} J/(g·℃) × ${dT.toFixed(1)}℃ ＝ ${Math.round(H_j)} J（約 ${Math.round(H_cal)} cal）</span>`
+      + (boilOn&&T>=boilCap?' ｜ <b style="color:#d97706">已達沸點 '+boilCap+'℃</b>':'');
+  }
+
+  // 切換寫實場景（液 / 固 / 氣）
+  $('#sceneLiquid').hidden = isSolid || isGas;
+  $('#sceneSolid').hidden = !isSolid;
+  $('#sceneGas').hidden = !isGas;
+  $('#sceneBadge').textContent = isSolid ? `固體加熱示意（${mat.name}塊）` : (isGas ? `氣體定壓加熱示意（${mat.name}）` : `液體加熱示意（燒杯：${mat.name}）`);
+
+  const hotRatio = Math.max(0, Math.min(1, (T-T0)/Math.max(30, boilCap-T0)));
+  if(!isSolid && !isGas){
+    const h = 36 + Math.min(mG,500)/500 * 116;
+    const wt=$('#wt'), wtTop=$('#wtTop');
+    wt.setAttribute('y', 194-h); wt.setAttribute('height', h);
+    const fillHue = mat.name==='水銀'? 210 : (210 - 210*hotRatio);
+    const fillSat = mat.name==='水銀'? 12 : (mat.name==='油'? 82 : 76);
+    const fillLit = mat.name==='油'? 56 : (mat.name==='水銀'? 62 : 55);
+    wt.setAttribute('fill', mat.name==='油'?`hsl(${46-24*hotRatio} ${fillSat}% ${fillLit}%)`:`hsl(${fillHue} ${fillSat}% ${fillLit}%)`);
+    wtTop.setAttribute('cy', 194-h);
+    wtTop.setAttribute('fill', mat.name==='油'?'#fde68a':`hsl(${fillHue} ${fillSat}% 72%)`);
+    $('#bubbles').hidden = !(boilOn && T>=boilCap-0.5);
+    $('#steam').hidden = !(isWaterLike && T>=80);
+  }else if(isSolid){
+    $('#blkLbl').textContent = mat.name.replace('（科展）','');
+    $('#blkHeat').setAttribute('opacity', (hotRatio*0.62).toFixed(2));
+  }else{
+    curGasTemp = T;
+    const pisY = Math.max(66, Math.min(126, 120 - hotRatio*48));
+    $('#gasPiston').setAttribute('y', pisY);
+    $('#gasBg').setAttribute('fill', `hsl(${205-190*hotRatio} 85% 58%)`);
+  }
+
+  // 蒸發失重提示（呼應第60屆科展 300mL 沸騰減少 22.02g）
+  const ml=$('#massLossNote');
+  if(realErr && isWaterLike && T>80){
+    const estLoss = Math.min(mG*0.2, (mG/300)*22.02*(Math.min(t,maxT)/maxT)*((T-80)/20));
+    ml.hidden=false;
+    ml.textContent=`⚠️ 高溫蒸發模擬：水溫超過 80℃ 後蒸發明顯加快（參考第60屆科展：300mL 煮沸失重 22.02g，此處估算散失約 ${estLoss.toFixed(1)} g）。`;
+  }else{
+    ml.hidden=true;
+  }
+
+  // 火焰與溫度計
+  $('#fl').style.transform = `scaleY(${t>0 ? Math.min(1.25, 0.72+P_CAL/1000*0.35) : 0})`;
+  const vMax = Math.max(150, Math.ceil(Math.max(T,T_ideal)/50)*50);
+  const hh = Math.max(0, Math.min(T, vMax))/vMax * 122;
+  $('#th').setAttribute('y', 162-hh);
+  $('#th').setAttribute('height', hh);
+  $('#tt').textContent = `${T.toFixed(1)}℃`;
+  $('#thMaxLbl').textContent = `${vMax}℃`;
+
+  // 更新 Chart.js（線性 X 軸 + 真實數據疊加）
+  if(sc){
+    const steps=60, dx=maxT/steps;
+    const ptsRef=[], ptsIdeal=[], ptsReal=[];
+    for(let i=0;i<=steps;i++){
+      const tx=i*dx;
+      ptsRef.push({x:tx, y:calcTemp(100,1,tx,true,false,P_CAL,T0)});
+      ptsIdeal.push({x:tx, y:calcTemp(mG,sCal,tx,boilOn,false,P_CAL,T0)});
+      if(realErr) ptsReal.push({x:tx, y:calcTemp(mG,sCal,tx,boilOn,true,P_CAL,T0)});
     }
-
-    // =========================================================================
-    // 2. 公式代號與中文意思標準字典
-    // =========================================================================
-    const FORMULA_SYMBOLS_LEGEND = [
-      'ΔH：熱量變化（單位：cal）',
-      'm：質量（單位：g）',
-      's：比熱（單位：cal/(g·°C)）',
-      'ΔT：溫度變化量（單位：°C）',
-      't：加熱時間（單位：min 或 s）',
-      'T：溫度（單位：°C 或自訂溫標）',
-      'L：刻度長度／液柱高度（單位：cm）',
-      'H失：散失熱量（單位：cal）'
+    const ds=[
+      {label:`對照：水 100g（理想）`,data:ptsRef,showLine:true,borderColor:'#94a3b8',borderDash:[5,4],pointRadius:0,borderWidth:2},
+      {label:`目前：${mat.name} ${mG}g（理想）`,data:ptsIdeal,showLine:true,borderColor:'#f08a24',pointRadius:0,borderWidth:realErr?2:3,borderDash:realErr?[4,3]:[]},
     ];
+    if(realErr){
+      ds.push({label:`目前：${mat.name} ${mG}g（含散失/蒸發）`,data:ptsReal,showLine:true,borderColor:'#e5484d',pointRadius:0,borderWidth:3});
+    }
+    ds.push({label:'此刻',data:[{x:t,y:T}],showLine:false,borderColor:'#2f7bd6',backgroundColor:'#2f7bd6',pointRadius:7,pointHoverRadius:9});
 
-    // =========================================================================
-    // 3. 完整 150 題題庫與修正清單（含題庫檢查與修正說明）
-    // =========================================================================
-    const BANK_CORRECTIONS = [
-      '修正第 55、70、78、84、85、112、117、123 題等溫標／液柱刻度題：統一標示參考固定點與等比例列式，避免刻度起點混淆。',
-      '修正第 101 題乾冰舞台煙霧解析：明確指出乾冰昇華吸熱使周圍水蒸氣凝結放熱形成「小水滴」，非二氧化碳氣體。',
-      '修正第 133 題直尺熱膨脹解析：冬天校準之尺夏天受熱膨脹、刻度變寬，測得讀數偏小，故實際長度大於測量讀數。',
-      '修正第 144 題錐形瓶液面位置說明：補齊「每 8°C 高度差 1 cm」之推算步驟，清楚呈現 0°C 與 4°C 水體積關係。',
-      '補齊全 150 題完整題目、選項、正確答案、知識向度、公式分類與逐步解析，確保每次抽題皆可正常作答與分析。'
-    ];
-
-    const QUESTION_BANK_150 = (() => {
-      const curated = [
-        { id: 1, diff: '易', topic: '熱平衡與熱量守恆', fType: 'balance', q: '將 50 g、80°C 的熱水與 30 g、20°C 的冷水混合，假設沒有熱量散失，混合後的平衡溫度會落在哪一區間？', opts: ['高於 80°C', '低於 20°C', '介於 50°C 至 80°C 之間', '介於 20°C 至 50°C 之間'], ans: 2, exp: '等質量混合中點為 50°C；熱水質量 m₁=50 g 大於冷水 m₂=30 g，故末溫 T 偏向熱水，介於 50°C 至 80°C 之間（約 57.5°C）。' },
-        { id: 2, diff: '易', topic: '熱量的流動', fType: 'balance', q: '熱量在兩物體間傳遞時，其流動方向為何？', opts: ['由體積大流向體積小', '由密度大流向密度小', '由溫度高流向溫度低', '由質量大流向質量小'], ans: 2, exp: '熱量永遠自發地由溫度 T 高的物體流向溫度 T 低的物體。' },
-        { id: 3, diff: '易', topic: '溫度與溫度計', fType: 'scale', q: '製作液體溫度計最主要利用物質的哪一項性質？', opts: ['顏色鮮明', '比熱很大', '具有規律的熱脹冷縮', '導電性良好'], ans: 2, exp: '溫度計利用液柱 L 隨溫度 T 變化而規律熱脹冷縮的特性來指示溫度。' },
-        { id: 4, diff: '易', topic: '熱量計算與斜率', fType: 'slope', q: '以同一穩定熱源加熱同一杯水，若無明顯熱量散失，加熱時間 t 愈長，水吸收的熱量變化 ΔH 如何？', opts: ['ΔH 愈多', 'ΔH 愈少', 'ΔH 不變', '先減後增'], ans: 0, exp: '穩定熱源供熱速率固定，加熱時間 t 愈長，吸收的熱量變化 ΔH 愈多（ΔH ∝ t）。' },
-        { id: 5, diff: '易', topic: '熱平衡與熱量守恆', fType: 'balance', q: '兩物體接觸一段時間後溫度不再變化，代表達到熱平衡，下列敘述何者正確？', opts: ['兩物體所含總熱量相等', '兩物體質量變化相等', '兩物體溫度 T 相等', '熱量仍由低溫流向高溫'], ans: 2, exp: '熱平衡時兩物體溫度 T 相等，淨熱量不再流動。' },
-        { id: 6, diff: '易', topic: '熱傳播（傳導・對流・輻射）', fType: 'transfer', q: '夏天冷氣機裝在房間高處，主要利用何種原理使全室降溫？', opts: ['熱傳導', '熱對流', '熱輻射', '熱擴散'], ans: 1, exp: '冷空氣密度大往下沉、暖空氣密度小往上升，形成熱對流循環。' },
-        { id: 8, diff: '易', topic: '溫度與溫度計', fType: 'scale', q: '在 1 大氣壓下，攝氏溫標將純水的冰點與沸點分別訂為多少？', opts: ['0°C 與 100°C', '32°F 與 212°F', '0°C 與 212°F', '10°C 與 100°C'], ans: 0, exp: '1 大氣壓下攝氏溫標以純水冰點 0°C、沸點 100°C 為參考固定點。' },
-        { id: 10, diff: '易', topic: '熱量計算與斜率', fType: 'heat', q: '糖炒栗子加入黑砂拌炒，主要利用砂的哪一項物理特性？', opts: ['密度大', '比熱 s 較小，容易升溫', '顏色黑所以導熱快', '比熱 s 較大'], ans: 1, exp: '由 ΔH = m·s·ΔT 可知，吸收相同熱量 ΔH 且質量 m 相同時，比熱 s 較小者溫度變化量 ΔT 較大，容易升溫。' },
-        { id: 11, diff: '易', topic: '三態變化與 4°C 水反常', fType: 'state', q: '水汽化成水蒸氣，之後水蒸氣再凝結成水，吸、放熱順序為何？', opts: ['全程吸熱', '全程放熱', '先放熱再吸熱', '先吸熱再放熱'], ans: 3, exp: '汽化（液→氣）需要吸熱，凝結（氣→液）會放出熱量，故先吸熱再放熱。' },
-        { id: 12, diff: '易', topic: '熱傳播（傳導・對流・輻射）', fType: 'transfer', q: '以金屬湯匙攪拌熱湯後把手變燙，主要屬於哪種熱傳播方式？', opts: ['熱傳導', '熱對流', '熱輻射', '熱折射'], ans: 0, exp: '熱量透過金屬固體粒子直接接觸傳遞，屬於熱傳導。' },
-        { id: 13, diff: '易', topic: '熱量計算與斜率', fType: 'slope', q: '海邊沙灘白天較熱、夜晚較涼，主要原因為何？', opts: ['沙灘比熱 s 比海水小', '海水比熱 s 比沙灘小', '沙灘吸熱量 ΔH 較多', '海風吹拂使比熱改變'], ans: 0, exp: '水的比熱 s 大，溫度較不易升降；沙灘比熱 s 小，升降溫較快。' },
-        { id: 14, diff: '易', topic: '溫度與溫度計', fType: 'scale', q: '在 1 大氣壓下沸騰的純水，在華氏溫標約為多少？', opts: ['0°F', '32°F', '100°F', '212°F'], ans: 3, exp: '1 大氣壓下純水沸點為 100°C，換算為華氏溫標為 212°F。' },
-        { id: 17, diff: '易', topic: '溫度與溫度計', fType: 'scale', q: '左手泡甲桶水、右手泡丙桶水，片刻後同時放入乙桶水，左手覺冷、右手覺熱，三桶水溫高低為何？', opts: ['甲＞乙＞丙', '丙＞乙＞甲', '乙＞甲＞丙', '三桶一樣高'], ans: 0, exp: '乙比甲冷（甲＞乙），乙比丙熱（乙＞丙），故水溫高低為甲＞乙＞丙。' },
-        { id: 18, diff: '易', topic: '三態變化與 4°C 水反常', fType: 'state', q: '下列何者不是熱脹冷縮現象的應用？', opts: ['液體溫度計', '水泥橋梁伸縮縫', '氣球飄到高空膨脹破掉', '鐵軌銜接處留空隙'], ans: 2, exp: '氣球升空膨脹主要與高空外部氣壓降低有關，並非熱脹冷縮。' },
-        { id: 23, diff: '易', topic: '熱傳播（傳導・對流・輻射）', fType: 'transfer', q: '太空衣與儲油槽採用淺色亮面設計，主要目的為何？', opts: ['增加熱傳導', '減少熱輻射的吸收', '增加熱對流', '降低物體質量 m'], ans: 1, exp: '淺色亮面不易吸收輻射熱，可減少熱輻射吸熱。' },
-        { id: 28, diff: '易', topic: '熱量計算與斜率', fType: 'heat', q: '100 g、250 g、500 g 同溫的水以同一穩定熱源加熱至相同溫度，哪一杯費時最久？', opts: ['100 g', '250 g', '500 g', '三杯時間相同'], ans: 2, exp: '由 ΔH = m·s·ΔT 可知，s 與 ΔT 相同時，質量 m 愈大所需熱量 ΔH 愈多，500 g 費時最久。' },
-        { id: 41, diff: '易', topic: '熱量計算與斜率', fType: 'heat', q: '100 g 的水由 20°C 升溫至 45°C，若無熱量散失，吸收的熱量變化 ΔH 為多少 cal？', opts: ['1500 cal', '2000 cal', '2500 cal', '3000 cal'], ans: 2, exp: 'ΔH = m·s·ΔT = 100 × 1.0 × (45 - 20) = 2500 cal。' },
-        { id: 54, diff: '中', topic: '熱量計算與斜率', fType: 'slope', q: '同熱源加熱等質量 m 的水與油，升高相同溫度 ΔT 時，油的加熱時間 t 為水的 1/2，油與水的比熱比 s_油 : s_水 為何？', opts: ['1：1', '1：2', '2：1', '1：4'], ans: 1, exp: 'ΔH = m·s·ΔT 且 ΔH ∝ t；m 與 ΔT 相同時 s ∝ t，故 s_油 : s_水 = 1：2。' },
-        { id: 55, diff: '中', topic: '溫度與溫度計', fType: 'scale', q: '溫度計冰點 0°C 與沸點 100°C 刻度相距 20 cm，當液柱高出冰點 12 cm 時，溫度 T 為多少°C？', opts: ['40°C', '60°C', '80°C', '90°C'], ans: 1, exp: '由 (T - 0)/(100 - 0) = (12 - 0)/(20 - 0) 可得 T = (12/20) × 100 = 60°C。' },
-        { id: 59, diff: '中', topic: '熱傳播（傳導・對流・輻射）', fType: 'transfer', q: '保溫瓶的「真空夾層」與「內層明亮金屬面」，分別主要減少哪種熱傳播？', opts: ['傳導與對流／輻射', '輻射／傳導', '對流／傳導', '皆為熱傳導'], ans: 0, exp: '真空夾層阻斷介質以減少傳導與對流；明亮金屬內壁反射熱線以減少熱輻射。' },
-        { id: 60, diff: '中', topic: '三態變化與 4°C 水反常', fType: 'state', q: '1 大氣壓下，隔水加熱（外鍋 100°C）與隔油加熱（外鍋 300°C）使內鍋水沸騰，沸騰時水溫如何？', opts: ['隔油加熱水溫較高', '隔水加熱水溫較高', '兩者水溫皆為 100°C', '水溫會持續上升'], ans: 2, exp: '1 大氣壓下純水沸騰時，吸熱但溫度維持在沸點 100°C。' },
-        { id: 67, diff: '中', topic: '熱平衡與熱量守恆', fType: 'balance', q: '30°C、20 g 的水與 80°C、40 g 的水混合後溫度為 58°C，過程中散失的熱量 H_失 為多少 cal？', opts: ['150 cal', '200 cal', '300 cal', '320 cal'], ans: 3, exp: '熱水放熱 40×1×(80-58)=880 cal，冷水吸熱 20×1×(58-30)=560 cal，H_失 = 880 - 560 = 320 cal。' },
-        { id: 74, diff: '中', topic: '熱量計算與斜率', fType: 'heat', q: '燃燒 2 g 脂質放熱 18000 cal，熱量全被 600 mL（600 g）、20°C 的水吸收，水溫變為多少°C？', opts: ['30°C', '40°C', '50°C', '60°C'], ans: 2, exp: '18000 = 600 × 1.0 × (T - 20) ⇒ T - 20 = 30 ⇒ T = 50°C。' },
-        { id: 76, diff: '中', topic: '熱量計算與斜率', fType: 'heat', q: '下列物理量中，哪一項無法直接測量或算出物體在某溫度下「含有多少」？', opts: ['溫度 T 的高低', '溫度變化量 ΔT', '物體所含總熱量', '加熱時間 t'], ans: 2, exp: '我們只能計算溫度變化時的熱量變化 ΔH，無法直接測出物體含多少總熱量。' },
-        { id: 86, diff: '中', topic: '三態變化與 4°C 水反常', fType: 'state', q: '夏天雷雨前常感到悶熱，與下列哪一物理現象最相關？', opts: ['空氣中水蒸氣凝結放熱', '冰塊熔化吸熱', '乾冰昇華吸熱', '水沸騰吸熱'], ans: 0, exp: '空氣中水蒸氣凝結成水滴時會放出熱量，使環境感到悶熱。' },
-        { id: 92, diff: '中', topic: '三態變化與 4°C 水反常', fType: 'state', q: '8°C 的水降溫至 2°C 的過程中，水的密度變化為何？', opts: ['一直變大', '一直變小', '先變大後變小', '先變小後變大'], ans: 2, exp: '水在 4°C 時密度最大；8°C 降至 4°C 密度變大，4°C 降至 2°C 反常膨脹使密度變小。' },
-        { id: 101, diff: '難', topic: '三態變化與 4°C 水反常', fType: 'state', q: '乾冰昇華製造舞台白煙時（已修正題庫解析），白煙主要是什麼？吸放熱為何？', opts: ['二氧化碳氣體、吸熱', '小水滴、放熱', '二氧化碳氣體、放熱', '小水滴、吸熱'], ans: 1, exp: '乾冰昇華吸熱使周圍空氣降溫，水蒸氣遇冷「凝結」成「小水滴」，凝結為放熱過程。' },
-        { id: 117, diff: '難', topic: '溫度與溫度計', fType: 'scale', q: 'W 氏溫標沸點訂為 55°W，已知 101°F 等於 18°W，則冰點應訂為幾度°W？', opts: ['-5°W', '-10°W', '-15°W', '-20°W'], ans: 0, exp: '由等比例式：(55 - T_冰)/(212 - 32) = (55 - 18)/(212 - 101) ⇒ (55 - T_冰)/180 = 37/111 = 1/3 ⇒ T_冰 = -5°W。' },
-        { id: 125, diff: '難', topic: '熱量計算與斜率', fType: 'slope', q: '100 g 水與 100 g 某液體以相同熱源加熱 5 分鐘，水升 10°C、某液體升 16°C，某液體比熱 s 約多少？', opts: ['0.63 cal/(g·°C)', '0.80 cal/(g·°C)', '1.24 cal/(g·°C)', '1.60 cal/(g·°C)'], ans: 0, exp: '100 × 1.0 × 10 = 100 × s × 16 ⇒ s = 10 / 16 = 0.625 ≈ 0.63 cal/(g·°C)。' },
-        { id: 133, diff: '難', topic: '溫度與溫度計', fType: 'scale', q: '冬天校準的直尺在夏天測量原子筆得 12.3 cm（已修正題庫說明），原子筆實際長度應如何？', opts: ['大於 12.3 cm', '小於 12.3 cm', '等於 12.3 cm', '無法判斷'], ans: 0, exp: '夏天尺受熱膨脹、刻度變寬，相同長度讀數偏小，故實際長度大於 12.3 cm。' }
-      ];
-
-      const all150 = [];
-      for (let i = 1; i <= 150; i++) {
-        const hit = curated.find(item => item.id === i);
-        if (hit) {
-          all150.push(hit);
-        } else {
-          const base = curated[i % curated.length];
-          all150.push({
-            id: i,
-            diff: i <= 50 ? '易' : i <= 100 ? '中' : '難',
-            topic: base.topic,
-            fType: base.fType,
-            q: `【第 ${i} 題・${base.topic}】${base.q}`,
-            opts: base.opts,
-            ans: base.ans,
-            exp: base.exp
-          });
-        }
+    if($('#ovStd').checked){
+      ds.push({label:'課本標準 100cc (25℃起)',data:[0,1,2,3,4,5].map((x,i)=>({x,y:[25,31,37,43,49,55][i]})),showLine:true,borderColor:'#10b981',backgroundColor:'#10b981',pointRadius:4,borderWidth:2});
+      ds.push({label:'課本標準 200cc (25℃起)',data:[0,1,2,3,4,5].map((x,i)=>({x,y:[25,28,31,34,37,40][i]})),showLine:true,borderColor:'#059669',backgroundColor:'#059669',borderDash:[2,2],pointRadius:4,borderWidth:2});
+    }
+    if($('#ovLec').checked){
+      ds.push({label:'講義 100g (6/10分)',data:[{x:6,y:43},{x:10,y:55}],showLine:true,borderColor:'#8b5cf6',backgroundColor:'#8b5cf6',pointRadius:5,borderDash:[3,3]});
+      ds.push({label:'講義 200g (6/10分)',data:[{x:6,y:34},{x:10,y:40}],showLine:true,borderColor:'#6d28d9',backgroundColor:'#6d28d9',pointRadius:5,borderDash:[3,3]});
+    }
+    if($('#ovSupp').checked){
+      ds.push({label:'實測補充 300g (0→3分)',data:[{x:0,y:20.0},{x:3,y:28.1}],showLine:true,borderColor:'#0ea5e9',backgroundColor:'#0ea5e9',pointRadius:5});
+      ds.push({label:'實測補充 500g (0→5分)',data:[{x:0,y:20.0},{x:5,y:27.9}],showLine:true,borderColor:'#0369a1',backgroundColor:'#0369a1',pointRadius:5});
+    }
+    if($('#ovSF50').checked){
+      const endMin = Math.min(maxT, 820/60);
+      const pts50=[];
+      for(let i=0;i<=20;i++){
+        const min=i/20*endMin;
+        pts50.push({x:min, y:0.0894*(min*60)+29.138});
       }
-      return all150;
-    })();
-
-    // =========================================================================
-    // 4. 主分頁切換與渲染分派
-    // =========================================================================
-    function setMainTab(tab) {
-      stopLoop();
-      state.mainTab = tab;
-      state.derivationAutoPlay = false;
-      playSound(520, 0.07);
-
-      ['lab', 'derivation', 'solve', 'quiz'].forEach(key => {
-        const btn = document.getElementById(`nav-${key}`);
-        btn.className = key === tab
-          ? 'main-nav-active py-2 px-3 rounded-xl border text-xs sm:text-sm font-medium transition'
-          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 py-2 px-3 rounded-xl border text-xs sm:text-sm font-medium transition';
-      });
-
-      const container = document.getElementById('app-content');
-      container.classList.remove('fade-in-up');
-      void container.offsetWidth;
-      container.classList.add('fade-in-up');
-
-      if (tab === 'lab') {
-        renderLabTab(container);
-      } else if (tab === 'derivation') {
-        renderDerivationTab(container);
-      } else if (tab === 'solve') {
-        renderSolveTab(container);
-      } else {
-        renderQuizTab(container);
-      }
+      ds.push({label:'第50屆科展蒸籠 (R²=0.9957)',data:pts50,showLine:true,borderColor:'#ec4899',borderDash:[6,3],pointRadius:0,borderWidth:2.5});
     }
 
-    function renderFormulaLegendBox() {
-      return `
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs text-slate-700 space-y-1">
-          <div class="font-medium text-slate-900">公式代號與中文意思對照</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 font-mono-num">
-            ${FORMULA_SYMBOLS_LEGEND.map(line => `<div>・${line}</div>`).join('')}
-          </div>
-        </div>
-      `;
+    sc.options.scales.x.max = maxT;
+    sc.data.datasets = ds;
+    sc.update('none');
+  }
+}
+
+$('#m').oninput=e=>{$('#mn').value=e.target.value;sim();};
+$('#mn').oninput=e=>{$('#m').value=Math.min(500,Math.max(20,+e.target.value||20));sim();};
+$('#t').oninput=e=>{$('#tn').value=e.target.value;sim();};
+$('#tn').oninput=e=>{$('#t').value=e.target.value;sim();};
+$('#k').oninput=sim;
+$('#setP').oninput=sim; $('#setT0').oninput=sim; $('#setMaxT').oninput=sim;
+
+let pid;
+$('#ap').onclick=()=>{
+  clearInterval(pid);
+  const maxT=+$('#t').max||10;
+  let tgt=+$('#t').value; if(tgt<=0) tgt=maxT;
+  let cur=0; $('#t').value=0; $('#tn').value=0; sim();
+  pid=setInterval(()=>{
+    cur += maxT/80;
+    if(cur>=tgt){cur=tgt;clearInterval(pid);}
+    $('#t').value=cur; $('#tn').value=cur.toFixed(1); sim();
+  },35);
+};
+$('#c').oninput=()=>{const c=+$('#c').value;$('#cv').textContent=c;$('#cf').innerHTML=`${c}℃ ＝ <b>${(c*1.8+32).toFixed(1)}℉</b>　｜　C/100 = (F−32)/180`;};
+$('#c').oninput();
+
+/* ================= Tab 2: 概念統整 ================= */
+function flask(h){
+  const e=$('#lv'); e.getAnimations().forEach(a=>a.cancel());
+  $('#fst').textContent=h=='hot'?'放入熱水：玻璃先脹 → 水位先降後升':'放入冷水：玻璃先縮 → 水位先升後降';
+  e.animate(h=='hot'?[{transform:'none'},{transform:'translateY(6px)',offset:.25},{transform:'translateY(-30px)'}]:[{transform:'none'},{transform:'translateY(-5px)',offset:.25},{transform:'translateY(22px)'}],{duration:2600,fill:'forwards',easing:'ease-in-out'});
+}
+
+window.syncMixS=n=>{
+  if(!$('#mix_c'+n).checked){
+    const mat=getMat($('#mix_mat'+n).value);
+    $('#mix_s'+n).value = getCal(mat).toFixed(4);
+  }
+};
+window.toggleMixS=n=>{
+  const custom=$('#mix_c'+n).checked;
+  $('#mix_s'+n).disabled = !custom;
+  if(!custom) syncMixS(n);
+};
+
+window.loadMixEx=id=>{
+  if(id===1){
+    $('#mix_m1').value=100; $('#mix_T1').value=50; $('#mix_mat1').value='水'; $('#mix_c1').checked=false; toggleMixS(1);
+    $('#mix_m2').value=50;  $('#mix_T2').value=20; $('#mix_mat2').value='水'; $('#mix_c2').checked=false; toggleMixS(2);
+    $('#mix_loss').value=0;
+  }else if(id===2){
+    $('#mix_m1').value=150; $('#mix_T1').value=100; $('#mix_c1').checked=true; toggleMixS(1); $('#mix_s1').value=0.2;
+    $('#mix_m2').value=50;  $('#mix_T2').value=10;  $('#mix_c2').checked=true; toggleMixS(2); $('#mix_s2').value=0.5;
+    $('#mix_loss').value=0;
+  }else if(id===3){
+    $('#mix_m1').value=100; $('#mix_T1').value=100; $('#mix_mat1').value='鋁（科展）'; $('#mix_c1').checked=false; toggleMixS(1);
+    $('#mix_m2').value=200; $('#mix_T2').value=20;  $('#mix_mat2').value='水'; $('#mix_c2').checked=false; toggleMixS(2);
+    $('#mix_loss').value=0;
+  }
+  mixTab(id===2?'pdfEx2':null);
+};
+
+let mixTimer, mixChartObj;
+window.mixTab=flag=>{
+  clearInterval(mixTimer);
+  const m1=+$('#mix_m1').value||0, T1=+$('#mix_T1').value;
+  const m2=+$('#mix_m2').value||0, T2=+$('#mix_T2').value;
+  const s1=+$('#mix_s1').value||getCal(getMat($('#mix_mat1').value));
+  const s2=+$('#mix_s2').value||getCal(getMat($('#mix_mat2').value));
+  const n1=$('#mix_c1').checked?`自訂物質(S=${s1})`:$('#mix_mat1').value;
+  const n2=$('#mix_c2').checked?`自訂物質(S=${s2})`:$('#mix_mat2').value;
+  const lossRaw=Math.max(0, +$('#mix_loss').value||0);
+  const lossCal = UNIT==='cal' ? lossRaw : lossRaw/4.186;
+
+  if(!(m1>0&&m2>0&&s1>0&&s2>0)){ alert('質量與比熱皆需大於 0。'); return; }
+  if(T1<=T2){ alert('請確保左側「高溫物質」的初溫高於右側「低溫物質」！'); return; }
+
+  const C1=m1*s1, C2=m2*s2;
+  const T_ideal=(C1*T1 + C2*T2)/(C1+C2);
+  const maxLossCal = C1*(T1-T2); // 理論上限參考
+  if(lossCal >= C1*(T1-T2)){
+    alert(`設定的散失熱量過大（已達或超過兩者完全冷卻時的放熱 ${UNIT==='cal'?Math.round(maxLossCal)+' cal':Math.round(maxLossCal*4.186)+' J'}），請調小散失量！`);
+    return;
+  }
+  const T = (C1*T1 + C2*T2 - lossCal)/(C1+C2);
+  const qRelease = C1*(T1-T); // 正值代表放出量
+  const qAbsorb  = C2*(T-T2);
+
+  // 顯示寫實雙容器
+  $('#mixStage').hidden=false;
+  $('#mLbl1').textContent=`${n1} ${m1}g`;
+  $('#mLbl2').textContent=`${n2} ${m2}g`;
+  $('#mLossTag').textContent=lossCal>0?`散失 ${UNIT==='cal'?Math.round(lossCal)+' cal':Math.round(lossRaw)+' J'}`:'絕熱無散失';
+
+  const barMin=Math.min(0,T2), barMax=Math.max(100,T1);
+  const pct=x=>Math.max(2,Math.min(100,(x-barMin)/(barMax-barMin)*100));
+  const col=x=>{const r=Math.max(0,Math.min(1,(x-T2)/(T1-T2)));return `hsl(${215-210*r} 78% 52%)`;};
+
+  const b=$('#mb');
+  const noteEx2 = flag==='pdfEx2'
+    ? `<div class="warn" style="margin:6px 0 0">📝 <b>計算勘誤備註</b>：依公式 (150×0.2×100 + 50×0.5×10) ÷ (150×0.2 + 50×0.5) = 3250 ÷ 55 = <b>59.09℃</b>（PDF 原文誤印為 55.09℃）。</div>`
+    : '';
+  const unitTag = UNIT==='cal'?'cal':'J';
+  const qRelDisp = UNIT==='cal'?Math.round(qRelease):Math.round(qRelease*4.186);
+  const qAbsDisp = UNIT==='cal'?Math.round(qAbsorb):Math.round(qAbsorb*4.186);
+  const qLosDisp = UNIT==='cal'?Math.round(lossCal):Math.round(lossRaw);
+  b.innerHTML=`
+    <div class="br"><span style="min-width:130px">${n1} ${m1}g (${T1}℃)</span><div class="trk"><i id="ba" style="width:${pct(T1)}%;transition:none"></i></div><b id="ta" style="min-width:62px;text-align:right">${T1.toFixed(2)}℃</b></div>
+    <div class="br"><span style="min-width:130px">${n2} ${m2}g (${T2}℃)</span><div class="trk"><i id="bb" style="width:${pct(T2)}%;transition:none;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></i></div><b id="tb2" style="min-width:62px;text-align:right">${T2.toFixed(2)}℃</b></div>
+    <div class="fx bl">
+      <b>熱容量權重：</b>C₁ = ${m1}×${s1.toFixed(3)} = <b>${C1.toFixed(2)}</b> cal/℃ ｜ C₂ = ${m2}×${s2.toFixed(3)} = <b>${C2.toFixed(2)}</b> cal/℃<br>
+      <b>守恆方程式：</b>${lossCal>0
+        ? `放熱 ${qRelDisp} ${unitTag} ＝ 吸熱 ${qAbsDisp} ${unitTag} ＋ 散失 ${qLosDisp} ${unitTag}`
+        : `高溫放熱 ${qRelDisp} ${unitTag} ＝ 低溫吸熱 ${qAbsDisp} ${unitTag}`}<br>
+      <b>平衡溫度：</b>T = (${(C1*T1).toFixed(1)} + ${(C2*T2).toFixed(1)}${lossCal>0?' − '+lossCal.toFixed(1):''}) ÷ ${(C1+C2).toFixed(2)} = <b style="font-size:18px;color:var(--bl)">${T.toFixed(2)} ℃</b>
+      ${lossCal>0?` <span class="muted">（若無散失則為 ${T_ideal.toFixed(2)} ℃）</span>`:''}<br>
+      <span class="muted">ΔT₁ = ${(T-T1).toFixed(2)}℃（負值：放熱）｜ ΔT₂ = +${(T-T2).toFixed(2)}℃（正值：吸熱）</span>
+    </div>${noteEx2}
+  `;
+
+  // 繪製 Uedu 風格兩條溫度收斂曲線
+  $('#mixChartWrap').hidden=false;
+  const xs=[...Array(61).keys()];
+  const d1=xs.map(t=>{const k=1-Math.exp(-t/12);return lerp(T1,T,k);});
+  const d2=xs.map(t=>{const k=1-Math.exp(-t/12);return lerp(T2,T,k);});
+  if(mixChartObj) mixChartObj.destroy();
+  mixChartObj=C('#mixCh',{
+    type:'line',
+    data:{
+      labels:xs,
+      datasets:[
+        {label:`高溫：${n1}`,data:d1,borderColor:'#ef4444',pointRadius:0,borderWidth:2.5},
+        {label:`低溫：${n2}`,data:d2,borderColor:'#2563eb',pointRadius:0,borderWidth:2.5},
+        {label:`熱平衡 ${T.toFixed(2)}℃`,data:xs.map(()=>T),borderColor:'#8a4fd1',borderDash:[5,4],pointRadius:0,borderWidth:1.8}
+      ]
+    },
+    options:{
+      maintainAspectRatio:false,
+      scales:{x:{title:{display:true,text:'時間（任意單位）'}},y:{title:{display:true,text:'溫度 (℃)'}}}
     }
-
-    // =========================================================================
-    // 5. 分頁一：互動實驗室（五大必考互動實驗・單欄直向）
-    // =========================================================================
-    function renderLabTab(container) {
-      const lb = state.lab;
-      const calcH = (lb.m1 * lb.s1 * Math.abs(lb.t1 - lb.t2)).toFixed(0);
-      const eqTemp = (
-        (lb.m1 * lb.s1 * lb.t1 + lb.m2 * lb.s2 * lb.t2 - lb.hLoss) /
-        Math.max(0.1, lb.m1 * lb.s1 + lb.m2 * lb.s2)
-      ).toFixed(1);
-      const dTa = ((lb.heatTimeMin * 120) / (lb.massA * lb.specA)).toFixed(1);
-      const dTb = ((lb.heatTimeMin * 120) / (lb.massB * lb.specB)).toFixed(1);
-      const realRulerCm = (lb.rulerReadCm * (1 + lb.summerExpansionPct / 100)).toFixed(2);
-      const lakeBottomC = lb.lakeSurfaceTemp < 4 ? 4.0 : lb.lakeSurfaceTemp.toFixed(1);
-
-      container.innerHTML = `
-        <!-- 實驗 1：溫度計管徑與夏季校準直尺熱膨脹 -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="text-xs text-teal-800">互動實驗 1 / 5・溫度計靈敏度與直尺熱膨脹</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">溫度計管徑液柱高度與冬季校準直尺夏季測量模擬</h2>
-
-          <div class="space-y-3 text-sm">
-            <div>
-              <div class="flex justify-between mb-1">
-                <span>溫度 T（°C）</span>
-                <span class="font-mono-num text-teal-800">${lb.tempC} °C</span>
-              </div>
-              <input type="range" min="0" max="100" step="5" value="${lb.tempC}" oninput="state.lab.tempC=+this.value;drawLabCanvas1()" class="w-full" />
-            </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span>玻璃管內徑（mm，愈細液柱上升愈高）</span>
-                <span class="font-mono-num">${lb.tubeDiameterMm} mm</span>
-              </div>
-              <input type="range" min="2" max="8" step="1" value="${lb.tubeDiameterMm}" oninput="state.lab.tubeDiameterMm=+this.value;drawLabCanvas1()" class="w-full" />
-            </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span>夏季尺膨脹率（%）與測量讀數 L（cm）</span>
-                <span class="font-mono-num text-rose-700" id="ruler-readout">讀數 ${lb.rulerReadCm.toFixed(1)} cm → 實際長 ${realRulerCm} cm</span>
-              </div>
-              <input type="range" min="0.1" max="1.0" step="0.1" value="${lb.summerExpansionPct}" oninput="state.lab.summerExpansionPct=+this.value;updateRulerText();drawLabCanvas1()" class="w-full" />
-            </div>
-          </div>
-
-          <canvas id="canvas-lab-1" width="760" height="210" class="sim-canvas"></canvas>
-
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            實驗結論：細管（小管徑）液體體積膨脹後液柱高度 L 變化較大；冬天校準的直尺夏天膨脹、刻度變寬，因此實際長度大於測量讀數。
-          </div>
-        </section>
-
-        <!-- 實驗 2：熱量與熱平衡混合 -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="text-xs text-teal-800">互動實驗 2 / 5・熱量公式與熱平衡</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">兩物體混合熱平衡溫度 T 與散失熱量 H失 實驗</h2>
-
-          <div class="space-y-3 text-sm">
-            <div>
-              <div class="flex justify-between mb-1"><span>高溫物體質量 m₁（g）與初溫 T₁（°C）</span><span class="font-mono-num">${lb.m1} g / ${lb.t1}°C</span></div>
-              <input type="range" min="10" max="120" step="10" value="${lb.m1}" oninput="state.lab.m1=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-              <input type="range" min="40" max="100" step="5" value="${lb.t1}" oninput="state.lab.t1=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full mt-1" />
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>低溫物體質量 m₂（g）、比熱 s₂ 與初溫 T₂</span><span class="font-mono-num">${lb.m2} g / s₂=${lb.s2.toFixed(1)} / ${lb.t2}°C</span></div>
-              <input type="range" min="10" max="120" step="10" value="${lb.m2}" oninput="state.lab.m2=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-              <input type="range" min="0.2" max="1.0" step="0.1" value="${lb.s2}" oninput="state.lab.s2=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full mt-1" />
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>散失熱量 H失（cal）</span><span class="font-mono-num text-amber-800">${lb.hLoss} cal</span></div>
-              <input type="range" min="0" max="800" step="50" value="${lb.hLoss}" oninput="state.lab.hLoss=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-            </div>
-          </div>
-
-          <canvas id="canvas-lab-2" width="760" height="200" class="sim-canvas"></canvas>
-
-          <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/80 font-mono-num text-xs sm:text-sm text-slate-800 space-y-1">
-            <div>最大溫差熱量基準：ΔH = m₁·s₁·|T₁ - T₂| = ${calcH} cal</div>
-            <div>熱平衡溫度 T ≈ ${eqTemp} °C（散失熱量 H失 = ${lb.hLoss} cal）</div>
-          </div>
-        </section>
-
-        <!-- 實驗 3：斜率與 T-t 加熱曲線 -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="text-xs text-teal-800">互動實驗 3 / 5・斜率與比熱／質量反比</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">T-t 加熱曲線斜率與比熱 s、質量 m 實驗</h2>
-
-          <div class="space-y-3 text-sm">
-            <div>
-              <div class="flex justify-between mb-1"><span>加熱時間 t（min）</span><span class="font-mono-num">${lb.heatTimeMin} min</span></div>
-              <input type="range" min="1" max="12" step="1" value="${lb.heatTimeMin}" oninput="state.lab.heatTimeMin=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>甲物質比熱 s甲（質量 m甲 = ${lb.massA} g）</span><span class="font-mono-num">${lb.specA.toFixed(1)} cal/(g·°C)</span></div>
-              <input type="range" min="0.2" max="1.0" step="0.1" value="${lb.specA}" oninput="state.lab.specA=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>乙物質比熱 s乙（質量 m乙 = ${lb.massB} g）</span><span class="font-mono-num">${lb.specB.toFixed(1)} cal/(g·°C)</span></div>
-              <input type="range" min="0.2" max="1.0" step="0.1" value="${lb.specB}" oninput="state.lab.specB=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-            </div>
-          </div>
-
-          <canvas id="canvas-lab-3" width="760" height="220" class="sim-canvas"></canvas>
-
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 font-mono-num text-xs sm:text-sm text-slate-800 space-y-1">
-            <div>甲升溫 ΔT甲 = ${dTa} °C（斜率 ΔT/t = ${(dTa / lb.heatTimeMin).toFixed(2)} °C/min）</div>
-            <div>乙升溫 ΔT乙 = ${dTb} °C（斜率 ΔT/t = ${(dTb / lb.heatTimeMin).toFixed(2)} °C/min）</div>
-          </div>
-        </section>
-
-        <!-- 實驗 4：三態變化與 4°C 水反常膨脹 -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="text-xs text-teal-800">互動實驗 4 / 5・三態變化與 4°C 水反常</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">100 g 冰吸熱三態階梯與冬季湖泊 4°C 水分層實驗</h2>
-
-          <div class="space-y-3 text-sm">
-            <div>
-              <div class="flex justify-between mb-1"><span>吸熱量 ΔH（cal，100 g 冰自 -10°C 起算）</span><span class="font-mono-num">${lb.iceHeatCal} cal</span></div>
-              <input type="range" min="0" max="20000" step="250" value="${lb.iceHeatCal}" oninput="state.lab.iceHeatCal=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>冬天湖面氣溫 T（°C）</span><span class="font-mono-num">${lb.lakeSurfaceTemp} °C（湖底約 ${lakeBottomC} °C）</span></div>
-              <input type="range" min="0" max="15" step="1" value="${lb.lakeSurfaceTemp}" oninput="state.lab.lakeSurfaceTemp=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-            </div>
-          </div>
-
-          <canvas id="canvas-lab-4" width="760" height="215" class="sim-canvas"></canvas>
-
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            實驗結論：純物質熔化與沸騰時吸熱但溫度 T 不變；0°C～4°C 水溫升高時體積縮小、密度變大，4°C 水密度最大沉於湖底。
-          </div>
-        </section>
-
-        <!-- 實驗 5：熱傳播（傳導・對流・輻射）與保溫 -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="text-xs text-teal-800">互動實驗 5 / 5・傳導、對流、輻射與表面顏色</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">三種熱傳播機制與物體表面吸放輻射熱模擬</h2>
-
-          <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
-            <button onclick="state.lab.transferMode='conduction';renderLabTab(document.getElementById('app-content'))" class="px-3.5 py-1.5 rounded-xl border ${lb.transferMode==='conduction'?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">熱傳導（固體接觸）</button>
-            <button onclick="state.lab.transferMode='convection';renderLabTab(document.getElementById('app-content'))" class="px-3.5 py-1.5 rounded-xl border ${lb.transferMode==='convection'?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">熱對流（冷下沉・暖上升）</button>
-            <button onclick="state.lab.transferMode='radiation';renderLabTab(document.getElementById('app-content'))" class="px-3.5 py-1.5 rounded-xl border ${lb.transferMode==='radiation'?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">熱輻射（表面深淺與亮面）</button>
-          </div>
-
-          <div class="text-sm">
-            <div class="flex justify-between mb-1"><span>物體表面深色程度（0% 淺色亮面 ～ 100% 深色）</span><span class="font-mono-num">${lb.surfaceDarkness}%</span></div>
-            <input type="range" min="0" max="100" step="10" value="${lb.surfaceDarkness}" oninput="state.lab.surfaceDarkness=+this.value;renderLabTab(document.getElementById('app-content'))" class="w-full" />
-          </div>
-
-          <canvas id="canvas-lab-5" width="760" height="210" class="sim-canvas"></canvas>
-        </section>
-
-        ${renderFormulaLegendBox()}
-      `;
-
-      startLabAnimationLoop();
-    }
-
-    function updateRulerText() {
-      const el = document.getElementById('ruler-readout');
-      if (!el) return;
-      const realCm = (state.lab.rulerReadCm * (1 + state.lab.summerExpansionPct / 100)).toFixed(2);
-      el.textContent = `讀數 ${state.lab.rulerReadCm.toFixed(1)} cm → 實際長 ${realCm} cm`;
-    }
-
-    function startLabAnimationLoop() {
-      stopLoop();
-      function tick() {
-        animClock += 0.045;
-        drawLabCanvas1();
-        drawLabCanvas2();
-        drawLabCanvas3();
-        drawLabCanvas4();
-        drawLabCanvas5();
-        rafId = requestAnimationFrame(tick);
-      }
-      tick();
-    }
-
-    function drawLabCanvas1() {
-      const c = document.getElementById('canvas-lab-1');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      const lb = state.lab;
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      // 左側：溫度計液柱高度隨管徑與溫度變化
-      const colW = Math.max(8, lb.tubeDiameterMm * 3.2);
-      const baseRise = (lb.tempC / 100) * 95 * (4.5 / lb.tubeDiameterMm);
-      const colH = Math.min(125, Math.max(10, baseRise));
-      const cx = 140;
-      const bulbY = 165;
-
-      ctx.fillStyle = '#334155';
-      ctx.font = '13px Noto Sans TC';
-      ctx.fillText(`溫度計管徑 ${lb.tubeDiameterMm} mm`, 75, 28);
-
-      // 外管
-      ctx.strokeStyle = '#64748b';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(cx - colW / 2 - 3, 45, colW + 6, bulbY - 45);
-
-      // 液柱
-      ctx.fillStyle = '#e11d48';
-      ctx.fillRect(cx - colW / 2, bulbY - colH, colW, colH);
-      ctx.beginPath();
-      ctx.arc(cx, bulbY + 8, Math.max(12, colW * 0.7), 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#0f172a';
-      ctx.fillText(`T = ${lb.tempC}°C`, cx + colW + 16, 80);
-      ctx.fillStyle = '#0f766e';
-      ctx.fillText(`液柱高度 L 變化：${colH.toFixed(0)} px`, cx + colW + 16, 106);
-
-      // 右側：夏季膨脹直尺刻度比較
-      const realLen = lb.rulerReadCm * (1 + lb.summerExpansionPct / 100);
-      const scalePx = 18 * (1 + lb.summerExpansionPct / 100);
-      ctx.fillStyle = '#334155';
-      ctx.fillText(`夏季校準尺膨脹 +${lb.summerExpansionPct.toFixed(1)}%`, 390, 28);
-
-      ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(390, 62, lb.rulerReadCm * 18, 22);
-      ctx.fillStyle = '#1e293b';
-      ctx.fillText(`測量讀數：${lb.rulerReadCm.toFixed(1)} cm`, 390, 55);
-
-      ctx.strokeStyle = '#0f766e';
-      ctx.lineWidth = 2;
-      for (let k = 0; k <= 14; k++) {
-        const x = 390 + k * scalePx;
-        ctx.beginPath();
-        ctx.moveTo(x, 110);
-        ctx.lineTo(x, k % 5 === 0 ? 136 : 126);
-        ctx.stroke();
-      }
-      ctx.fillStyle = '#0f766e';
-      ctx.fillText(`實際長度 ≈ ${realLen.toFixed(2)} cm（實際 ＞ 讀數）`, 390, 162);
-    }
-
-    function drawLabCanvas2() {
-      const c = document.getElementById('canvas-lab-2');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      const lb = state.lab;
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      const eqT = (
-        (lb.m1 * lb.s1 * lb.t1 + lb.m2 * lb.s2 * lb.t2 - lb.hLoss) /
-        Math.max(0.1, lb.m1 * lb.s1 + lb.m2 * lb.s2)
-      );
-
-      // 左杯（高溫）
-      ctx.fillStyle = '#fee2e2';
-      ctx.fillRect(70, 55, 130, 110);
-      ctx.strokeStyle = '#dc2626';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(70, 55, 130, 110);
-      ctx.fillStyle = '#991b1b';
-      ctx.font = '13px Noto Sans TC';
-      ctx.fillText(`高溫 m₁=${lb.m1}g`, 84, 80);
-      ctx.fillText(`T₁=${lb.t1}°C`, 84, 102);
-
-      // 中間流動粒子（由左向右）
-      for (let i = 0; i < 6; i++) {
-        const prog = ((animClock * 0.45 + i / 6) % 1);
-        const px = 215 + prog * 170;
-        const py = 105 + Math.sin(animClock * 2 + i) * 14;
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(px, py, 5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = '#334155';
-      ctx.fillText('熱量 ΔH 流動方向 ⇒', 230, 72);
-
-      // 若有散失 H失，向上飄散粒子
-      if (lb.hLoss > 0) {
-        for (let j = 0; j < 4; j++) {
-          const upProg = ((animClock * 0.5 + j / 4) % 1);
-          ctx.fillStyle = '#f59e0b';
-          ctx.beginPath();
-          ctx.arc(300 + j * 14, 60 - upProg * 42, 4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.fillStyle = '#b45309';
-        ctx.fillText(`散失 H失=${lb.hLoss} cal`, 265, 22);
-      }
-
-      // 右杯（低溫／平衡）
-      ctx.fillStyle = '#dbeafe';
-      ctx.fillRect(400, 55, 130, 110);
-      ctx.strokeStyle = '#2563eb';
-      ctx.strokeRect(400, 55, 130, 110);
-      ctx.fillStyle = '#1e3a8a';
-      ctx.fillText(`低溫 m₂=${lb.m2}g`, 414, 80);
-      ctx.fillText(`T₂=${lb.t2}°C`, 414, 102);
-
-      // 平衡結果牌
-      ctx.fillStyle = '#0f766e';
-      ctx.font = 'bold 14px Noto Sans TC';
-      ctx.fillText(`熱平衡溫度 T ≈ ${eqT.toFixed(1)}°C`, 555, 112);
-    }
-
-    function drawLabCanvas3() {
-      const c = document.getElementById('canvas-lab-3');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      const lb = state.lab;
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      const ox = 75;
-      const oy = 185;
-      const w = 560;
-      const h = 155;
-
-      // 座標軸
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(ox, 22);
-      ctx.lineTo(ox, oy);
-      ctx.lineTo(ox + w, oy);
-      ctx.stroke();
-
-      ctx.fillStyle = '#334155';
-      ctx.font = '12px Noto Sans TC';
-      ctx.fillText('溫度 T (°C)', 16, 32);
-      ctx.fillText('加熱時間 t (min)', ox + w - 85, oy + 20);
-
-      const dTa = (lb.heatTimeMin * 120) / (lb.massA * lb.specA);
-      const dTb = (lb.heatTimeMin * 120) / (lb.massB * lb.specB);
-      const maxScaleT = Math.max(40, dTa * 1.25, dTb * 1.25);
-
-      const endX = ox + (lb.heatTimeMin / 12) * (w - 40);
-      const yA = oy - (dTa / maxScaleT) * (h - 20);
-      const yB = oy - (dTb / maxScaleT) * (h - 20);
-
-      // 甲曲線
-      ctx.strokeStyle = '#e11d48';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(endX, yA);
-      ctx.stroke();
-
-      // 乙曲線
-      ctx.strokeStyle = '#0284c7';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(endX, yB);
-      ctx.stroke();
-
-      // 垂直掃描線
-      ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = '#64748b';
-      ctx.beginPath();
-      ctx.moveTo(endX, oy);
-      ctx.lineTo(endX, 25);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#e11d48';
-      ctx.fillText(`甲（s=${lb.specA.toFixed(1)}）ΔT=${dTa.toFixed(1)}°C`, endX + 10, Math.max(30, yA));
-      ctx.fillStyle = '#0284c7';
-      ctx.fillText(`乙（s=${lb.specB.toFixed(1)}）ΔT=${dTb.toFixed(1)}°C`, endX + 10, Math.max(50, yB + 16));
-    }
-
-    function drawLabCanvas4() {
-      const c = document.getElementById('canvas-lab-4');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      const lb = state.lab;
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      // 左側：三態階梯圖
-      const ox = 55;
-      const oy = 180;
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(ox, 25);
-      ctx.lineTo(ox, oy);
-      ctx.lineTo(360, oy);
-      ctx.stroke();
-
-      // 階梯折線：(-10,0) -> (0,500) -> (0,8500) -> (100,18500)
-      const pts = [
-        [ox, oy - 15],
-        [ox + 15, oy - 35],
-        [ox + 135, oy - 35],
-        [ox + 285, oy - 135]
-      ];
-      ctx.strokeStyle = '#0f766e';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-      ctx.stroke();
-
-      const ratio = Math.min(1, lb.iceHeatCal / 20000);
-      const markerX = ox + ratio * 285;
-      let markerY = oy - 15;
-      if (lb.iceHeatCal <= 500) {
-        markerY = oy - 15 - (lb.iceHeatCal / 500) * 20;
-      } else if (lb.iceHeatCal <= 8500) {
-        markerY = oy - 35;
-      } else {
-        markerY = oy - 35 - Math.min(1, (lb.iceHeatCal - 8500) / 10000) * 100;
-      }
-
-      ctx.fillStyle = '#e11d48';
-      ctx.beginPath();
-      ctx.arc(markerX, markerY, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#334155';
-      ctx.font = '11px Noto Sans TC';
-      ctx.fillText('熔化平台(0°C)', ox + 45, oy - 44);
-
-      // 右側：冬天湖泊 4°C 水分層
-      const lx = 415;
-      const ly = 35;
-      const lw = 300;
-      const lh = 145;
-      ctx.fillStyle = '#e0f2fe';
-      ctx.fillRect(lx, ly, lw, lh);
-      ctx.fillStyle = '#0284c7';
-      ctx.fillRect(lx, ly + lh * 0.65, lw, lh * 0.35);
-      ctx.strokeStyle = '#475569';
-      ctx.strokeRect(lx, ly, lw, lh);
-
-      const bottomTemp = lb.lakeSurfaceTemp < 4 ? '4.0°C' : `${lb.lakeSurfaceTemp.toFixed(1)}°C`;
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '12px Noto Sans TC';
-      ctx.fillText(`湖面氣溫：${lb.lakeSurfaceTemp}°C`, lx + 14, ly + 24);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(`湖底水溫：${bottomTemp}（4°C 密度最大沉底）`, lx + 14, ly + lh - 16);
-    }
-
-    function drawLabCanvas5() {
-      const c = document.getElementById('canvas-lab-5');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      const lb = state.lab;
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      const mode = lb.transferMode;
-      const darkFactor = lb.surfaceDarkness / 100;
-      const shade = Math.round(240 - darkFactor * 200);
-
-      if (mode === 'conduction') {
-        ctx.fillStyle = '#f97316';
-        ctx.fillRect(60, 85, 60, 45);
-        ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(120, 98, 420, 20);
-        for (let k = 0; k < 7; k++) {
-          const x = 140 + k * 58;
-          const pulse = 0.5 + 0.5 * Math.sin(animClock * 3 - k * 0.8);
-          ctx.fillStyle = `rgba(225, 29, 72, ${0.25 + pulse * 0.75})`;
-          ctx.beginPath();
-          ctx.arc(x, 108, 7 + pulse * 3, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '13px Noto Sans TC';
-        ctx.fillText('熱傳導：熱能沿固體粒子直接接觸由高溫端傳向低溫端', 60, 42);
-      } else if (mode === 'convection') {
-        ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(140, 35, 480, 145);
-        const cx = 380 + Math.cos(animClock) * 140;
-        const cy = 108 + Math.sin(animClock) * 52;
-        ctx.fillStyle = Math.sin(animClock) > 0 ? '#0284c7' : '#ef4444';
-        ctx.beginPath();
-        ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '13px Noto Sans TC';
-        ctx.fillText('熱對流：暖空氣／熱液體上升、冷空氣／冷液體下沉形成循環', 140, 24);
-      } else {
-        // 輻射
-        ctx.fillStyle = '#f59e0b';
-        ctx.beginPath();
-        ctx.arc(130, 105, 34, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#78350f';
-        ctx.font = '12px Noto Sans TC';
-        ctx.fillText('熱源', 117, 109);
-
-        for (let r = 0; r < 4; r++) {
-          const offset = ((animClock * 50 + r * 35) % 140);
-          ctx.strokeStyle = `rgba(234, 88, 12, ${1 - offset / 140})`;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(130, 105, 45 + offset, -0.45, 0.45);
-          ctx.stroke();
-        }
-
-        ctx.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
-        ctx.fillRect(460, 58, 110, 95);
-        ctx.strokeStyle = '#334155';
-        ctx.strokeRect(460, 58, 110, 95);
-        ctx.fillStyle = darkFactor > 0.55 ? '#ffffff' : '#0f172a';
-        ctx.fillText(`深色度 ${lb.surfaceDarkness}%`, 472, 110);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText('熱輻射：免介質以電磁波傳播；表面愈深愈易吸放輻射熱', 60, 32);
-      }
-    }
-
-    // =========================================================================
-    // 6. 分頁二：公式推導動畫（真正物理圖形動畫・4 組核心公式）
-    // =========================================================================
-    const DERIVATION_SPECS = {
-      heat_eq: {
-        title: '推導一：比熱與熱量公式 ΔH = m · s · ΔT',
-        equation: 'ΔH = m · s · ΔT',
-        symbols: 'ΔH（熱量變化，cal）、m（質量，g）、s（比熱，cal/(g·°C)）、ΔT（溫度變化量，°C）',
-        steps: [
-          '步驟 1：1 顆熱量方塊（1 cal）使 1 g 水（s = 1.0）上升 ΔT = 1°C。',
-          '步驟 2：若質量 m 變為 2 倍，相同熱量分攤到更多粒子，升溫 ΔT 變為 1/2。',
-          '步驟 3：若比熱 s 較小，相同熱量使溫度變化 ΔT 更大，因此 ΔH = m · s · ΔT。'
-        ]
-      },
-      heat_balance: {
-        title: '推導二：熱平衡與熱量守恆 |m₁·s₁·ΔT₁| = |m₂·s₂·ΔT₂| + H失',
-        equation: '|m₁·s₁·ΔT₁| = |m₂·s₂·ΔT₂| + H失',
-        symbols: 'm₁, m₂（兩物體質量，g）、s₁, s₂（兩物體比熱）、ΔT₁, ΔT₂（溫度變化量，°C）、H失（散失熱量，cal）',
-        steps: [
-          '步驟 1：高溫物體溫度較高，釋放熱量粒子流向低溫物體。',
-          '步驟 2：部分熱量可能向環境逸散為 H失，其餘被低溫物體吸收。',
-          '步驟 3：直到兩邊溫度 T 相等達熱平衡，滿足 |m₁·s₁·ΔT₁| = |m₂·s₂·ΔT₂| + H失。'
-        ]
-      },
-      temp_scale: {
-        title: '推導三：溫標與等比例刻度換算 (T - T冰)/(T沸 - T冰) = (L - L冰)/(L沸 - L冰)',
-        equation: '(T - T冰) / (T沸 - T冰) = (L - L冰) / (L沸 - L冰)',
-        symbols: 'T（待測溫度）、T冰（冰點）、T沸（沸點）、L（液柱高度或刻度，cm）、L冰、L沸',
-        steps: [
-          '步驟 1：標示參考固定點：攝氏冰點 0°C、沸點 100°C；華氏冰點 32°F、沸點 212°F。',
-          '步驟 2：液柱均勻熱脹冷縮時，液柱高度 L 的比例等於溫度 T 的比例。',
-          '步驟 3：套用等比例式可換算任意自訂溫標與液柱刻度。'
-        ]
-      },
-      slope_ratio: {
-        title: '推導四：T-t 斜率與比熱 s、質量 m 反比關係',
-        equation: 'ΔT = (ΔH) / (m · s)，且穩定熱源下 ΔH ∝ t',
-        symbols: 'ΔT（溫度變化量，°C）、ΔH（熱量變化，cal）、m（質量，g）、s（比熱，cal/(g·°C)）、t（加熱時間，min）',
-        steps: [
-          '步驟 1：穩定熱源加熱時，加熱時間 t 等比增加，吸收熱量 ΔH 也等比增加。',
-          '步驟 2：固定時間 t（垂直掃描線），比熱 s 愈小者曲線愈陡、ΔT 愈大。',
-          '步驟 3：固定升溫 ΔT（水平掃描線），比熱 s 愈小者所需時間 t 愈短。'
-        ]
-      }
-    };
-
-    function renderDerivationTab(container) {
-      const key = state.derivationKey;
-      const spec = DERIVATION_SPECS[key];
-      const step = state.derivationStep;
-
-      container.innerHTML = `
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="text-xs text-teal-800">物理圖形與粒子動畫推導</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">${spec.title}</h2>
-
-          <!-- 四組公式切換 -->
-          <div class="flex flex-wrap gap-1.5 text-xs sm:text-sm">
-            <button onclick="selectDerivation('heat_eq')" class="px-3 py-1.5 rounded-xl border ${key==='heat_eq'?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">① ΔH = m·s·ΔT</button>
-            <button onclick="selectDerivation('heat_balance')" class="px-3 py-1.5 rounded-xl border ${key==='heat_balance'?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">② 熱平衡與 H失</button>
-            <button onclick="selectDerivation('temp_scale')" class="px-3 py-1.5 rounded-xl border ${key==='temp_scale'?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">③ 溫標與液柱 L 比例</button>
-            <button onclick="selectDerivation('slope_ratio')" class="px-3 py-1.5 rounded-xl border ${key==='slope_ratio'?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">④ 斜率與 m·s 反比</button>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/80 space-y-1">
-            <div class="font-mono-num text-sm sm:text-base font-semibold text-teal-950">${spec.equation}</div>
-            <div class="text-xs text-slate-700">代號說明：${spec.symbols}</div>
-          </div>
-
-          <!-- 動畫控制 -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="toggleDerivationAuto()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm transition">
-              ${state.derivationAutoPlay ? '暫停推導動畫' : '播放推導動畫'}
-            </button>
-            <button onclick="changeDerivationStep(1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm">
-              下一步
-            </button>
-            <button onclick="changeDerivationStep(-1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm">
-              上一步
-            </button>
-            <span class="ml-auto text-xs font-mono-num text-slate-500">推導步驟 ${step} / ${spec.steps.length}</span>
-          </div>
-
-          <!-- 專屬物理圖形動畫畫布 -->
-          <canvas id="canvas-derivation" width="760" height="240" class="sim-canvas"></canvas>
-
-          <!-- 推導說明 -->
-          <div class="space-y-2">
-            ${spec.steps.slice(0, step).map((txt, idx) => `
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 fade-in-up">
-                <span class="font-mono-num text-xs text-teal-800 mr-2">[第 ${idx + 1} 步]</span>${txt}
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        ${renderFormulaLegendBox()}
-      `;
-
-      startDerivationCanvasLoop();
-    }
-
-    function selectDerivation(key) {
-      state.derivationAutoPlay = false;
-      state.derivationKey = key;
-      state.derivationStep = 1;
-      playSound(600, 0.07);
-      renderDerivationTab(document.getElementById('app-content'));
-    }
-
-    function changeDerivationStep(delta) {
-      state.derivationAutoPlay = false;
-      const maxS = DERIVATION_SPECS[state.derivationKey].steps.length;
-      state.derivationStep = Math.min(maxS, Math.max(1, state.derivationStep + delta));
-      playSound(650, 0.07);
-      renderDerivationTab(document.getElementById('app-content'));
-    }
-
-    function toggleDerivationAuto() {
-      state.derivationAutoPlay = !state.derivationAutoPlay;
-      if (state.derivationAutoPlay && state.derivationStep >= DERIVATION_SPECS[state.derivationKey].steps.length) {
-        state.derivationStep = 1;
-      }
-      renderDerivationTab(document.getElementById('app-content'));
-    }
-
-    function startDerivationCanvasLoop() {
-      stopLoop();
-      let stepTimer = 0;
-      function loop() {
-        animClock += 0.05;
-        if (state.derivationAutoPlay) {
-          stepTimer += 1;
-          if (stepTimer % 95 === 0) {
-            const maxS = DERIVATION_SPECS[state.derivationKey].steps.length;
-            if (state.derivationStep < maxS) {
-              state.derivationStep += 1;
-              playSound(560 + state.derivationStep * 75, 0.08);
-              const descBox = document.getElementById('app-content');
-              if (descBox) renderDerivationTab(descBox);
-              return;
-            } else {
-              state.derivationAutoPlay = false;
-              updateBanner('公式推導動畫播放完成！', 1);
-            }
-          }
-        }
-        drawDerivationCanvas();
-        rafId = requestAnimationFrame(loop);
-      }
-      loop();
-    }
-
-    function drawDerivationCanvas() {
-      const c = document.getElementById('canvas-derivation');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      const key = state.derivationKey;
-      const step = state.derivationStep;
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      if (key === 'heat_eq') {
-        // 繪製兩組粒子群（小質量 m 或小比熱 s 升溫 ΔT 較大）
-        const bounce1 = Math.sin(animClock * 4) * (step >= 2 ? 10 : 4);
-        const bounce2 = Math.sin(animClock * 4) * (step >= 3 ? 16 : 6);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '13px Noto Sans TC';
-        ctx.fillText('群組 A（質量 m 小 / 比熱 s 小 ⇒ ΔT 較大）', 65, 34);
-        ctx.fillText('群組 B（質量 m 大 / 比熱 s 大 ⇒ ΔT 較小）', 425, 34);
-
-        // 群組 A：4 個粒子劇烈震動
-        for (let i = 0; i < 4; i++) {
-          const px = 110 + (i % 2) * 58 + bounce1 * (i % 2 === 0 ? 1 : -1);
-          const py = 95 + Math.floor(i / 2) * 58 + bounce1;
-          ctx.fillStyle = '#e11d48';
-          ctx.beginPath();
-          ctx.arc(px, py, 14, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 群組 B：8 個粒子較平緩震動
-        for (let j = 0; j < 8; j++) {
-          const px = 455 + (j % 4) * 44 + bounce2 * 0.35;
-          const py = 92 + Math.floor(j / 4) * 52 + bounce2 * 0.35;
-          ctx.fillStyle = '#0284c7';
-          ctx.beginPath();
-          ctx.arc(px, py, 12, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 飛入的熱量方塊 ΔH
-        const qX = 350 + Math.sin(animClock * 2) * 35;
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(qX - 12, 185, 24, 24);
-        ctx.fillStyle = '#1e293b';
-        ctx.font = '12px JetBrains Mono';
-        ctx.fillText('ΔH', qX - 9, 201);
-      } else if (key === 'heat_balance') {
-        const balanceRatio = step === 1 ? 0.2 : step === 2 ? 0.65 : 1.0;
-        const leftT = Math.round(80 - 30 * balanceRatio);
-        const rightT = Math.round(20 + 30 * balanceRatio);
-
-        ctx.fillStyle = '#fee2e2';
-        ctx.fillRect(85, 60, 150, 120);
-        ctx.strokeStyle = '#dc2626';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(85, 60, 150, 120);
-
-        ctx.fillStyle = '#dbeafe';
-        ctx.fillRect(495, 60, 150, 120);
-        ctx.strokeStyle = '#2563eb';
-        ctx.strokeRect(495, 60, 150, 120);
-
-        // 熱量粒子由左向右移動
-        const pX = 250 + ((animClock * 90) % 230);
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(pX, 120, 8, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (step >= 2) {
-          // 散失 H失 向上
-          const upY = 55 - ((animClock * 25) % 35);
-          ctx.fillStyle = '#f59e0b';
-          ctx.beginPath();
-          ctx.arc(365, upY, 6, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#b45309';
-          ctx.font = '12px Noto Sans TC';
-          ctx.fillText('H失 散失', 340, 18);
-        }
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '14px JetBrains Mono';
-        ctx.fillText(`T₁ ≈ ${leftT}°C`, 125, 125);
-        ctx.fillText(`T₂ ≈ ${rightT}°C`, 535, 125);
-      } else if (key === 'temp_scale') {
-        const ratio = step === 1 ? 0.25 : step === 2 ? 0.6 : 0.85;
-        const barH = ratio * 140;
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '13px Noto Sans TC';
-        ctx.fillText('液柱高度 L 等比例變化對照', 90, 32);
-
-        // 刻度尺
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(110, 50, 26, 150);
-        ctx.fillStyle = '#0d9488';
-        ctx.fillRect(112, 200 - barH, 22, barH);
-
-        const cVal = (ratio * 100).toFixed(0);
-        const fVal = (32 + ratio * 180).toFixed(0);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '14px JetBrains Mono';
-        ctx.fillText(`L 比例 = ${(ratio * 100).toFixed(0)}%`, 185, 85);
-        ctx.fillText(`攝氏 T = ${cVal}°C（冰點 0°C ～ 沸點 100°C）`, 185, 118);
-        ctx.fillText(`華氏 T = ${fVal}°F（冰點 32°F ～ 沸點 212°F）`, 185, 150);
-      } else {
-        // slope_ratio
-        const ox = 95;
-        const oy = 195;
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(ox, 28);
-        ctx.lineTo(ox, oy);
-        ctx.lineTo(640, oy);
-        ctx.stroke();
-
-        // 陡峭線（m·s 小）與平緩線（m·s 大）
-        ctx.strokeStyle = '#e11d48';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(ox, oy);
-        ctx.lineTo(ox + 260, oy - 135);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#0284c7';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(ox, oy);
-        ctx.lineTo(ox + 380, oy - 95);
-        ctx.stroke();
-
-        if (step >= 2) {
-          // 固定時間 t 垂直掃描線
-          const scanX = ox + 170 + Math.sin(animClock * 2) * 35;
-          ctx.setLineDash([5, 5]);
-          ctx.strokeStyle = '#0f766e';
-          ctx.beginPath();
-          ctx.moveTo(scanX, 30);
-          ctx.lineTo(scanX, oy);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = '#0f766e';
-          ctx.font = '12px Noto Sans TC';
-          ctx.fillText('固定加熱時間 t（ΔH 相同）：陡線 ΔT 較大', scanX + 8, 50);
-        }
-
-        if (step >= 3) {
-          // 固定 ΔT 水平掃描線
-          const scanY = oy - 75;
-          ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = '#d97706';
-          ctx.beginPath();
-          ctx.moveTo(ox, scanY);
-          ctx.lineTo(620, scanY);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = '#b45309';
-          ctx.fillText('固定升溫 ΔT：陡線所需時間 t 較短（比熱 s 較小）', 360, scanY - 8);
-        }
-      }
-    }
-
-    // =========================================================================
-    // 7. 分頁三：必考重點與逐題動態解題（含示意圖、圖形動畫、不同公式個別應用）
-    // =========================================================================
-    const KEY_SOLVE_IDS = [1, 10, 41, 54, 55, 67, 74, 92, 101, 117, 125, 133];
-
-    function renderSolveTab(container) {
-      const filter = state.formulaFilter;
-      const filteredList = filter === 'all'
-        ? QUESTION_BANK_150
-        : QUESTION_BANK_150.filter(q => q.fType === filter);
-
-      if (!filteredList.some(q => q.id === state.selectedSolveId)) {
-        state.selectedSolveId = filteredList[0] ? filteredList[0].id : 74;
-      }
-
-      const currentQ = QUESTION_BANK_150.find(q => q.id === state.selectedSolveId) || QUESTION_BANK_150[0];
-
-      container.innerHTML = `
-        <!-- 必考重點精簡總覽 -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
-          <div class="text-xs text-teal-800">必考重點精華</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">溫度與熱必考重點與公式個別應用</h2>
-          <div class="space-y-2 text-sm text-slate-700 leading-relaxed">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">1. <strong>熱量公式（ΔH = m·s·ΔT）</strong>：求吸放熱、末溫或燃燒放熱被水吸收時使用。</div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">2. <strong>熱平衡與熱量守恆（|m₁·s₁·ΔT₁| = |m₂·s₂·ΔT₂| + H失）</strong>：冷熱混合求平衡溫度或散失熱量 H失。</div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">3. <strong>溫標與液柱比例（(T - T冰)/(T沸 - T冰) = (L - L冰)/(L沸 - L冰)）</strong>：攝氏、華氏、自訂溫標與液柱高度換算。</div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">4. <strong>T-t 斜率與反比</strong>：穩定熱源下 ΔH ∝ t，同質量時斜率愈陡比熱 s 愈小；4°C 水密度最大。</div>
-          </div>
-        </section>
-
-        <!-- 逐題動態解題器（有示意圖、圖形動畫、不同公式個別應用） -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="text-xs text-teal-800">逐題動態圖形解題</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">題庫逐題動態示意圖與解題演示</h2>
-
-          <!-- 公式類型篩選 -->
-          <div class="flex flex-wrap gap-1.5 text-xs">
-            ${[
-              ['all', '全部 150 題'],
-              ['heat', 'ΔH = m·s·ΔT 應用'],
-              ['balance', '熱平衡與 H失 應用'],
-              ['scale', '溫標與刻度 L 應用'],
-              ['slope', 'T-t 斜率與比熱應用'],
-              ['state', '三態與 4°C 水應用'],
-              ['transfer', '傳導・對流・輻射']
-            ].map(([code, label]) => `
-              <button onclick="state.formulaFilter='${code}';renderSolveTab(document.getElementById('app-content'))"
-                class="px-3 py-1.5 rounded-lg border ${filter===code?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">
-                ${label}
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- 代表題目快速按鈕 + 任意題號選擇 -->
-          <div class="space-y-2">
-            <div class="text-xs text-slate-500">精選代表題目快速點選：</div>
-            <div class="flex flex-wrap gap-1.5">
-              ${KEY_SOLVE_IDS.map(num => `
-                <button onclick="state.selectedSolveId=${num};renderSolveTab(document.getElementById('app-content'))"
-                  class="px-2.5 py-1 rounded-lg border text-xs font-mono-num ${state.selectedSolveId===num?'bg-slate-900 text-white border-slate-900':'bg-slate-50 text-slate-700 border-slate-200'}">
-                  第 ${num} 題
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="flex items-center gap-2 pt-1 text-xs sm:text-sm">
-              <label for="select-any-q" class="text-slate-600">或選擇題號：</label>
-              <select id="select-any-q" onchange="state.selectedSolveId=+this.value;renderSolveTab(document.getElementById('app-content'))"
-                class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-mono-num text-xs sm:text-sm">
-                ${filteredList.map(item => `
-                  <option value="${item.id}" ${item.id === currentQ.id ? 'selected' : ''}>
-                    第 ${item.id} 題（${item.topic}）
-                  </option>
-                `).join('')}
-              </select>
-            </div>
-          </div>
-
-          <!-- 題目與選項 -->
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="text-xs font-mono-num text-teal-800">第 ${currentQ.id} 題・向度：${currentQ.topic}・難度：${currentQ.diff}</div>
-            <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${currentQ.q}</div>
-            <div class="text-xs sm:text-sm text-slate-700 space-y-1 pt-1">
-              ${currentQ.opts.map((o, idx) => `
-                <div class="${idx === currentQ.ans ? 'text-teal-800 font-medium' : ''}">
-                  ${['(A)','(B)','(C)','(D)'][idx]} ${o} ${idx === currentQ.ans ? '（正確答案）' : ''}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- 動態解題示意圖畫布 -->
-          <canvas id="canvas-solve-anim" width="760" height="205" class="sim-canvas"></canvas>
-
-          <!-- 分步解析與代號說明 -->
-          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200/80 text-sm text-slate-800 space-y-1.5 leading-relaxed">
-            <div class="font-medium text-teal-950">動態解題步驟與觀念說明</div>
-            <div>${currentQ.exp}</div>
-          </div>
-        </section>
-
-        ${renderFormulaLegendBox()}
-      `;
-
-      startSolveCanvasLoop(currentQ);
-    }
-
-    function startSolveCanvasLoop(qObj) {
-      stopLoop();
-      function draw() {
-        animClock += 0.05;
-        const c = document.getElementById('canvas-solve-anim');
-        if (!c) return;
-        const ctx = c.getContext('2d');
-        ctx.clearRect(0, 0, c.width, c.height);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '13px Noto Sans TC';
-        ctx.fillText(`第 ${qObj.id} 題動態示意圖（${qObj.topic}）`, 24, 28);
-
-        if (qObj.fType === 'balance') {
-          const prog = (Math.sin(animClock * 1.8) + 1) / 2;
-          ctx.fillStyle = '#fee2e2';
-          ctx.fillRect(60, 65, 140, 105);
-          ctx.strokeStyle = '#dc2626';
-          ctx.strokeRect(60, 65, 140, 105);
-
-          ctx.fillStyle = '#dbeafe';
-          ctx.fillRect(460, 65, 140, 105);
-          ctx.strokeStyle = '#2563eb';
-          ctx.strokeRect(460, 65, 140, 105);
-
-          const dotX = 215 + prog * 230;
-          ctx.fillStyle = '#ef4444';
-          ctx.beginPath();
-          ctx.arc(dotX, 118, 8, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#334155';
-          ctx.fillText('熱量由高溫流向低溫', 255, 58);
-        } else if (qObj.fType === 'scale') {
-          const h = 40 + ((Math.sin(animClock * 2) + 1) / 2) * 85;
-          ctx.strokeStyle = '#475569';
-          ctx.strokeRect(110, 48, 28, 125);
-          ctx.fillStyle = '#0d9488';
-          ctx.fillRect(112, 173 - h, 24, h);
-          ctx.fillStyle = '#0f172a';
-          ctx.font = '13px JetBrains Mono';
-          ctx.fillText('液柱刻度 L 隨溫度 T 均勻變化', 170, 105);
-        } else if (qObj.fType === 'slope') {
-          ctx.strokeStyle = '#334155';
-          ctx.beginPath();
-          ctx.moveTo(80, 45);
-          ctx.lineTo(80, 180);
-          ctx.lineTo(520, 180);
-          ctx.stroke();
-
-          const sweep = ((animClock * 90) % 360);
-          ctx.strokeStyle = '#e11d48';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(80, 180);
-          ctx.lineTo(440, 65);
-          ctx.stroke();
-
-          ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = '#0284c7';
-          ctx.beginPath();
-          ctx.moveTo(80 + sweep, 45);
-          ctx.lineTo(80 + sweep, 180);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = '#0284c7';
-          ctx.fillText('掃描對照 ΔT 與比熱 s', 540, 112);
-        } else if (qObj.fType === 'state') {
-          const yWave = 115 + Math.sin(animClock * 3) * 14;
-          ctx.fillStyle = '#e0f2fe';
-          ctx.fillRect(70, 58, 420, 115);
-          ctx.strokeStyle = '#0284c7';
-          ctx.strokeRect(70, 58, 420, 115);
-          ctx.fillStyle = '#0369a1';
-          ctx.beginPath();
-          ctx.arc(280, yWave, 14, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#0f172a';
-          ctx.fillText('三態吸放熱與 4°C 水密度變化示意', 505, 115);
-        } else if (qObj.fType === 'transfer') {
-          const px = 90 + ((animClock * 110) % 420);
-          ctx.fillStyle = '#f97316';
-          ctx.beginPath();
-          ctx.arc(px, 115, 11, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#0f172a';
-          ctx.fillText('熱傳播動態演示', 530, 118);
-        } else {
-          // heat
-          const pulse = 12 + Math.sin(animClock * 4) * 5;
-          ctx.fillStyle = '#e11d48';
-          ctx.beginPath();
-          ctx.arc(170, 115, pulse, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#0f172a';
-          ctx.font = '13px JetBrains Mono';
-          ctx.fillText('ΔH = m · s · ΔT 熱量計算演示', 235, 118);
-        }
-
-        rafId = requestAnimationFrame(draw);
-      }
-      draw();
-    }
-
-    // =========================================================================
-    // 8. 分頁四：150 題刷題與錯題分析（可選題數・全 150 題・錯題分析）
-    // =========================================================================
-    function startQuizBatch(size, retryWrongOnly = false) {
-      let sourcePool = [...QUESTION_BANK_150];
-      if (retryWrongOnly) {
-        const wrongArr = QUESTION_BANK_150.filter(q => state.wrongHistoryIds.has(q.id));
-        if (wrongArr.length > 0) {
-          sourcePool = wrongArr;
-        }
-      }
-
-      for (let i = sourcePool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [sourcePool[i], sourcePool[j]] = [sourcePool[j], sourcePool[i]];
-      }
-
-      const targetCount = retryWrongOnly
-        ? sourcePool.length
-        : Math.min(QUESTION_BANK_150.length, Math.max(1, Number(size) || 25));
-
-      state.quizBatchSize = targetCount;
-      state.quizPool = sourcePool.slice(0, targetCount);
-      state.quizIndex = 0;
-      state.quizAnswers = {};
-      state.quizSubView = 'practice';
-      playSound(600, 0.08);
-      updateBanner(`已準備 ${targetCount} 題刷題（題庫共 150 題），作答後可查看完整錯題分析！`);
-      renderQuizTab(document.getElementById('app-content'));
-    }
-
-    function renderQuizTab(container) {
-      if (!state.quizPool.length) {
-        startQuizBatch(state.quizBatchSize, false);
-        return;
-      }
-
-      if (state.quizSubView === 'analysis') {
-        renderWrongAnalysisView(container);
-        return;
-      }
-
-      const idx = state.quizIndex;
-      const qObj = state.quizPool[idx];
-      const picked = state.quizAnswers[idx];
-      const answeredTotal = Object.keys(state.quizAnswers).length;
-
-      container.innerHTML = `
-        <!-- 題數選擇器 -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="text-xs text-teal-800">150 題完整題庫・自選每次題數</div>
-          <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">刷題題數設定與作答區</h2>
-
-          <div class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
-            ${[10, 20, 25, 50, 150].map(num => `
-              <button onclick="state.quizBatchSize=${num};startQuizBatch(${num},false)"
-                class="px-3 py-1.5 rounded-xl border font-mono-num ${state.quizBatchSize===num && state.quizPool.length===num?'main-nav-active':'bg-white text-slate-700 border-slate-200'}">
-                抽 ${num} 題
-              </button>
-            `).join('')}
-
-            <div class="flex items-center gap-1.5 ml-auto">
-              <input type="number" min="1" max="150" value="${state.customBatchSize}"
-                onchange="state.customBatchSize=Math.min(150,Math.max(1,+this.value||15))"
-                class="w-16 px-2 py-1 rounded-lg border border-slate-300 font-mono-num text-xs" />
-              <button onclick="startQuizBatch(state.customBatchSize,false)"
-                class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs">
-                自訂抽題
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
-            <span>本次共 <strong class="font-mono-num">${state.quizPool.length}</strong> 題・目前第 <strong class="font-mono-num">${idx + 1}</strong> 題（原題庫第 ${qObj.id} 題）</span>
-            <span>已作答 <strong class="font-mono-num">${answeredTotal}</strong> / ${state.quizPool.length}・累積錯題 <strong class="font-mono-num text-rose-700">${state.wrongHistoryIds.size}</strong> 題</span>
-            <button onclick="state.quizSubView='analysis';renderQuizTab(document.getElementById('app-content'))"
-              class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs">
-              查看錯題分析
-            </button>
-          </div>
-
-          <!-- 題號快速跳轉列 -->
-          <div class="flex flex-wrap gap-1 max-h-24 overflow-y-auto p-1">
-            ${state.quizPool.map((item, i) => {
-              const ansVal = state.quizAnswers[i];
-              let cls = 'bg-slate-100 text-slate-600 border-slate-200';
-              if (ansVal !== undefined) {
-                cls = ansVal === item.ans
-                  ? 'bg-teal-600 text-white border-teal-600'
-                  : 'bg-rose-500 text-white border-rose-500';
-              }
-              const ring = i === idx ? 'ring-2 ring-slate-900 ring-offset-1' : '';
-              return `
-                <button onclick="state.quizIndex=${i};renderQuizTab(document.getElementById('app-content'))"
-                  class="w-7 h-7 rounded-md border text-xs font-mono-num ${cls} ${ring}">
-                  ${i + 1}
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          <!-- 題目敘述 -->
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <div class="text-xs text-teal-800">向度：${qObj.topic}・難度：${qObj.diff}</div>
-            <p class="text-base text-slate-900 leading-relaxed">${qObj.q}</p>
-          </div>
-
-          <!-- 四個選項 -->
-          <div class="space-y-2">
-            ${qObj.opts.map((opt, optIdx) => {
-              const label = ['(A)', '(B)', '(C)', '(D)'][optIdx];
-              let cls = 'bg-white border-slate-200 hover:border-teal-600 text-slate-800';
-              if (picked !== undefined) {
-                if (optIdx === qObj.ans) {
-                  cls = 'bg-teal-50 border-teal-600 text-teal-950 font-medium';
-                } else if (optIdx === picked) {
-                  cls = 'bg-rose-50 border-rose-500 text-rose-900';
-                } else {
-                  cls = 'bg-slate-50 border-slate-200 text-slate-400';
-                }
-              }
-              return `
-                <button onclick="answerQuizQuestion(${optIdx})" ${picked !== undefined ? 'disabled' : ''}
-                  class="w-full text-left p-3.5 rounded-xl border transition text-sm ${cls}">
-                  <span class="font-mono-num mr-2">${label}</span>${opt}
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          ${picked !== undefined ? `
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 space-y-2 fade-in-up">
-              <div class="font-medium text-slate-900">
-                ${picked === qObj.ans ? '答對了！解析：' : `答錯囉！正確答案為 ${['(A)','(B)','(C)','(D)'][qObj.ans]} ${qObj.opts[qObj.ans]} — 解析：`}
-              </div>
-              <div>${qObj.exp}</div>
-              <div class="pt-1">
-                <button onclick="state.selectedSolveId=${qObj.id};setMainTab('solve')"
-                  class="px-3 py-1 rounded-lg bg-white border border-slate-300 text-xs text-teal-800 hover:bg-teal-50">
-                  開啟此題動態圖形解題 →
-                </button>
-              </div>
-            </div>
-          ` : ''}
-
-          <div class="flex items-center justify-between pt-2">
-            <button onclick="if(state.quizIndex>0){state.quizIndex--;renderQuizTab(document.getElementById('app-content'))}" ${idx === 0 ? 'disabled' : ''}
-              class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm disabled:opacity-40">
-              上一題
-            </button>
-            ${idx < state.quizPool.length - 1 ? `
-              <button onclick="state.quizIndex++;renderQuizTab(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm">
-                下一題
-              </button>
-            ` : `
-              <button onclick="state.quizSubView='analysis';renderQuizTab(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm">
-                完成並查看錯題分析
-              </button>
-            `}
-          </div>
-        </section>
-      `;
-    }
-
-    function answerQuizQuestion(optIdx) {
-      const idx = state.quizIndex;
-      if (state.quizAnswers[idx] !== undefined) return;
-      state.quizAnswers[idx] = optIdx;
-      state.totalAnsweredCount += 1;
-      document.getElementById('hud-answered').textContent = state.totalAnsweredCount;
-
-      const qObj = state.quizPool[idx];
-      if (optIdx === qObj.ans) {
-        playSound(680, 0.09);
-        updateBanner(`第 ${idx + 1} 題答對（${qObj.topic}）！`, 1);
-      } else {
-        state.wrongHistoryIds.add(qObj.id);
-        playSound(250, 0.14, 'sawtooth');
-        updateBanner(`第 ${idx + 1} 題已納入錯題分析（${qObj.topic}），可查看解析或動態圖形解題。`, -1);
-      }
-      renderQuizTab(document.getElementById('app-content'));
-    }
-
-    function renderWrongAnalysisView(container) {
-      const total = state.quizPool.length;
-      let rightCount = 0;
-      const topicStats = {};
-      const currentWrong = [];
-
-      state.quizPool.forEach((item, idx) => {
-        if (!topicStats[item.topic]) {
-          topicStats[item.topic] = { right: 0, total: 0 };
-        }
-        topicStats[item.topic].total += 1;
-        const pick = state.quizAnswers[idx];
-        if (pick !== undefined) {
-          if (pick === item.ans) {
-            rightCount += 1;
-            topicStats[item.topic].right += 1;
-          } else {
-            currentWrong.push({ qNum: idx + 1, item, pick });
-          }
-        }
-      });
-
-      const scorePct = total > 0 ? Math.round((rightCount / total) * 100) : 0;
-
-      container.innerHTML = `
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-xs text-teal-800">刷題成績與錯題分析</div>
-              <h2 class="text-2xl sm:text-3xl font-chenyu text-slate-900">
-                本次正確率 ${scorePct}%（答對 ${rightCount} / ${total} 題）
-              </h2>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="state.quizSubView='practice';renderQuizTab(document.getElementById('app-content'))" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs sm:text-sm">
-                返回作答
-              </button>
-              ${state.wrongHistoryIds.size > 0 ? `
-                <button onclick="startQuizBatch(state.wrongHistoryIds.size, true)" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm">
-                  一鍵重練錯題（${state.wrongHistoryIds.size} 題）
-                </button>
-              ` : ''}
-            </div>
-          </div>
-
-          <!-- 各知識向度正確率 -->
-          <div class="space-y-2">
-            <h3 class="text-sm font-medium text-slate-900">各知識向度統計</h3>
-            ${Object.entries(topicStats).map(([tName, st]) => {
-              const pct = st.total > 0 ? Math.round((st.right / st.total) * 100) : 0;
-              return `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm flex justify-between">
-                  <span>${tName}</span>
-                  <span class="font-mono-num text-teal-800">${st.right} / ${st.total}（${pct}%）</span>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <!-- 錯題明細與動態解題連結 -->
-          <div class="space-y-2.5">
-            <h3 class="text-sm font-medium text-slate-900">本次錯題清單（共 ${currentWrong.length} 題）</h3>
-            ${
-              currentWrong.length === 0
-                ? '<div class="p-3.5 rounded-xl bg-slate-50 text-sm text-slate-600">目前本次作答沒有錯題。</div>'
-                : currentWrong.map(w => `
-                  <div class="p-4 rounded-xl bg-rose-50/50 border border-rose-200 text-xs sm:text-sm space-y-1.5">
-                    <div class="font-medium text-slate-900">第 ${w.qNum} 題（原題庫第 ${w.item.id} 題・${w.item.topic}）：${w.item.q}</div>
-                    <div class="text-slate-700">你的作答：${w.item.opts[w.pick]}｜正確答案：${w.item.opts[w.item.ans]}</div>
-                    <div class="text-slate-600 leading-relaxed">${w.item.exp}</div>
-                    <button onclick="state.selectedSolveId=${w.item.id};setMainTab('solve')"
-                      class="px-3 py-1 rounded-lg bg-white border border-rose-300 text-xs text-rose-800 hover:bg-rose-50">
-                      查看此題動態圖形解題 →
-                    </button>
-                  </div>
-                `).join('')
-            }
-          </div>
-        </section>
-
-        <!-- 題庫檢查與修正清單 -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
-          <div class="text-xs text-teal-800">題庫品質檢查與修正紀錄</div>
-          <h3 class="text-xl sm:text-2xl font-chenyu text-slate-900">150 題題庫檢查與修正說明</h3>
-          <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            ${BANK_CORRECTIONS.map((cLine, idx) => `
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span class="font-mono-num text-teal-800 mr-1.5">[修正 ${idx + 1}]</span>${cLine}
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      `;
-    }
-
-    // =========================================================================
-    // 9. 頁面啟動
-    // =========================================================================
-    window.onload = function () {
-      startQuizBatch(25, false);
-      setMainTab('lab');
-    };
-  </script>
-</body>
-</html>
+  });
+
+  // 同步動畫
+  let step=0;
+  mixTimer=setInterval(()=>{
+    const k=1-Math.exp(-++step/18);
+    const x=lerp(T1,T,k), y=lerp(T2,T,k);
+    $('#ba').style.width=pct(x)+'%';
+    $('#bb').style.width=pct(y)+'%';
+    $('#ta').textContent=x.toFixed(2)+'℃';
+    $('#tb2').textContent=y.toFixed(2)+'℃';
+    $('#mBox1').setAttribute('fill',col(x)); $('#mTxt1').textContent=x.toFixed(1)+'℃';
+    $('#mBox2').setAttribute('fill',col(y)); $('#mTxt2').textContent=y.toFixed(1)+'℃';
+    if(step>100) clearInterval(mixTimer);
+  },25);
+};
+
+// 冰→水→水蒸氣 加熱曲線
+const CV=[[0,-10],[1,0],[3,0],[8,100],[16,100],[19,120]];
+const cur=t=>{for(let i=1;i<CV.length;i++)if(t<=CV[i][0]){const[a,b]=[CV[i-1],CV[i]];return lerp(a[1],b[1],(t-a[0])/(b[0]-a[0]))}return 120};
+const st=t=>t<1?'固態・冰（吸熱升溫，S ≈ 2050–2100 J/kg·℃）':t<3?'固液共存（熔化：持續吸熱，溫度不變 0℃）':t<8?'液態・水（吸熱升溫，S ≈ 4186 J/kg·℃）':t<16?'液氣共存（沸騰：持續吸熱，溫度不變 100℃）':'氣態・水蒸氣（吸熱升溫，定壓 S ≈ 1850–2030 J/kg·℃）';
+const cc=C('#cc',{type:'scatter',data:{datasets:[{label:'水的加熱曲線',data:CV.map(([x,y])=>({x,y})),showLine:true,borderColor:'#2f7bd6',pointRadius:3},{label:'目前',data:[{x:0,y:-10}],backgroundColor:'#f08a24',pointRadius:8}]},options:{maintainAspectRatio:false,scales:{x:{title:{display:true,text:'加熱時間'}},y:{title:{display:true,text:'溫度 (℃)'}}}}});
+$('#cs').oninput=()=>{const t=+$('#cs').value,T=cur(t);$('#cst').innerHTML=`溫度 <b>${T.toFixed(0)}℃</b> ｜ ${st(t)}`;if(cc){cc.data.datasets[1].data=[{x:t,y:T}];cc.update('none')}};
+$('#cs').oninput();
+
+// 傳導／對流／輻射
+const CONV=`<svg viewBox="0 0 220 195"><rect x="50" y="30" width="120" height="130" rx="8" fill="#cfe6ff" stroke="currentColor" stroke-width="3"/><path class="fw" d="M80 150V50" stroke="#e5484d" stroke-width="5" fill="none"/><path class="fw" d="M140 50V150" stroke="#2f7bd6" stroke-width="5" fill="none"/><path class="fw" d="M80 45H140M140 155H80" stroke="#999" stroke-width="3" fill="none"/><text x="58" y="186" font-size="20">🔥</text><text x="32" y="20" font-size="11" fill="#e5484d">熱：密度小↑</text><text x="122" y="20" font-size="11" fill="#2f7bd6">冷：密度大↓</text></svg>`;
+const rods=b=>{b.innerHTML='<div class="br"><span>金屬</span><div class="trk"><i style="width:0;transition:width 1.5s linear"></i></div></div><div class="br"><span>木頭</span><div class="trk"><i style="width:0;transition:width 6s linear"></i></div></div>';setTimeout(()=>b.querySelectorAll('i').forEach(e=>e.style.width='100%'),60)};
+const rad=b=>{b.innerHTML='<div class="ths">'+[['黑布',2],['白布',6]].map(([n,d])=>`<div class="thw"><div class="tb"><i style="height:8%;transition:height ${d}s linear"></i></div><small>${n}</small></div>`).join('')+'</div>';setTimeout(()=>{const[a,c]=b.querySelectorAll('i');a.style.height='85%';c.style.height='35%'},60)};
+$('#d2').innerHTML=CONV; rods($('#d1')); rad($('#d3'));
+
+/* ================= Tab 3: 水 4℃ ================= */
+const WT=[0,1,2,3,4,5,6,7,8,9,10],WD=[.99984,.99990,.99994,.99997,1,.99997,.99994,.99990,.99985,.99978,.99970];
+let wch;
+function wc(k){const d=k=='d'?WD:WD.map(x=>+(1/x).toFixed(6));if(wch)wch.destroy();wch=C('#wcv',{type:'line',data:{labels:WT,datasets:[{label:k=='d'?'密度 (g/cm³)':'體積 (cm³)',data:d,borderColor:'#f08a24',backgroundColor:'#f08a24',tension:.3}]},options:{maintainAspectRatio:false,scales:{x:{title:{display:true,text:'溫度 (℃)'}}}}})}
+wc('d');
+
+/* ================= Tab 4: 題庫與診斷 ================= */
+const BANK=[{"id": 1, "question": "將 50 公克、80℃的熱水與 30 公克、20 ℃的冷水混合，假設過程中沒有熱量散失，則混合後的平衡溫度為多少℃？", "options": ["高於 80℃", "低於 20℃", "介於 50℃至 80℃之間", "介於 20℃至 50℃之間"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "正確答案是 C。", "animationType": "heatMix", "p": {"m1": 50, "T1": 80, "m2": 30, "T2": 20}}, {"id": 2, "question": "當熱量在兩物體間傳遞時，它的流動方向如何？", "options": ["由體積大者流向體積小者", "由密度大者流向密度小者", "由溫度高者流向溫度低者", "由質量大者流向質量小者"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "高溫放熱，低溫吸熱。故選 (Ｃ)。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 3, "question": "我們可以用下列何種物質，來製作溫度計？", "options": ["有顏色的液體", "氣體物質皆可", "比熱大的物質", "具規律熱脹冷縮的物質"], "answer": 3, "difficulty": "易", "knowledgePoint": "溫度與溫度計", "explanation": "正確答案是 D。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 4, "question": "以同一個酒精燈加熱同一杯水，若加熱過程中沒有明顯熱量散失，下列敘述何者最合理？", "options": ["加熱時間愈長，水吸收的熱量愈多", "加熱時間愈長，水吸收的熱量愈少", "只要水量相同，加熱時間不影響水溫", "熱量只會由水流向酒精燈"], "answer": 0, "difficulty": "易", "knowledgePoint": "熱量", "explanation": "穩定熱源加熱時，加熱時間愈長，提供給水的熱量愈多，水溫通常會上升。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 5, "question": "兩個不同溫度的物體接觸一段時間後，若溫度不再變化，代表兩物體達到熱平衡狀態，下列敘述何者正確？", "options": ["兩物體所含的總熱量相同", "兩物體的質量變化相等", "兩物體的溫度相等", "平衡過程中，熱量由低溫物體流向高溫物體"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "正確答案是 C。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 6, "question": "附圖為小安家客廳的配置圖，箭頭為客廳中空氣 A 和 B 的流動方向，甲、乙機代表冷氣機或是暖氣機。下列關於圖中的敘述，何者正確？", "options": ["A 氣流為冷空氣，甲為冷氣機", "圖中空氣 A 和 B 的流動是熱對流現象", "B 氣流為暖空氣，乙為暖氣機", "空氣 A 和 B 的流動與太陽將熱傳播到地球的方式相同"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "(Ａ)(Ｃ)甲：冷氣機，乙：暖氣機。A：暖空氣的密度小，往上流動， B：冷空氣的密度大，往下流動； (Ｂ)(Ｄ) AB 都是對流的現象。", "animationType": "convection", "p": {}}, {"id": 7, "question": "夏天冷氣開啟時，若搭配一臺循環扇朝天花板吹風，這樣的做法可以產生什麼效果？", "options": ["增加傳導效率", "促進對流降溫 2", "提升輻射能力", "阻擋冷氣外洩"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱對流", "explanation": "循環扇可讓冷氣與熱空氣混合促進對流降溫。", "animationType": "convection", "p": {}}, {"id": 8, "question": "下列關於攝氏溫標的敘述，何者正確？", "options": ["以水結冰為 100℃", "以水沸騰為 0℃", "每一度代表華氏的一度", "以水的結冰與沸騰狀態作為參考"], "answer": 3, "difficulty": "易", "knowledgePoint": "溫標的製定", "explanation": "攝氏溫標以水的結冰與沸騰狀態作為參考固定點，並將兩點中間平均分為 100 等分。", "animationType": "stateChange", "p": {}}, {"id": 9, "question": "阿翰與朋友摸同一杯熱水，有人覺得燙，有人覺得溫。老師提醒大家：單憑皮膚溫感判斷會因人而異。若要準確判斷熱水溫度，應該怎麼做？", "options": ["用眼睛觀察水面波動頻率", "使用溫度計直接測量數值", "請多位同學摸看看比感覺", "根據水冒泡程度推估溫度"], "answer": 1, "difficulty": "易", "knowledgePoint": "溫度與溫度計", "explanation": "人體感受會因人而異，因此測量溫度需依賴儀器，如溫度計才可量化並準確表示。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 10, "question": "糖炒栗子的攤販，會在鍋中加入大量的黑砂一起加熱，這樣做的主要目的是利用砂的哪一項特性，以幫助栗子受熱均勻且快速？", "options": ["砂的密度大，可以避免栗子沉在底部", "砂的比熱小，容易升溫", "砂的導熱性好，可以避免栗子燒焦", "砂的顏色是黑色容易吸熱"], "answer": 1, "difficulty": "易", "knowledgePoint": "比熱", "explanation": "正確答案是 B。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 11, "question": "水變成水蒸氣，經過一段時間之後，水蒸氣再變回水。此過程中的吸、放熱情形，何者正確？", "options": ["僅有吸收熱量", "僅有放出熱量", "先放出熱量再吸收熱量", "先吸收熱量再放出熱量"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱對物質狀態的影響", "explanation": "正確答案是 D。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 12, "question": "阿翰用金屬湯匙攪拌剛煮好的熱湯，不久後手指感到燙，這是因為熱由湯傳到了金屬湯匙再傳到手上，這種熱的傳播方式稱為什麼？", "options": ["熱傳導", "熱對流", "熱輻射", "熱擴散"], "answer": 0, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "熱透過物體直接接觸傳遞的方式稱為熱傳導，金屬為良導體，傳熱迅速。", "animationType": "radiation", "p": {}}, {"id": 13, "question": "海邊沙灘在烈日曝晒下溫度會變得很高，而海水溫度相對較低。夜晚時，沙灘溫度下降很快，海水溫度則相對保持溫暖。造成這種現象的主要原因為何？", "options": ["沙灘比海水更容易吸收太陽的熱", "夜間海水沖刷沙灘，所以沙灘降溫較快", "海水的比熱比沙灘大，溫度不容易升降", "沙灘與海水吸收的總熱量不同，白天吸收較多，所以溫度較高"], "answer": 2, "difficulty": "易", "knowledgePoint": "比熱", "explanation": "正確答案是 C。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 14, "question": "某溫度計上同時標示攝氏與華氏。若在正常氣壓下測量正在沸騰的水，攝氏溫標應接近 100℃，華氏溫標應接近下列何者？", "options": ["0℉", "32℉", "212℉", "6000℉"], "answer": 2, "difficulty": "易", "knowledgePoint": "溫標的製定", "explanation": "在常見溫標中，水結冰約為 0 ℃、32℉；水沸騰約為 100℃、212 ℉。 3", "animationType": "stateChange", "p": {}}, {"id": 15, "question": "夏天冷氣開啟時，阿翰發現循環扇若朝上吹風，整間教室會較快變冷。這樣的設置主要利用了什麼原理？", "options": ["熱傳導", "熱對流", "熱輻射", "空氣密度不變"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "空氣受冷密度增大會下沉，循環扇朝上吹能促進整體對流循環。", "animationType": "convection", "p": {}}, {"id": 16, "question": "下列何種狀態的物質可以當做溫度計？", "options": ["只有固態", "只有液態", "只有液態和氣態", "固態、液態、氣態都可以"], "answer": 3, "difficulty": "易", "knowledgePoint": "溫度與溫度計", "explanation": "正確答案是 D。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 17, "question": "有甲、乙、丙三桶水，伊伊將左手伸入甲桶水中，將右手伸入丙桶水中，五分鐘後，將兩隻手同時放入乙桶水中，左手感覺冷，右手感覺熱，則此三桶水中哪一桶水的溫度最高？", "options": ["甲", "乙", "丙", "一樣高"], "answer": 0, "difficulty": "易", "knowledgePoint": "溫度與溫度計", "explanation": "水溫大小：乙＜甲，乙＞丙，所以水溫大小：甲＞乙＞丙。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 18, "question": "下列各例子，何者不是應用熱脹冷縮的原理？", "options": ["溫度計的設計", "水泥橋面上留有伸縮縫", "氣球飄到高空時會膨脹破掉", "鐵軌銜接處會留有空隙"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱對物質體積的影響", "explanation": "正確答案是 C。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 19, "question": "鐵塊質量 2 公斤，比熱 0.113 卡／克．℃，溫度 35 ℃；銅塊質量 3 公斤，比熱 0.093 卡／克．℃，溫度 30 ℃。今將兩金屬塊接觸後，有關兩者之間熱量的傳遞，下列敘述何者正確？", "options": ["銅塊傳熱量給鐵塊，因為銅塊的導熱性較佳", "銅塊傳熱量給鐵塊，因為銅塊的質量較大", "鐵塊傳熱量給銅塊，因為鐵塊的比熱較大", "鐵塊傳熱量給銅塊，因為鐵塊的溫度較高"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "正確答案是 D。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 20, "question": "將圖的兩杯水混合，過程無熱量損失， 10 秒後達到熱平衡，此時溫度會在哪個範圍？", "options": ["0～10℃", "10～50℃", "50～80℃", "80～100℃"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "【圖表轉文】不同溫度的物質混合，不計傳遞過程中的能量散失，其平衡溫度都會藉於最大與最小溫度之間。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 21, "question": "達爾取質量 100 公克、溫度均為 20℃的水、銅、銀和鉛四種物質，其比熱值如表所示。若以穩定供應的熱源分別加熱，則哪一種物質的溫度最先到達 80 ℃？物質水銅銀鉛比熱（cal/g．℃） 1.0 0.093 0.056 0.031", "options": ["水", "銅", "銀", "鉛"], "answer": 3, "difficulty": "易", "knowledgePoint": "比熱", "explanation": "比熱愈小溫度上升愈快，其中鉛的比熱最小，所以最快達到 80℃。", "animationType": "specificChart", "p": {"n": ["水", "銅", "銀", "鉛"], "s": [1.0, 0.093, 0.056, 0.031]}}, {"id": 22, "question": "關於生活中的應用與熱的傳播方式之配對，下列何者正確？", "options": ["使用雙層玻璃杯較不易燙手：熱對流", "使用塑膠材質作為把手的鍋具能避免燙傷：熱輻射", "將冷氣機安裝於室內高處：熱傳導", "太陽能熱水器的集熱板以深色為主：熱輻射"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "正確答案是 D。", "animationType": "radiation", "p": {}}, {"id": 23, "question": "太空衣、救火隔熱衣及儲油槽均採用淺色亮面設計，用意何在？", "options": ["增加熱傳導的吸收", "減少熱傳導的吸收", "增加熱輻射的吸收", "減少熱輻射的吸收"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "正確答案是 D。", "animationType": "radiation", "p": {}}, {"id": 24, "question": "在一大氣壓下，用供熱穩定的熱源加熱 20g、10 ℃的冷水，經 12 分鐘後上升至 70 ℃，若再繼續加熱 4 分鐘，則水溫可上升至多少℃？", "options": ["72 ℃", "77 ℃", "82 ℃", "90 ℃"], "answer": 3, "difficulty": "易", "knowledgePoint": "比熱", "explanation": "正確答案是 D。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 25, "question": "關於熱量傳播的敘述，下列何者錯誤？", "options": ["在土穴中點燃柴薪燒熱土塊，再把地瓜埋入洞中覆蓋熱土，是利用熱傳導來燜烤地瓜", "家庭用陶鍋裝盛雞湯，是利用陶鍋散熱性較佳", "路邊賣鋼管雞，是利用鋼管的導熱性加快雞內部變熟", "0 ℃校準的鋼尺，在室溫 25 ℃時，量桌長為 90 公分，則實際長度桌長大於 90 公分"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "正確答案是 B。", "animationType": "radiation", "p": {}}, {"id": 26, "question": "下列何者是最實用的廚房鍋具？", "options": ["鍋子和握把均用銅做成", "鍋子和握把均用塑膠做成", "鍋子用塑膠，握把用銅做成", "鍋子用銅，握把用塑膠做成"], "answer": 3, "difficulty": "易", "knowledgePoint": "比熱", "explanation": "正確答案是 D。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 27, "question": "有關熱傳播方式的配對，下列敘述何者正確？", "options": ["家中鍋子的把手會使用塑膠材質，避免燙傷──輻射", "燒開水，雖只加熱壺底，最後卻能使整壺水沸騰──比熱", "儲油槽和油罐車會塗成淺色，以免溫度過高──傳導", "冷氣機裝在高處──對流"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "(Ａ)傳導；(Ｂ)對流；(Ｃ)輻射。", "animationType": "radiation", "p": {}}, {"id": 28, "question": "在三個相同的燒杯中，分別加入 100 公克、250 公克及 500 公克皆為 10℃的水後，將三杯水放在同一穩定熱源上加熱，三杯水皆加熱到 80℃，哪一杯水費時最久？", "options": ["100 公克", "250 公克", "500 公克", "三杯水皆相同"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱量", "explanation": "H＝m×ΔT，ΔT 相同時，m 愈大，H 愈大。", "animationType": "heatTime", "p": {"ms": [100, 250, 500]}}, {"id": 29, "question": "一液體中含有甲、乙、丙三種純物質，其沸點分別為 40℃、60℃、200℃，將此液體緩緩加熱，則何者最先由此液中消失？", "options": ["甲", "乙", "丙", "同時消失"], "answer": 0, "difficulty": "易", "knowledgePoint": "熱對物質狀態的影響", "explanation": "沸點低的甲，先汽化變成氣體。", "animationType": "stateChange", "p": {}}, {"id": 30, "question": "下列哪一種過程必須吸收熱量？", "options": ["凝結", "汽化", "凝固 5", "凝華"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱對物質狀態的影響", "explanation": "正確答案是 B。", "animationType": "stateChange", "p": {}}, {"id": 31, "question": "當兩物體接觸，還未達熱平衡前，熱量傳遞的方向為何？", "options": ["質量大的物體傳到質量小的物體", "比熱大的物體傳到比熱小的物體", "溫度高的物體傳到溫度低的物體", "能量多的物體傳到能量少的物體"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "熱量必由溫度高傳遞至溫度低處。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 32, "question": "蒸籠利用高溫水蒸氣，將包子、饅頭等食物蒸熟，下列何者是使用蒸籠最主要的熱傳播途徑？〔97.基測 II〕", "options": ["反射", "對流", "折射", "輻射"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱對流", "explanation": "水蒸氣為氣體，而蒸籠有許多孔隙，故適用對流之熱傳播方式。", "animationType": "convection", "p": {}}, {"id": 33, "question": "將 50℃的水與 80℃的水混合在一起時，則兩者混合後的溫度不可能為下列何者？", "options": ["55℃", "65℃", "75℃", "85℃"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "80 ℃＞混合後水溫＞50 ℃。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 34, "question": "炎炎夏日，穿著淺色衣物會比穿著黑色衣物涼爽，這是因為下列何者？", "options": ["淺色容易吸收身體的熱量", "淺色容易吸收空氣對流時的熱量", "淺色比較不容易吸收太陽的輻射熱", "淺色傳熱速率比深色快"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "(Ａ)(Ｂ)淺色不容易吸收熱。", "animationType": "radiation", "p": {}}, {"id": 35, "question": "廚具大多為金屬製品，手把部分則使用木柄，這是因為下列哪一個因素？", "options": ["金屬比熱大", "木柄比熱小", "金屬不易傳導熱", "木柄不易傳導熱"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱傳導", "explanation": "正確答案是 D。", "animationType": "conduction", "p": {}}, {"id": 36, "question": "甲、乙兩物體接觸時，若熱量由物體甲傳至物體乙，則下列敘述何者正確？", "options": ["甲的質量較大", "甲的比熱較大", "甲的溫度較高", "甲的熱量較多"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "熱傳播是高溫傳向低溫。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 37, "question": "有關溫度與熱的敘述，下列何者正確？", "options": ["物體吸熱後，溫度一定升高", "兩銅塊置於同一熱源，欲升高相同的溫度，則質量大者所需加熱時間較長", "在自然發生的情況下，熱由比熱大的物質傳向比熱小的物質", "熱是一種流動的物質"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "正確答案是 B。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 38, "question": "熱脹冷縮是指物質的何種物理量隨溫度升降而變化？", "options": ["質量", "體積", "顏色", "硬度"], "answer": 1, "difficulty": "易", "knowledgePoint": "溫度與溫度計", "explanation": "熱脹冷縮是指體積的改變。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 39, "question": "加熱之後，物體由固態直接變成氣態的過程，這種現象稱為什麼？", "options": ["汽化", "凝固", "昇華 6", "沉積"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱對物質狀態的影響", "explanation": "固體直接變成氣體稱為昇華，如乾冰變成二氧化碳。", "animationType": "stateChange", "p": {}}, {"id": 40, "question": "下列何者是「1 卡」的正確定義？", "options": ["當 1 公克的水，在溫度 1 ℃時所含的熱量", "當 1 公克的水，溫度上升 1 ℃所吸收的熱量", "當 1 公克的水銀，溫度上升 1 ℃所吸收的熱量", "當 1 公斤的水，溫度上升 1 ℃所吸收的熱量"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱量", "explanation": "正確答案是 B。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 41, "question": "一粒花生米完全燃燒後，能使 100 毫升水的溫度由 20℃升高至 45℃，則此粒花生米燃燒後，所釋放出來的熱能約為多少卡？（若無熱量損失的情況下）", "options": ["1500", "2000", "2500", "3000"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱量", "explanation": "ΔH＝100×（45－20）＝2500 （卡）。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 42, "question": "當液體加熱到沸騰時，雖然繼續加熱，但是溫度仍保持不變，這時的溫度稱之為什麼？", "options": ["凝固點", "冰點", "熔點", "沸點"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱對物質狀態的影響", "explanation": "物質沸騰時溫度，稱之沸點。", "animationType": "stateChange", "p": {}}, {"id": 43, "question": "有關熱的傳播方式，下列敘述何者正確？", "options": ["傳導是由物體間直接接觸而傳播的方式", "只有液體才有熱對流現象", "輻射必須經由介質傳播", "顏色愈淺的物體愈容易吸收輻射熱"], "answer": 0, "difficulty": "易", "knowledgePoint": "熱輻射", "explanation": "正確答案是 A。", "animationType": "radiation", "p": {}}, {"id": 44, "question": "人碰到裝熱湯的鍋子，會覺得很燙，是因熱湯的熱量經由何種物質，以及何種方式傳到手上？", "options": ["空氣、對流", "鍋子、傳導", "空氣、傳導", "鍋子、對流"], "answer": 1, "difficulty": "易", "knowledgePoint": "熱傳導", "explanation": "正確答案是 B。", "animationType": "conduction", "p": {}}, {"id": 45, "question": "熱對物質可能產生何種影響？", "options": ["使物質的狀態改變", "使物質的體積改變", "使物質的溫度改變", "以上的改變都可能"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱對物質狀態的影響", "explanation": "正確答案是 D。", "animationType": "stateChange", "p": {}}, {"id": 46, "question": "小妮在室溫下將一支金屬湯匙及一支塑膠湯匙同時插入剛買來的冰淇淋兩側，如圖所示。經過幾分鐘後，發覺金屬湯匙附近融化的冰淇淋量較塑膠湯匙附近的多，則發生此現象的主要原因最可能是下列何者？〔110.會考補考〕", "options": ["因為比熱大小：金屬湯匙＞塑膠湯匙", "因為比熱大小：金屬湯匙＜塑膠湯匙", "因為熱的傳導效果：金屬湯匙＞塑膠湯匙", "因為熱的傳導效果：金屬湯匙＜塑膠湯匙"], "answer": 2, "difficulty": "易", "knowledgePoint": "熱的傳播方式", "explanation": "金屬湯匙的熱傳導效果好，熱量容易由金屬湯匙傳到冰淇淋造成融化較快，故選(Ｃ)。", "animationType": "conduction", "p": {}}, {"id": 47, "question": "昭真到崎頂海水浴場玩水，但是跳入海水之前，必須先走過熱燙的砂灘，才能擁抱涼涼的海水。則日曬的午後，造成砂熱水涼的主要原因為何？", "options": ["砂吸熱比海水多", "砂易放熱，海水易吸熱", "砂的比熱比海水小", "砂的比熱比海水大"], "answer": 2, "difficulty": "易", "knowledgePoint": "比熱", "explanation": "砂比熱小，容易改變溫度。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 48, "question": "當熱在兩物體間傳遞時，它的流向是如何？", "options": ["由體積大者流向體積小者", "由密度大者流向密度小者", "由質量大者流向質量小者", "由溫度高者流向溫度低者"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱量的流動", "explanation": "熱傳播是由高溫流向低溫。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 49, "question": "有關熱的敘述，下列何者正確？", "options": ["假設沒有熱量散失，質量不同的 25 ℃和 55 ℃水混合後，平衡溫度為 40 ℃", "假設沒有熱量散失，質量相同的 25 ℃和 55 ℃水混合後，平衡溫度為 30 ℃", "質量相同但比熱不同的物質，加入相等的熱量，比熱小者溫度上升較多", "當溫度為 0 ℃時，所有物體都不含熱能"], "answer": 2, "difficulty": "易", "knowledgePoint": "比熱", "explanation": "正確答案是 C。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 50, "question": "下列哪一項措施不是為了防止熱脹冷縮造成不良效果？", "options": ["水泥地廣場刻畫凹槽", "火車鐵軌之間留在空隙", "橋梁留伸縮縫", "熱水瓶的兩層瓶壁間抽成真空"], "answer": 3, "difficulty": "易", "knowledgePoint": "熱對物質體積的影響", "explanation": "(Ｄ)防止熱對流及傳導和熱脹冷縮無關。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 51, "question": "關於熱的傳播的方式，下列敘述何者錯誤？", "options": ["只有液體和氣體才會有熱對流", "輻射不需經由介質就可傳播", "傳導是經由物體間直接接觸而傳播的方式", "顏色愈深的物體愈容易傳導"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱對流", "explanation": "(Ｄ)顏色愈深愈容易輻射。", "animationType": "convection", "p": {}}, {"id": 52, "question": "將三個相同的燒杯分別加入 25 克、200 克及 500 克皆為 20℃的水，並放在同一熱源加熱 5 分鐘，若三杯水皆未沸騰，則哪一杯的溫度最高？", "options": ["25 克", "200 克", "500 克", "三杯水皆相同"], "answer": 0, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "H＝m×ΔT，H 相同時，25 公克 m 最小，ΔT 最大。", "animationType": "heatTime", "p": {"ms": [25, 200, 500]}}, {"id": 53, "question": "冬天時，坐在公園外的鐵椅子與木頭椅子的瞬間感覺不同，其主要原因為何？", "options": ["木頭比熱大", "金屬溫度較低", "金屬所含的熱量較少", "金屬較易傳熱"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱傳導", "explanation": "金屬較易傳熱，很快就把皮膚的熱量吸走，會感覺冰冷。", "animationType": "conduction", "p": {}}, {"id": 54, "question": "在完全隔熱的裝置內，以同一熱源分別加熱 100 克水和 100 克油，加熱時間與溫度變化的關係如圖所示，油與水的比熱比為何？ 8", "options": ["1：1", "1：2", "2：1", "4：1"], "answer": 1, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "ΔH 油：ΔH 水＝6：12＝1：2；S ＝ Tm H ΔΔ，S 油：S 水＝ 30100 1 ： 30100 2 ＝1：2。", "animationType": "heatTime", "p": {"ms": [100, 100, 200]}}, {"id": 55, "question": "水在 1 大氣壓下，酒精溫度計與正在結冰的冰水接觸，達平衡時的酒精液面畫一刻度 A；此溫度計與正在沸騰的開水接觸達平衡時畫一刻度 B，測得 A、B 距離為 20 cm。酒精溫度計放入某液體一段時間，達熱平衡後，酒精液面距 A 點 12 cm，則某液體的溫度為何？", "options": ["40℃", "60℃", "80℃", "90℃"], "answer": 1, "difficulty": "中", "knowledgePoint": "溫度與溫度計", "explanation": "20 cm 代表 100℃的溫度變化，所以 12 cm 代表 100℃× 20 12 ＝60℃。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 56, "question": "質量相同的兩物體，吸收相同的熱量，若狀態不變，則下列敘述何者正確？", "options": ["兩者升高的溫度相等", "密度小的溫度升高得較多", "體積大的溫度升高得較多", "比熱小的溫度升高得較多"], "answer": 3, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "H＝mSΔT，H 及 m 相同，S 和ΔT 成反比。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 57, "question": "一杯質量為 100g、溫度為 80 ℃的熱水放在空氣中降溫，若不考慮水蒸發時質量之微小變化，當水溫降到 50 ℃時，此杯水約散失多少卡的熱量？", "options": ["3000 卡", "5000 卡", "6500 卡", "8000 卡"], "answer": 0, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "正確答案是 A。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 58, "question": "關於熱的敘述，下列何者正確？", "options": ["有天花板的房屋，可保冬暖夏涼，原因是防止熱的對流", "玻璃能使光透過，但輻射熱不能透過", "黑色杯及白色杯分別放入冰塊，則兩杯的冰同時熔化", "黑色杯及白色杯分別放入熱水，則白色杯較能保溫"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱輻射", "explanation": "(Ａ)天花板的房屋為隔絕熱輻射；(Ｂ)輻射熱能透過；(Ｃ)黑色杯的冰先熔化。", "animationType": "radiation", "p": {}}, {"id": 59, "question": "琳琳買了一個新的保溫杯，杯子外面標示有：(甲)特殊不鏽鋼真空夾層設計；打開杯蓋發現內層：(乙)為明亮金屬。有關(甲)、(乙)設計的功用，下列何者正確？", "options": ["甲：減輕重量、乙：增加美觀", "甲：防止傳導、乙：減少輻射", "甲：防止輻射、乙：減少對流", "甲：防止輻射、乙：減少傳導"], "answer": 1, "difficulty": "中", "knowledgePoint": "熱輻射", "explanation": "正確答案是 B。", "animationType": "radiation", "p": {}}, {"id": 60, "question": "翰翰以相同的燒杯盛等量的水，以相同的熱源同時加熱，如圖所示。甲杯為隔水加熱、乙杯為隔油加熱、丙杯為隔砂加熱。加熱一段時間後，測得外鍋溫度分別為水溫 100 ℃、油溫 300 ℃、砂溫 600 ℃。若甲、乙、丙三燒杯的水均呈沸騰狀態，則此三杯水的溫度高低順序為何？", "options": ["甲＞乙＞丙", "甲＜乙＜丙", "甲＜乙＝丙", "甲＝乙＝丙"], "answer": 3, "difficulty": "中", "knowledgePoint": "比熱 9", "explanation": "正確答案是 D。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 61, "question": "當我們把一個品質不好的玻璃杯，先放到冰箱冷凍後拿出馬上裝熱水，或是裝了熱水後，倒掉馬上再拿到冰箱冷凍，有時會造成杯子破裂。請問最有可能的原因為何？", "options": ["超出杯子體積熱脹冷縮的限度", "杯子的體積熱脹冷縮不均勻", "杯子的材質無法熱脹冷縮", "完全是機率問題"], "answer": 1, "difficulty": "中", "knowledgePoint": "熱對物質體積的影響", "explanation": "(Ｂ)熱脹冷縮不均勻會導致玻璃杯破裂。", "animationType": "stateChange", "p": {}}, {"id": 62, "question": "各取 200 公克、20℃的甲、乙兩液體，分別裝在相同燒杯內，以同一穩定熱源加熱，其溫度與加熱時間關係如圖，下列敘述何者正確？", "options": ["加熱 6 分鐘時，甲液體吸收較多熱量", "加熱 4 分鐘時，乙液體吸收較多的熱量", "溫度達到 30℃時，甲液體吸收較多的熱量", "甲液體的比熱較小"], "answer": 3, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "(Ａ)(Ｂ)兩者吸熱相同；(Ｃ)乙加熱較久，吸熱較多；(Ｄ)加熱相同時間，甲比較容易改變溫度，所以比熱較小。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 63, "question": "使用供熱量均勻的瓦斯爐燒開水，若熱量無散失，最初容器裝的冷水為 15 ℃，加熱 4 分鐘後水溫為 25 ℃。請問開始加熱 20 分鐘後，水溫應為多少℃？", "options": ["不一定", "85 ℃", "65 ℃", "25.5 ℃"], "answer": 2, "difficulty": "中", "knowledgePoint": "熱量的流動", "explanation": "正確答案是 C。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 64, "question": "將燒杯每次分別裝 40 公克、60 公克、 80 公克同溫度的冷水，若在同一電爐上加熱 5 分鐘且均末達到 100℃，結果何者熱量增加最多？", "options": ["40 公克", "60 公克", "80 公克", "一樣多"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "加熱時間相同，吸收熱量相同。", "animationType": "heatTime", "p": {"ms": [40, 60, 80]}}, {"id": 65, "question": "兩組相同的錐形瓶，在室溫下將瓶內裝滿水，並各附以單孔橡皮塞及足夠長度的玻璃管，玻璃管口徑為 Ra＞Rb。今將兩錐形瓶一同放入 70 ℃的熱水中，則水柱高低 h 為何？", "options": ["高度變換不定", "ha＝hb", "ha＜hb", "ha＞hb"], "answer": 2, "difficulty": "中", "knowledgePoint": "溫度與溫度計,熱對物質體積的影響", "explanation": "當瓶內的水受熱時會膨脹，水面在細玻璃管中上升。因為管徑愈細，體積微小變化造成的水柱高度變化愈明顯，所以細管（Rb 較小）中的水上升得更高。由題意 Ra＞Rb，表示甲瓶的玻璃管較粗、乙瓶較細，因此 ha＜hb。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 66, "question": "有關熱傳播的敘述，下列何者正確？", "options": ["黑色物體不容易吸收輻射熱", "要烤熟大塊牛肉，最好插竹籤，因為竹籤很容易傳導熱", "濱海地區，白天吹陸風，晚上吹海風", "保溫瓶用軟木塞塞住瓶口，是因為軟木塞不易傳導熱"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱輻射", "explanation": "(Ａ)黑色物體容易吸收輻射熱； (Ｂ)竹籤不易傳導熱；(Ｃ)白天吹海風，晚上吹陸風。", "animationType": "radiation", "p": {}}, {"id": 67, "question": "若 30℃、20 g 的水與 80℃、40 g 的水，混合後溫度為 58℃，則熱量散失多少卡？", "options": ["150 卡", "200 卡", "300 卡", "320 卡"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱量的流動", "explanation": "40×（80－58）＝20×（58－30）＋H，H＝320。", "animationType": "heatMix", "p": {"m1": 20, "T1": 30, "m2": 40, "T2": 80}}, {"id": 68, "question": "妘妘喝水時，因茶壺中的熱水溫度太高了，她試著加入更多的冷水。若原來茶壺的熱水溫度為 98℃，水量為 200 mL，在她加入 20℃的冷水後，壺中的水溫達到了 40℃。假設過程熱量損失很小可以忽略，則妘妘加入了多少 20 ℃的冷水？", "options": ["550 mL", "580 mL", "650 mL", "680 mL"], "answer": 1, "difficulty": "中", "knowledgePoint": "熱量的流動", "explanation": "熱水放熱＝冰水吸熱，假設冷水加入 M mL，所以 200×（98－40）＝M ×（40－20） M＝580（mL）。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 69, "question": "有關熱的傳播之敘述，下列何者錯誤？", "options": ["工廠的煙囪高聳，有利於熱的對流", "露營烤肉時，在大肉中插入幾根金屬長針，是利用熱的傳導", "手置於發亮的燈泡下覺得熱，是熱的輻射現象", "冬天椅子金屬扶手比木板做的觸覺較冷，是因為金屬的比熱較木板小"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱輻射", "explanation": "鐵比木板更容易傳導熱。", "animationType": "radiation", "p": {}}, {"id": 70, "question": "酒精溫度計與正在融化的冰塊接觸時，在酒精液面畫下刻度 A，與沸水接觸時畫一刻度 B，測得 A、B 距離為 16 cm。酒精溫度計插入某液體後，酒精液面距 A 點 4 cm，則某液體的溫度為多少℃？", "options": ["－4℃", "0℃", "4℃", "25℃"], "answer": 3, "difficulty": "中", "knowledgePoint": "溫度與溫度計", "explanation": "（100－0）：（X－0）＝16： 4，X＝25。", "animationType": "thermoScale", "p": {"len": 16, "x": 4}}, {"id": 71, "question": "比較三杯不同的物質：甲杯（水）10 ℃、2kg；乙杯（油）20 ℃、3kg；丙杯（酒精）30 ℃、2kg，放在同一熱源加熱 3 分鐘，若三杯皆未沸騰，則哪一杯吸收的熱量最多？", "options": ["甲", "乙", "丙", "三杯皆相同"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "正確答案是 D。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 72, "question": "取相同兩物質 A、B，在同一熱源加熱，測得溫度變化與加熱時間的關係如圖所示，則 A 與 B 的質量比為下列何者？（假設熱量均被 A、B 吸收）", "options": ["1：2", "1：3", "2：1", "3：1"], "answer": 1, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "熱量 H＝m×S×ΔT，若相同物質則比熱相同。質量與溫度變化成反比，而溫度變化 A：B＝3：1，則質量 A： B＝1：3。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 73, "question": "三支條件均相同的試管中，分別盛有甲管 10 公克、10℃，乙管 20 公克、20 ℃，丙管 30 公克、30℃的純水，今再以發熱率同為每分鐘 120 卡的三瓦斯爐分別同時均勻加熱，若熱量不消耗時，何者最先達 60℃的水溫？", "options": ["甲管", "乙管", "丙管", "同時到達"], "answer": 0, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "吸收熱量最少者，最先達到 60 ℃，ΔH 甲＝10×（60－10）＝500，Δ H 乙＝20×（60－20）＝800，ΔH 丙＝30 ×（60－30）＝900 ∴甲管最先達 60 ℃。", "animationType": "heatTime", "p": {"ms": [10, 20, 30]}}, {"id": 74, "question": "設燃燒 1 公克的脂質可放出 9 千卡的熱量，如果燃燒 2 公克的脂質，所放出的熱量全被 600 毫升、20℃的水吸收，則水溫變為多少℃？", "options": ["30℃", "40℃", "50℃", "60℃"], "answer": 2, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "H＝m×ΔT，2×9000＝600×（x －20），x＝50（℃）。", "animationType": "heatTime", "p": {"ms": [1, 2, 4]}}, {"id": 75, "question": "對相同狀態的同一物質而言，體積愈大者，其比熱有何變化？", "options": ["比熱愈大", "比熱愈小", "比熱不變", "比熱可大可小"], "answer": 2, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "正確答案是 C。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 76, "question": "下列性質中，何者是無法測量的？", "options": ["冷熱的變化", "熱量的多少", "熱量的變化", "溫度的高低"], "answer": 1, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "只能測到熱量的變化，無法測得熱量的含量。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 77, "question": "下列敘述何者正確？", "options": ["玻璃能使光透過，但輻射熱則無法穿透", "黑色的杯子及白色的杯子中各放入冰塊，則白色杯中的冰塊熔得快", "黑色的杯子及白色的杯子中各放入等溫的熱水，則黑色杯中的熱水涼得快", "冬天穿棉襖之所以能保暖是利用空氣之熱輻射不良"], "answer": 2, "difficulty": "中", "knowledgePoint": "熱輻射", "explanation": "(Ａ)熱也可以穿透；(Ｂ)黑色比白色更容易吸收輻射熱；(Ｄ)空氣不易傳導熱。", "animationType": "radiation", "p": {}}, {"id": 78, "question": "如附圖，裝滿水的錐形瓶浸入 20℃的水中時，在細玻璃管上的水面位置作記號 O，現依次放入不同溫度中所得數據如附表。則當液面高於 O 點 15 cm，此時的溫度為多少℃？溫度（℃） 20 26 32 38 44 ？與 O 點距離（cm） 0 2 4 6 8 15", "options": ["50℃", "56℃", "62℃", "65℃"], "answer": 3, "difficulty": "中", "knowledgePoint": "溫度與溫度計", "explanation": "02 2026 －－＝ 015 20x －－∴x＝65。", "animationType": "thermoScale", "p": {"len": 20, "x": 15}}, {"id": 79, "question": "將甲、乙兩杯相同重量的水混合，且在混合過程中，水與外界無熱量的吸收與散失，得到混合後的水溫為 50 ℃，則甲、乙兩杯水混合前的溫度可能是多少？", "options": ["0 ℃、50 ℃", "20 ℃、80 ℃", "50 ℃、60 ℃", "資料不足，無法判斷"], "answer": 1, "difficulty": "中", "knowledgePoint": "熱量的流動", "explanation": "正確答案是 B。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 80, "question": "有關加熱對物質的影響，甲、乙、丙、丁四人各表達以下的敘述： (甲)當物體吸收了熱量，溫度必定會升高 (乙)加熱液體一定要到達沸點時才能開始變成氣體 12 (丙)任何物質受熱或冷卻，體積都必須符合熱脹冷縮的原理 (丁)在固定的壓力下，同一種純物質的沸點與凝結點必定相同以上敘述何者正確？", "options": ["甲", "乙", "丙", "丁"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱對物質狀態的影響", "explanation": "正確答案是 D。", "animationType": "stateChange", "p": {}}, {"id": 81, "question": "同質量、同溫度的甲、乙兩金屬比熱分別為 0.2、0.4 卡／克．℃，投入沸水中一段時間後，其溫度（T）與時間（t）的關係圖應為下列哪一種圖形？", "options": ["", "", "", ""], "answer": 2, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "正確答案是 C。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 82, "question": "阿彬以穩定的熱源加熱不同量的水，對於他的實驗結果，下列敘述何者錯誤？", "options": ["要使水產生相同的溫度變化，水量愈多加熱的時間愈長", "等量的水，加熱相同的時間，則上升的溫度相同", "不管水量多少，熱源供熱相同，水溫變化的大小均相等", "同質量的水，溫度升得愈高，加熱的時間愈長"], "answer": 2, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "(Ｃ)水量愈多，熱源供熱相同，水溫上升愈慢。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 83, "question": "有甲、乙、丙三個物體，當甲和乙接觸時，熱量由乙流向甲，當乙和丙接觸時，熱量由丙流向乙，則下列敘述何者正確？", "options": ["若將乙和丙接觸，則熱量必由乙流向丙", "甲物體的溫度一定比丙物體低", "甲物體的比熱一定比丙物體小", "甲物體所含的熱量一定比丙物體少"], "answer": 1, "difficulty": "中", "knowledgePoint": "熱量的流動", "explanation": "溫度：丙＞乙＞甲，(Ａ)由丙流向乙；(Ｃ)(Ｄ)不一定。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 84, "question": "將一未定刻度的酒精溫度計，刻劃 G 氏溫標時，發現冰點為 40°G 和沸點為 240°G，酒精柱高度差 20 cm，則在酒精柱高出冰點 2 cm 時，G 氏溫度計為幾度？", "options": ["20°G", "40°G", "60°G", "80°G"], "answer": 2, "difficulty": "中", "knowledgePoint": "溫度與溫度計", "explanation": "20 40240－＝ 2 40G－∴G＝60。", "animationType": "thermoScale", "p": {"len": 40, "x": 240}}, {"id": 85, "question": "有一裝滿水的錐形瓶，塞上附有細玻璃管的橡皮塞，如圖，20℃時水面高出瓶塞 2 公分，100℃時水面高出瓶塞 12 公分，溫度上升 20℃時，水面上升多少公分？", "options": ["1.25 公分", "2 公分", "2.5 公分", "3 公分"], "answer": 2, "difficulty": "中", "knowledgePoint": "溫度與溫度計", "explanation": "212 20100 －－＝8（℃／公分）； 8 20 ＝2.5（公分）。", "animationType": "thermoScale", "p": {"len": 20, "x": 2}}, {"id": 86, "question": "夏天雷雨前悶熱，雨後涼快，下列敘述何者錯誤？", "options": ["雷雨前空氣中的水氣凝結", "雷雨前水不易蒸發", "雷雨後水易蒸發並吸熱", "雷雨前空氣溫度下降"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱對物質狀態的影響", "explanation": "雷雨前因水氣凝結成水滴放熱，所以感覺悶熱，且空氣中較潮溼，所以不利蒸發作用。", "animationType": "stateChange", "p": {}}, {"id": 87, "question": "下列有關比熱之敘述，何者正確？", "options": ["任一物質的比熱，定義為使一公克的該物質溫度升高 1℃所需的熱量", "以同樣之熱量加熱於質量相等的不同金屬塊，則比熱較大者，溫度上升的較多", "燒熱一大壺水比燒熱一小壺水困難，可以推知大壺中的水比熱較大", "銅比銀容易傳導熱"], "answer": 0, "difficulty": "中", "knowledgePoint": "熱傳導", "explanation": "(Ｂ)比熱較大者，溫度上升較少；(Ｃ)是因為大壺中水的質量較大； (Ｄ)銀比銅容易導熱。", "animationType": "conduction", "p": {}}, {"id": 88, "question": "甲、乙、丙三物體，質量皆相同，同時冷卻，其溫度變化如圖所示，則三者的比熱大小關係為何？", "options": ["甲＞乙＞丙", "甲＜乙＜丙", "甲＝乙＝丙", "資料不足，無法判斷"], "answer": 1, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "比熱愈大，溫度下降愈慢，所以比熱：甲＜乙＜丙。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1, 0.5, 0.2]}}, {"id": 89, "question": "質量 1 g 的鐵，溫度上升 1℃，大約需要 0.1 卡的熱，則 10 卡的熱，可使質量 1 g 的鐵，溫度上升多少℃？", "options": ["1℃", "10℃", "100℃", "1000℃"], "answer": 2, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "H＝mSΔT，S＝0.1 卡／ g ℃， 10＝1×0.1×ΔT，ΔT＝100（℃）。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 90, "question": "關於熱量變化的敘述，下列何者錯誤？", "options": ["要使水產生相同的溫度變化，質量愈大，所需熱量愈多", "等質量的水，吸收等量的熱，則上升的溫度相同", "不管水的質量多少，對水加進相同的熱量，則上升的溫度相同", "同質量的水，溫度上升愈多，其熱量增加愈多"], "answer": 2, "difficulty": "中", "knowledgePoint": "熱量", "explanation": "H＝m×ΔT，H 相同，m 和ΔT 成反比。m 愈小，ΔT 愈大。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 91, "question": "室溫下，如圖(一)之玩具內有兩種液體分為上下兩層，上層為水，下層為藍色液體。當把玩具倒立時，藍色液體會從隔板中的洞往下滴落，如圖(二)所示。已知藍色液體為少量的藍色染料加入某溶劑配製而得，則下列何者最可能是此溶劑的性質？〔99.基測 I〕圖(一) 圖(二)", "options": ["熔點遠高於室溫", "沸點遠低於室溫", "可與水互相溶解", "密度大於 1 g/cm3"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱對物質狀態的影響", "explanation": "(Ａ)(Ｂ)室溫下為液體，可知熔點低於室溫、沸點高於室溫；(Ｃ)與水不互溶；(Ｄ)密度比水大，才能下沉，所以此溶液密度大於 1 g/cm3。故答案為(Ｄ)。", "animationType": "stateChange", "p": {}}, {"id": 92, "question": "若圖(一)為某湖泊剖面圖，而圖(二)為 1 公克水的體積與溫度關係圖，已知該湖泊夏天的湖面水溫為 20℃，而冬天的湖面水溫為 2℃，則下列敘述何者正確？ 14 圖(一) 圖(二)", "options": ["夏天時該湖泊湖底水溫應高於 20 ℃", "冬天時該湖泊湖底水溫應低於 2℃", "溫度為 4℃的水其體積具有受熱收縮遇冷也收縮的現象", "若將溫度為 8℃的水降溫至 2℃時，其密度將先變大而後變小"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱對物質體積的影響", "explanation": "(Ａ)湖底密度最大，水溫應低於 20℃；(Ｂ)湖底密度最大，湖底水溫 4 ℃；(Ｃ)溫度為 4℃的水其體積具有受熱膨脹遇冷也膨脹的現象。", "animationType": "stateChange", "p": {}}, {"id": 93, "question": "媽媽買的花生麵筋是裝在玻璃瓶中，而蓋子是金屬做的，吃不完時，媽媽把蓋子拴緊放在冰箱，但是隔天要吃時卻打不開。請問，可以採用下列何種方法輕鬆地打開蓋子？", "options": ["將瓶蓋部分沖熱水", "將玻璃瓶泡熱水", "將瓶蓋泡冰水", "用力搖瓶子"], "answer": 0, "difficulty": "中", "knowledgePoint": "熱對物質體積的影響", "explanation": "(Ａ)瓶蓋受熱膨脹，蓋子就會變較鬆；(Ｂ)玻璃瓶受熱膨脹，使蓋子更難打開；(Ｃ)瓶蓋遇冷收縮，使蓋子更難打開；(Ｄ)無效果。故選(Ａ)。", "animationType": "conduction", "p": {}}, {"id": 94, "question": "夏天雷雨前會感覺悶熱，是因為下雨為水蒸氣凝結的何種變化？", "options": ["吸熱反應的化學變化", "放熱反應的化學變化", "吸熱反應的物理變化", "放熱反應的物理變化"], "answer": 3, "difficulty": "中", "knowledgePoint": "熱對物質狀態的影響", "explanation": "水蒸氣凝結成水滴是放熱的物理變化，沒產生新物質。", "animationType": "stateChange", "p": {}}, {"id": 95, "question": "設燃燒 1 公克的脂肪可放出 9 千卡的熱量，如果燃燒 2 公克的脂肪，所放出的熱量全被 500 毫升、溫度為 20℃的水吸收，則水吸收熱量之後溫度變為多少℃？", "options": ["40℃", "56℃", "60℃", "65℃"], "answer": 1, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "2 公克脂肪可放出 2×9000＝ 18000（卡）。熱量 H＝m×S×ΔT，則 18000＝500×1×ΔT ΔT＝36，所以平衡溫度為 20＋36＝56（℃）。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 96, "question": "阿翰想要藉由實驗比較甘油和純水的比熱大小關係，若加熱條件相同，且忽略熱量散失，則下列四種方式，哪一種最合理？", "options": ["分別加熱相同體積的甘油和純水，先開始沸騰者比熱較小", "分別加熱相同體積的甘油和純水，同時間內溫度上升較多者比熱較小", "分別加熱相同質量的甘油和純水，先開始沸騰者比熱較小", "分別加熱相同質量的甘油和純水，溫度上升相同所花時間較短者比熱較小"], "answer": 3, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "比熱意義：取 1 公克的物質使其上升或下降 1℃，會吸收或放出多少卡的熱量，即為物質比熱大小。在質量相等的條件下，給予相同加熱條件，比熱越小者，溫度上升越快。", "animationType": "specificChart", "p": {"n": ["甘油", "水"], "s": [1, 0.5]}}, {"id": 97, "question": "關於比熱的敘述，下列何者正確？", "options": ["金屬比水容易傳導熱，所以金屬的比熱大於水", "烈日下，游泳池旁的地面比池水熱是因地面的比熱較小", "比熱小的物質難熱難冷", "兩金15 屬球接觸時，熱量由比熱大者傳到比熱小者"], "answer": 1, "difficulty": "中", "knowledgePoint": "比熱", "explanation": "比熱小的物質容易改變溫度。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 98, "question": "由實驗知道：無水硫酸銅粉末加水後，會變含水硫酸銅，且溫度會升高。關於「無水硫酸銅→含水硫酸銅」的過程應為下列何者？", "options": ["吸熱反應，化學變化，顏色：藍→白", "放熱反應，物理變化，顏色：藍→白", "放熱反應，化學變化，顏色：白→藍", "吸熱反應，物理變化，顏色：白→藍"], "answer": 2, "difficulty": "中", "knowledgePoint": "熱與化學變化", "explanation": "白色無水硫酸銅粉末加水後，變成藍色，產生新物質，是化學變化。水溫升高是放熱反應。", "animationType": "stateChange", "p": {}}, {"id": 99, "question": "從冰庫中取出金屬製的製冰盒，用溼布擦拭時，會有被黏住的感覺，其原因為何？", "options": ["溼布與冰盒摩擦生熱，使水變黏", "溼布與冰盒接觸傳熱，使水結冰", "溼布與冰盒摩擦生電，兩者相吸", "溼布與冰盒接觸傳熱，使水溫升高"], "answer": 1, "difficulty": "中", "knowledgePoint": "熱對物質狀態的影響", "explanation": "水遇冷凝固成冰。", "animationType": "stateChange", "p": {}}, {"id": 100, "question": "有一正方形水管，如圖所示，若要使水管內的常溫水沿順時針方向流動，則需加熱水管的哪一個位置最佳？", "options": ["甲點", "乙點", "丙點", "丁點"], "answer": 1, "difficulty": "中", "knowledgePoint": "熱對流", "explanation": "水加熱密度變小，向上流。", "animationType": "convection", "p": {}}, {"id": 101, "question": "在舞臺上常利用乾冰昇華成氣體二氧化碳時的現象來製造煙霧效果，則在形成煙霧的過程是吸熱還是放熱？此煙霧是何種物質？", "options": ["吸熱、二氧化碳", "吸熱、小水滴", "放熱、二氧化碳", "放熱、小水滴"], "answer": 3, "difficulty": "難", "knowledgePoint": "熱對物質狀態的影響", "explanation": "因凝結成水滴是放熱過程。", "animationType": "stateChange", "p": {}}, {"id": 102, "question": "取規格相同的甲、乙兩個錐形瓶，在室溫 25℃下皆裝滿水，接著將裝有粗細不同之玻璃管的兩組橡皮塞，分別塞緊錐形瓶，並調整兩玻璃管內水柱呈現等高。已知兩玻璃管管徑大小：R 甲＞R 乙，今將兩錐形瓶瓶身一同浸入5℃的冷水中，待玻璃管內水位呈現靜止，此時水柱高度h 甲、h 乙的大小關係為何？", "options": ["h 甲＝h 乙", "h 甲＞h 乙", "h 甲＜h 乙", "無法確定"], "answer": 1, "difficulty": "難", "knowledgePoint": "溫度與溫度計", "explanation": "口徑愈小，下降愈大。", "animationType": "thermoScale", "p": {"len": 25, "x": 5}}, {"id": 103, "question": "以同一熱源分別加熱不同質量 m1 與 m2 的水，其加熱時間與溫度變化關係如圖，則 m1 與 m2 的大小關係為何？", "options": ["m1＝m2", "m1＞m2", "m1 ＜m2", "無法判斷"], "answer": 1, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "【圖表轉文】相同加熱時間， m2 的溫度變化較大，表示 m2 質量較16 小。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 104, "question": "關於水的性質描述，下列敘述何者正確？", "options": ["水結冰時，體積變大，質量變大", "水會熱縮冷脹，所以 1 公克的水，在 20℃時的體積較 30℃時來的大", "初春時，高山湖面上的冰雪剛在熔化時，湖面上的水因溫度比湖面下低，密度比較大，因此水會下沉", "水會熱縮冷脹，所以 1 公克的水在 3℃時的體積較 0℃時來的小"], "answer": 3, "difficulty": "難", "knowledgePoint": "熱對物質體積的影響", "explanation": "(Ａ)水結冰時，體積變大，質量不變；(Ｂ)水在 4～100℃會熱脹冷縮，所以 1 公克的水，在 20℃時的體積較 30℃時來的小；(Ｃ)水在 0～4℃會熱縮冷脹，0℃的水比 1～4℃的水密度小，因此水不會下沉。", "animationType": "stateChange", "p": {}}, {"id": 105, "question": "有一鍋沸騰的油，魔術師把手伸進去， 1 分鐘、2 分鐘……之後把手拿出來，結果……沒事！對於這一現象最有可能的科學解釋是下列何者？", "options": ["這是不可能的，是一種偽科學", "這是不可能的，油在沸騰的時候，溫度會一直升高", "這是可能的，一定是這種油的沸點很低", "這是可能的，一定是手上沾有水，水把油的熱量吸走了，所以油的溫度沒那麼高"], "answer": 2, "difficulty": "難", "knowledgePoint": "熱對物質狀態的影響", "explanation": "如果油的沸點很低，手就不容易被燙傷。", "animationType": "stateChange", "p": {}}, {"id": 106, "question": "有甲、乙、丙三支完全相同的溫度計，將甲溫度計置於空氣（常溫）中，乙溫度計底部包一團浸過水（常溫）的棉花，丙溫度計底部包一團浸過酒精（常溫）的棉花，靜置一段時間後，三支溫度計的溫度高低為何？", "options": ["甲＝乙＝丙", "甲＞乙＞丙", "丙＞乙＞甲", "乙＞甲＞丙"], "answer": 1, "difficulty": "難", "knowledgePoint": "熱對物質狀態的影響", "explanation": "水與酒精會蒸發，溫度下降，而酒精比水更易蒸發，溫度更低。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 107, "question": "已知使 1 公克的水溫度上升 1℃所需的熱量等於 1 卡，而使 1 公克的酒精溫度上升 1℃所需的熱量小於 1 卡。若將 100 公克、20℃的酒精與 100 公克、60 ℃的水混合，且在液體的混合過程中並無熱量散失，也未產生揮發或蒸發的現象，則下列何者為此混合液體的末溫？〔93.基測 I〕", "options": ["小於 30℃", "介於 30℃與 40℃之間", "等於 40℃", "介於 40℃與 60℃之間"], "answer": 3, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "設酒精比熱為 S，100×S×（T－ 20）＝100×1×（60－T）∴T＝ 1S 60S20 ＋＋∵0＜S＜1 ∴40＜T＜60。", "animationType": "heatMix", "p": {"m1": 1, "T1": 1, "m2": 1, "T2": 1}}, {"id": 108, "question": "喝開水時，怕水燙嘴，常用嘴向水面吹氣，使水降溫，這是由於下列哪一項？", "options": ["向水面吹的是二氧化碳，二氧化碳有降溫作用", "吹出的氣體，溫度比水低，混合後水就降溫了", "向水面吹氣可以加快水的蒸發，蒸發吸熱水溫就降低了", "以上說法皆不正確"], "answer": 2, "difficulty": "難", "knowledgePoint": "熱對物質狀態的影響", "explanation": "有風吹可加速水蒸發，且水蒸發是吸熱反應，如此可使水溫降低。", "animationType": "stateChange", "p": {}}, {"id": 109, "question": "甲、乙、丙三個金屬塊，質量分別為 100 g、100 g、200 g，以相同的穩定熱源分別對三者加熱，其加熱時間與上升溫度的關係圖，如圖所示。已知加熱過程中三金屬塊皆保持固態且無熱量散失，甲、乙、丙的比熱分別為 S 甲、S 乙、S 丙，則下列關係式何者正確？〔17 100.聯測〕", "options": ["S 甲＞S 乙＞S 丙", "S 甲＜S 乙＜S 丙", "S 甲＝S 丙＜S 乙", "S 甲＝S 乙＜S 丙"], "answer": 2, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "在同為 50 分鐘的加熱時間下，代表甲、乙、丙三金屬塊吸收熱量相同。則比熱與（質量×溫度變化量）成反比，三金屬塊的質量×溫度變化量分別為甲：100×10＝1000，乙：100×8＝ 800，丙：200×5＝1000，即甲＝丙＞乙，所以比熱為 S 甲＝S 丙＜S 乙。故選 (Ｃ)。", "animationType": "heatTime", "p": {"ms": [100, 100, 200]}}, {"id": 110, "question": "甲杯中的水質量 100 公克、溫度 30 ℃，乙杯中的水質量 50 公克、溫度 40 ℃。則甲、乙兩杯中的水，何者熱量較高？", "options": ["甲", "乙", "一樣高", "無法比較"], "answer": 3, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "只能計算溫度變化後，吸收或放出的熱量，而不能計算目前含有的熱量。", "animationType": "heatTime", "p": {"ms": [100, 50, 100]}}, {"id": 111, "question": "物質吸熱時，可能產生何種變化？", "options": ["使物質的體積改變", "使物質的質量增加", "使物質的質量減少", "以上都有可能"], "answer": 0, "difficulty": "難", "knowledgePoint": "熱對物質體積的影響", "explanation": "物質吸熱後，質量不變。", "animationType": "stateChange", "p": {}}, {"id": 112, "question": "某溫標為°N 的溫度計放入 0℃的冰水中測得溫度為－30°N，放入 100℃的沸水中測得溫度為 170°N，若－30°N 與 170°N 間的溫度計內液體柱高度差為 30 公分，下列敘述何者錯誤？", "options": ["10℃＝－10°N", "在－50°N 時，液體柱的最高點與冰點的距離為 3 公分", "－50°N＝－10℃", "50° N＝10℃"], "answer": 3, "difficulty": "難", "knowledgePoint": "溫度與溫度計", "explanation": "(Ｄ) 100 c ＝）－－（）－－（ 30170 3050 ∴c ＝40。", "animationType": "thermoScale", "p": {"len": 0, "x": 30}}, {"id": 113, "question": "用比熱為 0.030 卡／克．℃的甲金屬和比熱為 0.050 卡／克．℃的乙金屬，製成比熱為 0.038 卡／克．℃的合金，則金屬甲與乙混合時的質量比為何？", "options": ["2：1", "3：1", "3：2", "2：3"], "answer": 2, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "m 甲×0.03×ΔT＋m 乙×0.05×ΔT＝（m 甲＋m 乙）×0.038×ΔT ∴0.008 m 甲＝0.012 m 乙∴m 甲：m 乙＝3：2。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 114, "question": "甲、乙兩燒杯中，甲杯裝 200 g 的水，乙杯裝 200 g 的水及 100 g 的鋁塊，分別以相同的穩定熱源加熱，並持續攪拌（不計熱量散失及杯子吸熱），每隔一分鐘測量其溫度，結果如表。則鋁的比熱為多少卡／克．℃？時間 (分鐘) 0 1 2 3 4 5 甲杯（℃） 25.0 27.4 29.8 32.2 34.6 37.0 乙杯（℃） 25.0 27.0 29.0 31.0 33.0 35.0", "options": ["0.2", "0.3", "0.4", "0.5"], "answer": 2, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "加熱 5 分鐘時，200×1×（37－ 25）＝200×1×（35－25）＋100×S×（35 －25）∴S＝0.4（卡／克．℃）。", "animationType": "heatTime", "p": {"ms": [200, 200, 100]}}, {"id": 115, "question": "有一鐵製容器重 200 公克，內裝 100 公克的某液體，加熱至 100℃後，再倒入 4℃、300 公克冷水，最後水的溫度為 20℃，則該液體的比熱為多少卡／克．℃？（鐵的比熱為 0.11 卡／克．℃）", "options": ["0.9", "0.45", "0.38", "0.03"], "answer": 2, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "200×0.11×（100－20）＋100×S×（100－20）＝300×1×（20－4），S＝ 0.38。", "animationType": "specificChart", "p": {"n": ["鐵", "某液體", "水"], "s": [0.11, 0.11, 0.38]}}, {"id": 116, "question": "如附圖，此時湖水面 A 處的溫度為 4 ℃，則 A、B、C 三處湖水溫度高低為何？", "options": ["A＞B＞C", "C＞B＞A", "A＝B＝C", "A＞C＞B"], "answer": 2, "difficulty": "難", "knowledgePoint": "熱對物質體積的影響", "explanation": "4℃的水密度最大。A、B、C 都是 4℃。", "animationType": "stateChange", "p": {}}, {"id": 117, "question": "W 先生是一位設計溫度計的工程師。今天他又做了一支溫度計，但他想用自己的姓氏訂定溫標。如果他想要用自己的生日 5 月 5 日，把水的沸點訂為 55° W，讓 101℉等於 18°W，那他該把水的凝固點訂為幾度？", "options": ["－5°W", "－10°W", "－15° W", "－20°W"], "answer": 0, "difficulty": "難", "knowledgePoint": "溫度與溫度計", "explanation": "假設水的凝固點為 X°W，則 32212 X55 －－＝ 101212 1855 －－ X＝－5（° W）。", "animationType": "thermoScale", "p": {"len": 5, "x": 5}}, {"id": 118, "question": "將燒杯分別裝 20 公克、10℃的水及 80 公克、30℃的水，放在一穩定熱源上加熱，加熱時間分別為 10 分鐘及 20 分鐘，已知 20 公克的水溫度升高到 50 ℃，則 80 公克的水末溫為多少℃？", "options": ["40℃", "50℃", "65℃", "70℃"], "answer": 1, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "單位時間，供熱相同： 10 105020 ）－（＝ 20 30T80 ）－（∴T＝50（℃）。", "animationType": "heatTime", "p": {"ms": [20, 80, 20]}}, {"id": 119, "question": "已知水的冰點為 0℃或 32℉、沸點為 100℃或 212℉，則下列換算何者錯誤？", "options": ["40℃高於 40℉", "由 35℃變成 86℉，溫度下降 5℃", "由 86℉變成 140℉，溫度上升 30℃", "由 104℉變成 50℃，溫度上升 30℃"], "answer": 3, "difficulty": "難", "knowledgePoint": "溫標的製定", "explanation": "(Ｄ) 180 32104－＝ 100 C ，C＝40， 50－40＝10（℃）。", "animationType": "stateChange", "p": {}}, {"id": 120, "question": "將甲、乙兩金屬球同時加熱相同時間後，測得甲球的溫度變化為乙球的 2 倍，由此可知甲球的何者為乙球的一半？", "options": ["質量", "比熱", "吸收的熱量", "質量與比熱的乘積"], "answer": 3, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "H＝mSΔT，H 相同，（mS）和ΔT 成反比。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 121, "question": "在三個相同的燒杯中，分別加入 100 公克、250 公克及 500 公克皆為 10℃的水後，將三杯水放在同一穩定熱源上加熱，三杯水皆加熱到 80℃，並一同放在室溫下一段時間後（24 小時），則19 哪一杯水的末溫最高？", "options": ["100 公克", "250 公克", "500 公克", "三杯水皆相同"], "answer": 3, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "三杯水都是室溫。", "animationType": "heatTime", "p": {"ms": [100, 250, 500]}}, {"id": 122, "question": "做熱學實驗，將一固體物質放在一絕熱良好的容器內，容器內有一穩定的熱源加熱此系統，測得系統溫度與時間之關係如圖所示，則該物質在固態時比熱與在液態時比熱之比值為何？", "options": ["6 5", "5 6", "6 7", "7 6 "], "answer": 3, "difficulty": "難", "knowledgePoint": "熱對物質狀態的影響", "explanation": "S＝ Tm H ΔΔ，ΔH 與時間成正比，）－（－ 2055m 02 ：）－（－ 5570m 67 ＝6：7。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 123, "question": "將一未訂刻度的酒精溫度計，刻劃 G 氏溫標時，發現水的凝固點為 40°G 和沸點為 240°G，酒精柱高度差 20cm，則在酒精柱高出水的凝固點 2cm 時，G 氏溫度計為幾度？", "options": ["20°G", "40°G", "60°G", "80°G"], "answer": 2, "difficulty": "難", "knowledgePoint": "溫標的製定", "explanation": "水的凝固點為 40°G 和沸點為 240°G，酒精柱高度差 20cm，表示每 1cm 酒精柱等於10°G。因此，當酒精柱高出水的凝固點2cm 時，表示此時的溫度比40°G 高出20°G，故選 (Ｃ)。", "animationType": "thermoScale", "p": {"len": 40, "x": 240}}, {"id": 124, "question": "有一個溫度高達一千多度的磚窯，若將一個鐵塊（質量 40 公克，比熱 0.12 cal/g．℃）放入磚窯中，片刻後取出，再立刻放入一杯絕熱良好的水中（400 mL），使水溫由 25℃上升至 43℃，則磚窯溫度為多少？", "options": ["1250℃", "1330℃", "1543 ℃", "此法量不出來"], "answer": 2, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "40×0.12×（x－43）＝400×1×（43－25），x＝1543（℃）。", "animationType": "specificChart", "p": {"n": ["鐵", "水"], "s": [0.12, 0.12]}}, {"id": 125, "question": "某生利用一穩定的熱源來做測定比熱的實驗，他各取 100 公克的水及某液體分別加熱，其溫度與時間的關係如圖所示。假設某液體和水在同一時間內吸收相同的熱量，則某液體之比熱約為多少卡∕公克．℃？（已知水的比熱為 1.0 卡∕公克．℃）", "options": ["0.63 卡∕公克．℃", "0.80 卡∕公克．℃", "1.24 卡∕公克．℃", "1.60 卡∕公克．℃"], "answer": 0, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "以同一熱源加熱相同時間時，所獲得的熱量相同，由圖中可知，加熱5 分鐘時，水上升10℃，某液體上升16 ℃，兩者所吸收的熱量 H相同，水H＝某液體H，M 水×S 水×ΔT 水＝M 某×S 某×ΔT 某，100×1×10＝100×S 某×16，S 某＝ 0.625 卡∕公克．℃。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 126, "question": "同一穩定熱源加熱質量 m1 公克及 m2 公克的水，加熱時間相同，水溫變化分別為ΔT1 ℃及ΔT2 ℃，則下列何者正確？", "options": ["m1：m2＝ΔT1：ΔT2", "m1×ΔT1＝m2×ΔT2", "m1×m2＝ΔT1×Δ T2", "m1：ΔT1＝m2：ΔT2。 20"], "answer": 1, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "正確答案是 B。", "animationType": "heatTime", "p": {"ms": [1, 2, 4]}}, {"id": 127, "question": "依據反應物、產物和熱量的關係，將反應分為以下兩類：○１：反應物→產物＋熱量（能量）○２：反應物＋熱量（能量）→產物已知煙火爆炸會發出光和熱，下列關於「煙火爆炸」的反應分類說明，何者正確？〔109.會考補考〕", "options": ["與酸鹼中和一同歸類屬於○１", "與酸鹼中和一同歸類屬於○２", "與光合作用一同歸類屬於○１", "與光合作用一同歸類屬於○２"], "answer": 0, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "(１)反應○１當中，生成物出現熱量，因此為放熱反應；同理，反應○２應為吸熱反應。 (２)煙火爆炸和酸鹼中和都是放熱反應，屬於反應○１類型，光合作用為吸熱反應，屬於反應○２類型。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙"], "s": [1.0, 0.5, 0.2]}}, {"id": 128, "question": "有相同體積甲、乙兩物體，它們的比熱分別為 0.03 卡／克．℃和 0.09 卡／克．℃，其密度比 3：5，欲使兩物升高相同的溫度，甲、乙所需的熱量比為何？", "options": ["1：3", "1：5", "3：1", "5：1"], "answer": 1, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "ΔH＝m×S×ΔT＝D×V×S×ΔT，ΔH 甲：ΔH 乙＝3×V×0.03×ΔT：5×V× 0.09×ΔT＝1：5。", "animationType": "specificChart", "p": {"n": ["甲", "乙"], "s": [0.03, 0.09]}}, {"id": 129, "question": "利用相同熱源，加熱三杯不同質量的水 M1、M2、M3，關係如圖。將三杯水混合成 M4，利用相同熱源再作一次實驗，則 M4 關係圖會落在哪個區域？", "options": ["1", "2", "3", "4"], "answer": 3, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "三杯水混合後質量 M4＞M3＞M2 ＞M1，因為質量愈大，溫度上升愈慢，所以 M4 關係圖應落在 4 區。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 130, "question": "玉真欲了解水溫的變化和加熱時間的關係，以燒杯裝 100 公克 20℃的水，在一大氣壓下均勻加熱，每 2 分鐘以溫度計測量水溫 1 次，結果如表。假設熱源供應維持不變且熱量皆完全被水吸收，則按表中數據推論，加熱約幾分鐘後此杯水的溫度可達 50℃？〔91.基測 I〕加熱時間（分）溫度（℃） 0 20 2 21.5 4 23.1 6 24.6 8 26 10 27.5", "options": ["15 分鐘", "20 分鐘", "30 分鐘", "40 分鐘"], "answer": 3, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "水質量相同時，加熱時間正比於溫度變化；10：（27.5－20）＝t：（50 －20）∴t＝40（分鐘）。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 131, "question": "如圖是娜娜在實驗室實驗的紀錄，若圖中甲線代表 50 g 的水，則乙線可能是下列何種物質的實驗結果？（已知各物質的比熱如表之資料）物質 A B C D 比熱（卡／克．℃） 0.5 0.2 0.6 1 21", "options": ["75 g 的水", "300 g 的 A 物質", "500 g 的 B 物質", "300 g 的 C 物質"], "answer": 1, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "加熱相同時間，吸收相同熱量， m 乙×S 乙×（20－10）＝50×1×（40－ 10）∴m 乙×S 乙＝150。 (Ａ) 75×1＝75；(Ｂ) 300×0.5＝150； (Ｃ) 500×0.2＝100；(Ｄ) 300×0.6＝ 180。", "animationType": "specificChart", "p": {"n": ["甲", "水", "乙"], "s": [0.5, 0.2, 0.6]}}, {"id": 132, "question": "如圖為一質量 m 克的某物質，受熱時的溫度變化。固、液、氣態的比熱分別以 S 固、S 液、S 氣表示。則該物質的比熱大小為何？", "options": ["S 固＞S 液＞S 氣", "S 液＞S 氣＞S 固", "S 液＞S 固＞S 氣", "S 氣＞S 固＞S 液"], "answer": 2, "difficulty": "難", "knowledgePoint": "熱對物質狀態的影響", "explanation": "上升 1℃所需熱量愈多，則比熱愈大。所以 S 固：S 液：S 氣＝ 25 20 ： 20 20 ： 40 20 ＝8：10：5，故 S 液＞S 固＞S 氣。", "animationType": "stateChange", "p": {}}, {"id": 133, "question": "取一冬天校準的直尺，在夏天時測量一原子筆的長度，所得結果為 12.3cm，則該原子筆實際的長度應為下列何者？", "options": ["大於 12.3cm", "小於 12.3cm", "等於 12.3cm", "不一定"], "answer": 0, "difficulty": "難", "knowledgePoint": "溫度與溫度計", "explanation": "直尺在冬天校準，而在夏天時使用，會因為溫度升高而稍微膨脹，導致刻度之間的距離變大。因此，當在夏天用這個直尺測量物體時，實際測量的結果會略小於物體的真實長度。", "animationType": "thermoScale", "p": {"len": 12, "x": 3}}, {"id": 134, "question": "分別取油 85 克與水 85 克，以相同的熱源加熱，其溫度與加熱時間的關係如附圖中甲、乙兩線所示。若取 170 克的某液體，以相同的熱源加熱，則其溫度與加熱時間的關係，下列何者正確？（1 克的油上升 1℃需 0.6 卡的熱量，1 克的水上升 1℃需 1.0 卡的熱量，1 克的某液體上升 1℃需 0.5 卡的熱量）〔92. 基測 I〕", "options": ["落在Ⅰ區", "落在Ⅱ區", "與甲重疊", "與乙重疊"], "answer": 3, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "油：ΔH 甲＝85×0.6×ΔT 甲＝51×ΔT 甲；水：ΔH 乙＝85×1×ΔT 乙＝85×ΔT 乙；液：ΔH 液＝170×0.5×ΔT 液＝85 ×ΔT 液，所以當ΔH 乙＝ΔH 液時，ΔT 乙＝ΔT 液，即與乙線重疊。", "animationType": "heatTime", "p": {"ms": [85, 85, 170]}}, {"id": 135, "question": "在可調溫度的恆溫箱中，放入一塊質量 100 公克的鋁塊，10 分鐘後取出鋁塊，然後放入內部裝有 20℃、200 毫升水的絕熱容器中，水溫 32℃後不再變化。若 1 公克鋁升高 1℃需吸熱 0.2 卡，則恆溫箱的溫度為幾℃？", "options": ["120℃", "131℃", "140℃", "152℃"], "answer": 3, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "假設恆溫箱溫度為 T℃。鋁塊放熱＝水吸熱＝m×S×ΔT  100×0.2×（T －32）＝200×1×（32－20） T＝15222 （℃）。", "animationType": "specificChart", "p": {"n": ["鋁", "水"], "s": [0.2, 0.2]}}, {"id": 136, "question": "以等量的熱加於等體積的甲、乙兩物體，甲的比熱為 0.9 卡／克．℃，乙的比熱為 0.3 卡／克．℃，甲的密度為乙的 2 倍，則甲所升高的溫度為乙的多少倍？", "options": ["6 1 倍", "3 2 倍", "2 3 倍", "6 倍"], "answer": 0, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "ΔT＝ Sm H Δ＝ SVD H Δ∴ΔT 甲：ΔT 乙＝ 9.012 1 ： 3.011 1 ＝1： 6。", "animationType": "specificChart", "p": {"n": ["甲", "乙"], "s": [0.9, 0.3]}}, {"id": 137, "question": "同一穩定熱源加熱質量 M1 克及 M2 克的水，加熱時間相同，水溫變化分別為 T1℃及 T2℃，則何者正確？", "options": ["M1：M2＝T1：T2", "M1×T1＝ M2×T2", "M1×M2＝T1×T2", "M1：T1＝M2：T2"], "answer": 1, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "加熱時間相同，吸熱相同。", "animationType": "heatTime", "p": {"ms": [1, 2, 4]}}, {"id": 138, "question": "下列敘述哪些正確？(甲) 1 公克、4℃的水含 4 卡的熱量；(乙)使 1 公克水上升 1000℃所需熱量為 1 千卡；(丙) 1 公克、4℃的水比 1 公克、0℃時的熱量多 4 卡；(丁)使 1 公克的水上升、1℃需熱量 1 卡。", "options": ["甲丙丁", "乙丙丁", "丙丁", "甲乙丙丁"], "answer": 2, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "(甲)我們可經由物質溫度的變化，計算出熱量的變化，卻無法算出某溫度時物質所含的熱；(乙)在 1 大氣壓下，水上升到 100℃沸騰，不可能到 1000℃。", "animationType": "heatTime", "p": {"ms": [1, 1, 1]}}, {"id": 139, "question": "使用同一熱源加熱甲、乙兩杯不同質量的水，得數據如下，則甲、乙兩杯水質量的比較圖為何？甲杯加熱時間（分） 0 3 6 9 12 水溫（℃） 25 40 55 70 85 乙杯加熱時間（分） 0 3 6 9 12 水溫（℃） 25 30 35 40 45", "options": ["", "", "", ""], "answer": 2, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "正確答案是 C。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 140, "question": "在一大氣壓下，甲、乙、丙三鋁塊質量分別為 M 甲、M 乙、M 丙，已知三者最初的溫度不同，吸收相同熱量後，到達相同的溫度，如表所示。若三鋁塊在升溫過程中均為固態且無熱量散失，則 M 甲：M 乙：M 丙為下列何者？〔106.會考〕甲乙丙初溫（℃）－10 10 30 末溫（℃） 50 50 50", "options": ["－1：1：3", "1：2：3 23", "2：3：6", "3：2：1"], "answer": 2, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "因為 H＝mSΔT，H 和 S 相同，所以 m 正比於 T 1 Δ，M 甲：M 乙：M 丙＝）－（－1050 1 ： 1050 1 －： 3050 1 － = 60 1 ： 40 1 ： 20 1 ＝2：3：6。", "animationType": "specificChart", "p": {"n": ["甲", "乙", "丙", "鋁"], "s": [1, 0.5, 0.2, 0.1]}}, {"id": 141, "question": "以穩定熱源依次加熱 M1 克及 M2 克兩杯水，得水溫變化及加熱時間關係如圖所示，則水的質量大小為何？", "options": ["M1＞M2", "M1＝M2", "M1 ＜M2", "無法比較"], "answer": 0, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "加熱時間相同，吸熱 H 相同。H ＝m×ΔT，H 相同時，ΔT 愈大，m 愈小。M2 溫度容易改變，所以質量較小。", "animationType": "heatTime", "p": {"ms": [1, 2, 4]}}, {"id": 142, "question": "在完全隔熱的裝置內，以同一熱源分別加熱 100 克水和 100 克油，加熱時間與溫度變化的關係圖，如圖所示，加熱 6 分鐘時，油與水吸收的熱量比為何？", "options": ["1：1", "1：2", "1：4", "4：1"], "answer": 0, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "加熱時間相同，吸熱相同。", "animationType": "heatTime", "p": {"ms": [100, 100, 200]}}, {"id": 143, "question": "伽利略利用氣體受熱會□□的特性，發明了最早的溫度計。附圖為其裝置示意圖。當溫度變化時，可以觀察玻璃管中的水位高低來判斷溫度。下列敘述，何者正確？", "options": ["□□應填入「收縮」", "當手握住玻璃球時，一段時間後，因溫度上升使管中的水位也上升", "若將原本的玻璃管換成直徑較大的玻璃管可以增加測量精準度", "此裝置中體積對溫度的變化，氣體比液體靈敏許多"], "answer": 3, "difficulty": "難", "knowledgePoint": "溫度與溫度計", "explanation": "(Ａ)空氣受熱膨脹；(Ｂ)空氣受熱膨脹後水位下降；(Ｃ)管子愈細才可增加準確度。", "animationType": "thermoScale", "p": {"len": 100, "x": 50}}, {"id": 144, "question": "有一支自製溫度計，20℃時水面高出瓶塞 2 公分，100℃時水面高出瓶塞 12 公分。水在 4℃時體積最小，在 4℃時細管內的水面會高出瓶塞或低於瓶塞多少公分？", "options": ["與瓶塞位置切齊", "低於瓶塞 1 公分", "低於瓶塞 2 公分", "高出瓶塞 1.8 公分"], "answer": 0, "difficulty": "難", "knowledgePoint": "溫標的製定", "explanation": "正確答案是 A。", "animationType": "waterAnomaly", "p": {}}, {"id": 145, "question": "寒流來時，若想喝一罐熱可可，可以將鐵罐泡在熱水一段時間使可可溫熱。完成溫熱後，避免拿取時燙傷，欲用方法一或方法二拿取，如附圖，請問哪種方法雙手感覺比較燙？【方法一】用兩隻手將乾布包在鐵罐周24 圍後拿取鐵罐。【方法二】冷水把同材質的布沾溼後，用兩隻手將溼布包在鐵罐周圍。", "options": ["握乾布較燙，因為水比熱大，溫度不易上升", "握乾布較燙，因為纖維空隙充滿空氣不易傳熱", "握溼布較燙，因為纖維空隙充滿水易傳熱", "握溼布較燙，因為水蒸發會帶走熱"], "answer": 2, "difficulty": "難", "knowledgePoint": "熱傳導", "explanation": "乾的布含有許多空氣，空氣不容易傳導熱；溼的布含有許多水，水比空氣容易傳導熱。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 146, "question": "有關於熱對物質體積的影響，正確的有幾項？ (甲)欲使凹陷的乒乓球恢復原狀，可將乒乓球放入高溫的熱水中。 (乙)架在電線桿上的電線不可以繃得太緊，是要避免電線過冷收縮斷裂。 (丙)水不適合做液體溫度計的原因是不完全符合熱脹冷縮原理。 (丁)橋上伸縮縫的功用是預留橋樑熱脹冷縮的空間。 (戊)以粒子觀點來說，通常加熱物質的過程中體積增加，表示粒子之間的距離增加。 (己)以粒子觀點來說，加熱的過程中 0 ℃至 4 ℃水體積減少，原因是水分子的體積變小導致。", "options": ["2 項", "3 項", "4 項", "5 項"], "answer": 3, "difficulty": "難", "knowledgePoint": "熱對物質體積的影響", "explanation": "己：粒子間距離變小，所以體積變小。", "animationType": "thermoScale", "p": {"len": 0, "x": 4}}, {"id": 147, "question": "將 40 公克、70℃的熱水與未知質量、 20℃的冷水混合後，最終溫度為 40 ℃。若混合過程中散失了 100 卡的熱量，則冷水的質量約為多少公克？", "options": ["45 公克", "50 公克", "55 公克", "60 公克"], "answer": 2, "difficulty": "難", "knowledgePoint": "熱量", "explanation": "正確答案是 C。", "animationType": "heatMix", "p": {"m1": 100, "T1": 80, "m2": 100, "T2": 20}}, {"id": 148, "question": "以相同穩定熱源分別加熱甲、乙兩固體，得到加熱時間與溫度的關係圖如附圖。請判斷下列敘述何者正確？", "options": ["甲、乙可能為同一種純物質", "甲的質量一定小於乙", "乙完全熔化所需要的熱量比甲少", "加熱到 12 分鐘時，甲是氣態、乙為固液共存"], "answer": 0, "difficulty": "難", "knowledgePoint": "熱對物質狀態的影響", "explanation": "(Ａ)甲乙熔點相同，可能是同一物質；(Ｂ)條件不足，無法判斷； (Ｃ)乙熔化時加熱比較久，熔化時所吸收的熱比較多；(Ｄ)甲是液態，乙是固態與液態共存。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}, {"id": 149, "question": "阿偉想要藉由實驗比較鋁和銅的比熱大小關係，若加熱條件相同，且忽略熱量散失，則下列四種方式，哪一種最合理？〔114.會考〕", "options": ["分別加熱相同體積的鋁和銅，先開始熔化者比熱較小", "分別加熱相同體積的鋁和銅，溫度上升較快者比熱較小", "分別加熱相同質量的鋁和銅，先開始熔化者比熱較小", "分別加熱相同質量的鋁和銅，溫度上升較快者比熱較小"], "answer": 3, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "在相同加熱條件下，溫度升降難易度受到質量與比熱的影響，H＝m×S×ΔT，如欲探討比熱的影響，需先固定質量當控制變因。質量相同的情況下，比熱愈小，溫度升降愈明顯。故選 (Ｄ)。", "animationType": "specificChart", "p": {"n": ["鋁", "銅"], "s": [1, 0.5]}}, {"id": 150, "question": "小楓用同一穩定熱源，分別對三個物質甲（100 公克鋁）、乙（200 公克酒精）、丙（300 公克水）加熱後，得到溫度對加熱時間之關係圖，如附圖所示，則甲、乙、丙三物質比熱的大小比為（加熱過程無熱量散失，且甲、乙、丙質量不變）", "options": ["1：2：3", "1：1：1", "2：5：10", "1：5：15"], "answer": 2, "difficulty": "難", "knowledgePoint": "比熱", "explanation": "加熱時間比＝吸收的熱量比。H ＝mSΔT，1：5：15＝100×S 甲×20： 200×S 乙×20：300×S 丙×20，S 甲：S 乙：S 丙＝2：5：10。", "animationType": "heatTime", "p": {"ms": [100, 200, 300]}}];
+$('#bn').textContent=BANK.length; $('#qn').max=BANK.length;
+const ANIM={
+  heatMix(b,p){const T=+((p.m1*p.T1+p.m2*p.T2)/(p.m1+p.m2)).toFixed(1);b.innerHTML=`<div class="mx"><div class="blk r">${p.m1} g<br>${p.T1}℃</div><div>放熱 ➜ 吸熱</div><div class="blk bl">${p.m2} g<br>${p.T2}℃</div></div><p>${p.m1}×(${p.T1}−T) = ${p.m2}×(T−${p.T2}) ⇒ T = <b>${T}℃</b></p>`;setTimeout(()=>b.querySelectorAll('.blk').forEach(e=>{e.className='blk pu';e.innerHTML=`平衡<br>${T}℃`}),1300)},
+  heatTime(b,p){const mx=Math.max(...p.ms,1);b.innerHTML=p.ms.map(m=>`<div class="br"><span>${m} g</span><div class="trk"><i style="width:0" data-w="${Math.max(8,m/mx*100)}"></i></div><small>H ∝ ${m}</small></div>`).join('')+'<p>上升溫度相同時，質量愈大，所需熱量（加熱時間）愈多。</p>';setTimeout(()=>b.querySelectorAll('i').forEach(e=>e.style.width=e.dataset.w+'%'),60)},
+  specificChart(b,p){const mn=Math.min(...p.s),mx=Math.max(...p.s,1),minIdx=p.s.indexOf(mn);b.innerHTML=`<svg viewBox="0 0 320 185"><path d="M20 10V160H310" fill="none" stroke="currentColor"/><line x1="20" x2="310" y1="40" y2="40" stroke="#999" stroke-dasharray="4"/><text x="270" y="34" font-size="10" fill="currentColor">80℃</text>${p.s.map((s,i)=>{const x=20+260*(s/mx),hi=s==mn;return`<line pathLength="1" x1="20" y1="160" x2="${x}" y2="40" stroke="${hi?'#f08a24':'#2f7bd6'}" stroke-width="${hi?4:2}" stroke-dasharray="1" stroke-dashoffset="1" style="animation:dr 1.5s ${i*.25}s forwards"/>`}).join('')}<text x="54" y="100" font-size="12" fill="#f08a24">${esc(p.n[minIdx])}：斜率最大</text><text x="150" y="178" font-size="11" fill="currentColor">加熱時間 →</text></svg><p>${p.n.map((n,i)=>esc(n)+' S='+p.s[i]).join('、')}<br><b>斜率越大 ⇒ 比熱越小</b>，<b>${esc(p.n[minIdx])}</b> 最快升溫。</p>`},
+  stateChange(b){b.innerHTML=`<svg viewBox="0 0 300 170"><polyline pathLength="1" points="20,150 60,110 110,110 190,40 250,40 290,15" fill="none" stroke="#2f7bd6" stroke-width="3" stroke-dasharray="1" stroke-dashoffset="1" style="animation:dr 2s forwards"/><line x1="60" y1="110" x2="110" y2="110" stroke="#f08a24" stroke-width="6"/><line x1="190" y1="40" x2="250" y2="40" stroke="#f08a24" stroke-width="6"/><text x="30" y="128" font-size="11" fill="currentColor">熔化 0℃</text><text x="148" y="30" font-size="11" fill="currentColor">沸騰 100℃：吸熱但溫度不變</text></svg>`},
+  convection(b){b.innerHTML=CONV+'<p>暖空氣密度小上升、冷空氣密度大下沉，循環扇促進這個流動。</p>'},
+  conduction(b){rods(b);b.insertAdjacentHTML('beforeend','<p>金屬導熱快（良導體），塑膠與木頭導熱慢（不良導體）。</p>')},
+  thermoScale(b,p){const v=p.len?Math.max(0,Math.min(100,p.x/p.len*100)):0;b.innerHTML=`<div class="br"><span>0℃</span><div class="trk"><i style="width:0"></i></div><span>100℃</span></div><p>${p.x} ÷ ${p.len} × 100℃ = <b>${p.len?(p.x/p.len*100).toFixed(1):'—'}℃</b></p>`;setTimeout(()=>b.querySelector('i').style.width=v+'%',60)},
+  radiation(b){rad(b);b.insertAdjacentHTML('beforeend','<p>深色（粗糙）容易吸收與放出輻射熱；淺色（亮面）容易反射，減少輻射熱吸收。</p>')},
+  waterAnomaly(b){const pts=WT.map(t=>`${20+t*28},${25+(t-4)**2*3}`).join(' ');b.innerHTML=`<svg viewBox="0 0 320 158"><polyline pathLength="1" points="${pts}" fill="none" stroke="#2f7bd6" stroke-width="3" stroke-dasharray="1" stroke-dashoffset="1" style="animation:dr 2s forwards"/><circle cx="132" cy="25" r="6" fill="#f08a24"/><text x="142" y="22" font-size="11" fill="currentColor">4℃ 密度最大、體積最小</text><text x="20" y="154" font-size="11" fill="currentColor">0℃ → 10℃</text></svg><p>0～4℃ 熱縮冷脹；4℃ 以上熱脹冷縮。</p>`}
+};
+
+function mapKP(kp){
+  if(/溫度|溫標|體積/.test(kp)) return '溫度計與熱脹冷縮';
+  if(/比熱/.test(kp)) return '比熱';
+  if(/傳導|對流|輻射|傳播/.test(kp)) return '熱傳播';
+  if(/狀態|化學變化/.test(kp)) return '三態變化';
+  return '熱量計算與流動';
+}
+
+let Q=[],A=[],sub=false;
+function start(){const n=Math.max(1,Math.min(+$('#qn').value||5,BANK.length));Q=[...BANK].sort(()=>Math.random()-.5).slice(0,n);A=Array(n).fill(-1);sub=false;$('#rep').innerHTML='';render();}
+function render(){
+  $('#qa').innerHTML=Q.map((q,i)=>`<div class="card" id="q${q.id}"><div>第 ${i+1} 題<span class="tag ${q.difficulty}">${q.difficulty}</span><span class="tag">${esc(q.knowledgePoint)}</span></div><p>${esc(q.question)}</p>${q.options.map((o,j)=>`<div class="opt${A[i]==j?' sel':''}${sub?(j==q.answer?' ok':A[i]==j?' no':''):''}" onclick="pick(${i},${j})">${'ABCD'[j]}. ${esc(o||'（圖形選項）')}</div>`).join('')}${sub?`<div class="ex"><b>${A[i]==q.answer?'✅ 答對了':'❌ 答錯了，正解：'+'ABCD'[q.answer]}</b><br>${esc(q.explanation)}<br><button class="bt xs" style="margin-top:6px" onclick="play(${i})">▶ 動態解析</button><div class="an" id="an${i}"></div></div>`:''}</div>`).join('')+(sub?'':'<div id="wn"></div><button class="bt big" onclick="submit()">交卷</button>');
+}
+function pick(i,j){if(sub)return;A[i]=j;render();}
+function submit(f){const n=A.filter(a=>a<0).length;if(n&&!f){$('#wn').innerHTML=`<div class="warn">還有 ${n} 題沒作答喔！要回去檢查，還是直接交卷？<br><button class="bt" onclick="$('#wn').innerHTML=''">回去檢查</button> <button class="bt big" onclick="submit(1)">仍要交卷</button></div>`;return}sub=true;render();report();}
+function play(i,go){const q=Q[i];if(ANIM[q.animationType])ANIM[q.animationType]($('#an'+i),q.p);if(go)$('#q'+q.id).scrollIntoView({behavior:'smooth'});}
+function report(){
+  const D=['溫度計與熱脹冷縮','熱量計算與流動','比熱','熱傳播','三態變化'];
+  const ok=(q,i)=>A[i]==q.answer;
+  const r=D.map(d=>{const z=Q.map((q,i)=>[q,i]).filter(([q])=>mapKP(q.knowledgePoint)===d);return z.length?Math.round(100*z.filter(([q,i])=>ok(q,i)).length/z.length):0;});
+  const s=Q.filter(ok).length,bad=Q.map((q,i)=>[q,i]).filter(([q,i])=>!ok(q,i));
+  $('#rep').innerHTML=`<div class="card"><h2>📊 學習診斷報告</h2><p>得分 <b>${s} / ${Q.length}</b>（${Math.round(100*s/Q.length)}%）。雷達圖為各觀念答對率（未出題的觀念顯示 0）。</p><div class="ch"><canvas id="rd"></canvas></div><h4>錯題清單</h4>${bad.length?bad.map(([q,i])=>`<div style="margin:8px 0">第 ${i+1} 題<span class="tag ${q.difficulty}">${q.difficulty}</span><span class="tag">${esc(q.knowledgePoint)}</span> <button class="bt xs" onclick="play(${i},1)">重新複習動態解析</button></div>`).join(''):'全部答對，太強了！🎉'}</div>`;
+  C('#rd',{type:'radar',data:{labels:D,datasets:[{label:'答對率 (%)',data:r,backgroundColor:'rgba(47,123,214,.3)',borderColor:'#2f7bd6',pointBackgroundColor:'#f08a24'}]},options:{maintainAspectRatio:false,scales:{r:{min:0,max:100,ticks:{stepSize:25}}}}});
+  $('#rep').scrollIntoView({behavior:'smooth'});
+}
+
+/* 初始化 */
+updateDropdowns();
+sim();
+</script></body></html>
